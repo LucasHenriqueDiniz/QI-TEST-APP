@@ -1,4 +1,4 @@
-"""Checks the three Home variants: the primary button on the first screen.
+"""Checks the four Home variants: the primary button on the first screen.
 
 usage: check_home_variants.py
 
@@ -6,17 +6,18 @@ For each variant it writes the app's AsyncStorage directly (the app stopped):
   first run    no history, no test in progress
   returning    five history entries, no test in progress
   in progress  a Normal round with 12 of 40 answered
+  first run in progress  that round with no history yet
 then cold-starts the app and applies check_fit's rules with the variant's
 primary button required ("Começar teste", "Fazer novo teste", "Continuar
-teste"), and on the first run the three promises too: fully visible above
+teste"), and on both first runs the subtitle and the three promises too: fully visible above
 the banner with no scrolling. A screenshot of
 each goes to $SHOTS_DIR (or $TMPDIR/qi-shots). Prints one line per variant,
-the system font scale it ran at (read, never changed here), and `N/3`.
+the system font scale it ran at (read, never changed here), and `N/4`.
 
 The owner's data is kept: the storage files are copied out first and put
 back at the end, so nothing needs `pm clear`. Run it once at font scale 1.0
 and once at 1.3 (Settings → Display → Font size, set by hand) for the slice's
-6/6.
+8/8.
 """
 import os
 import re
@@ -45,10 +46,15 @@ def progress():
 
 
 TRUST = ("Resultado completo, sem bloqueio", "Sem cadastro", "Sem cronômetro")
+SUBTITLE = "40 questões de lógica, padrões visuais e vocabulário."
+PROGRESS_LABEL = "Teste em andamento — continue de onde parou"
 VARIANTS = [
-    ("first run", {}, ("testHistory", "testProgress"), r"^Começar teste$", TRUST),
+    ("first run", {}, ("testHistory", "testProgress"), r"^Começar teste$", (SUBTITLE,) + TRUST),
     ("returning", {"testHistory": history()}, ("testProgress",), r"^Fazer novo teste$", ()),
     ("in progress", {"testHistory": history(), "testProgress": progress()}, (), r"^Continuar teste$", ()),
+    # A first test paused before it ends: the hero text and the progress card
+    # share the screen, and the card's footer is the tallest of the four.
+    ("first run in progress", {"testProgress": progress()}, ("testHistory",), r"^Continuar teste$", (SUBTITLE,) + TRUST),
 ]
 
 
@@ -75,9 +81,12 @@ def main():
             nodes = ui.dump()
             problems, _ = check_fit.check(nodes, require=(button[0].label,), options=0)
             # Text, not tap targets: present, a whole caption line tall, and
-            # above the fixed footer (whose top is the mode chooser's).
+            # above the fixed footer, whose top is the mode chooser's or, with
+            # a test in progress, the progress card's.
             line = round(19 * ui.density())
-            footer_top = min((n.box[1] for n in ui.ours(nodes) if n.cls == "android.widget.RadioButton"), default=button[0].box[1])
+            card = ui.find(ui.ours(nodes), pattern="^" + re.escape(PROGRESS_LABEL) + "$")
+            footer_top = min([n.box[1] for n in ui.ours(nodes) if n.cls == "android.widget.RadioButton"]
+                             + [n.box[1] for n in card], default=button[0].box[1])
             for text in extra:
                 hits = ui.find(ui.ours(nodes), pattern="^" + re.escape(text) + "$")
                 if not hits:

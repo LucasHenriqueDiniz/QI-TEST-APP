@@ -19,13 +19,18 @@ import type { TestMode } from "@/types";
 import { HistoryItem, TestProgress } from "@/types/storage";
 import { roundLength } from "@/utils/scoring/blueprints";
 
+/** Abaixo disso o 3×3 vira ruído: melhor sumir e deixar o texto inteiro. */
+const HERO_MIN = 72;
+
 /**
- * O 3×3 da primeira visita: 15% da altura da tela, entre 96 e 180 dp. A 20%
- * (166 dp no A15) as duas últimas promessas ficavam abaixo da dobra, atrás do
- * rodapé fixo.
+ * O 3×3 da primeira visita: 15% da altura da tela, até 180 dp, mas nunca mais
+ * do que sobra entre o topo da rolagem e o rodapé fixo depois do texto. Medir
+ * só pela altura da tela cortava as promessas num Pixel 7 e, com teste em
+ * andamento (rodapé mais alto), o fim do subtítulo.
  */
-function heroSizeFor(windowHeight: number): number {
-  return Math.round(Math.min(180, Math.max(96, windowHeight * 0.15)));
+function heroSizeFor(windowHeight: number, room: number): number {
+  const size = Math.floor(Math.min(180, windowHeight * 0.15, room));
+  return size >= HERO_MIN ? size : 0;
 }
 
 const TRUST: { icon: keyof typeof Ionicons.glyphMap; key: string }[] = [
@@ -52,6 +57,10 @@ export default function Home() {
   const [mode, setMode] = useState<TestMode>("normal");
   const [aboutVisible, setAboutVisible] = useState(false);
   const [confirmRestart, setConfirmRestart] = useState(false);
+  // Altura da área rolável e do bloco de texto da primeira visita, para o 3×3
+  // caber no que sobra. Zero até a primeira medição.
+  const [viewportHeight, setViewportHeight] = useState(0);
+  const [textHeight, setTextHeight] = useState(0);
 
   // Recarrega ao voltar de /test ou /settings, não só na montagem.
   useFocusEffect(
@@ -73,6 +82,8 @@ export default function Home() {
   );
 
   const returning = history.length > 0;
+  const measured = viewportHeight > 0 && textHeight > 0;
+  const heroSize = measured ? heroSizeFor(height, viewportHeight - 2 * spacing.lg - spacing.md - textHeight) : 0;
 
   const start = () => router.push({ pathname: "/test", params: { mode } });
   // A retomada não passa modo: o teste segue o que está salvo.
@@ -125,6 +136,7 @@ export default function Home() {
         style={styles.flex}
         contentContainerStyle={[styles.scroll, { paddingVertical: spacing.lg, gap: spacing.lg }]}
         showsVerticalScrollIndicator={false}
+        onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
       >
         {returning ? (
           <>
@@ -138,39 +150,44 @@ export default function Home() {
           </>
         ) : (
           <View style={[styles.firstRun, { gap: spacing.md }]}>
-            <HomeHero size={heroSizeFor(height)} />
-            <ThemedText
-              variant="display"
-              center
-              style={{ marginTop: spacing.sm }}
+            {heroSize > 0 && <HomeHero size={heroSize} />}
+            <View
+              style={[styles.firstRun, { gap: spacing.md }]}
+              onLayout={(event) => setTextHeight(event.nativeEvent.layout.height)}
             >
-              {t("home.tagline")}
-            </ThemedText>
-            <ThemedText
-              tone="muted"
-              center
-            >
-              {t("home.subtitle", { count: roundLength(mode) })}
-            </ThemedText>
-            <View style={[styles.trust, { columnGap: spacing.md, rowGap: spacing.xs }]}>
-              {TRUST.map((item) => (
-                <View
-                  key={item.key}
-                  style={styles.trustItem}
-                >
-                  <Ionicons
-                    name={item.icon}
-                    size={16}
-                    color={colors.primaryText}
-                  />
-                  <ThemedText
-                    variant="caption"
-                    tone="muted"
+              <ThemedText
+                variant="display"
+                center
+                style={{ marginTop: spacing.sm }}
+              >
+                {t("home.tagline")}
+              </ThemedText>
+              <ThemedText
+                tone="muted"
+                center
+              >
+                {t("home.subtitle", { count: roundLength(mode) })}
+              </ThemedText>
+              <View style={[styles.trust, { columnGap: spacing.md, rowGap: spacing.xs }]}>
+                {TRUST.map((item) => (
+                  <View
+                    key={item.key}
+                    style={styles.trustItem}
                   >
-                    {t(item.key)}
-                  </ThemedText>
-                </View>
-              ))}
+                    <Ionicons
+                      name={item.icon}
+                      size={16}
+                      color={colors.primaryText}
+                    />
+                    <ThemedText
+                      variant="caption"
+                      tone="muted"
+                    >
+                      {t(item.key)}
+                    </ThemedText>
+                  </View>
+                ))}
+              </View>
             </View>
           </View>
         )}
