@@ -36,6 +36,7 @@
     },
     "plugins": [
       "./plugins/withKotlinMetadataCheck",
+      "./plugins/withPortraitNotRequired",
       "expo-router",
       "expo-localization",
       [
