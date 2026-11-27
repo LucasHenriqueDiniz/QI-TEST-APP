@@ -229,6 +229,7 @@ export const es = {
       disclaimerFull: "Esta app no es un instrumento psicométrico validado y no sustituye una evaluación profesional. Para un informe real, consulta a un psicólogo.",
       disclaimerShort: "Solo entretenimiento — no es una evaluación psicológica.",
       privacy: "Política de privacidad",
+      terms: "Términos del servicio",
       measures: "Qué mide el test",
       areas: {
         patterns: "Encontrar la regla de una matriz de figuras.",

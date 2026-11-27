@@ -229,6 +229,7 @@ export const en = {
       disclaimerFull: "This app is not a validated psychometric instrument and does not replace a professional assessment. For a real evaluation, consult a psychologist.",
       disclaimerShort: "For entertainment only — not a psychological assessment.",
       privacy: "Privacy policy",
+      terms: "Terms of service",
       measures: "What the test measures",
       areas: {
         patterns: "Finding the rule of a matrix of figures.",

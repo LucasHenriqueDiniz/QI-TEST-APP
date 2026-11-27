@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { ThemedText } from "@/components/ThemedText";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
-import { PRIVACY_POLICY_URL } from "@/constants/app";
+import { PRIVACY_POLICY_URL, TERMS_OF_SERVICE_URL } from "@/constants/app";
 import { CATEGORY_ICONS, CATEGORY_ORDER } from "@/constants/categories";
 import { useAppTheme } from "@/context/ThemeContext";
 
@@ -133,6 +133,23 @@ export function AboutSheet({ visible, onClose }: AboutSheetProps) {
             tone="primary"
           >
             {t("about.privacy")}
+          </ThemedText>
+        </Pressable>
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => Linking.openURL(TERMS_OF_SERVICE_URL).catch(() => {})}
+          style={styles.link}
+        >
+          <Ionicons
+            name="document-text-outline"
+            size={16}
+            color={colors.primaryText}
+          />
+          <ThemedText
+            variant="caption"
+            tone="primary"
+          >
+            {t("about.terms")}
           </ThemedText>
         </Pressable>
       </ScrollView>

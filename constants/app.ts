@@ -15,4 +15,10 @@ export const STORE_URL = `https://play.google.com/store/apps/details?id=${PACKAG
  */
 export const PRIVACY_POLICY_URL = "https://lucashdo.com/teste-de-qi/privacy";
 
+/**
+ * Termos de Serviço — o Google Play pede o link para quem se declara comerciante.
+ * Linkado na folha "Sobre o teste", ao lado da política de privacidade.
+ */
+export const TERMS_OF_SERVICE_URL = "https://lucashdo.com/teste-de-qi/terms";
+
 export const SUPPORT_EMAIL = "lucas.diniz.hdo@gmail.com";
