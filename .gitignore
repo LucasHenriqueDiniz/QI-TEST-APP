@@ -45,3 +45,6 @@ __pycache__/
 data/staging/patterns/**/*.png
 data/staging/patterns/*.png
 build-out/
+
+# Google Play service account key used by `eas submit` (never commit)
+secrets/
