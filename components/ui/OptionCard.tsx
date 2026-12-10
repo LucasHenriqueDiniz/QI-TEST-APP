@@ -67,7 +67,7 @@ export function OptionCard({ letter, label, selected, onPress }: OptionCardProps
   return (
     <AnimatedPressable
       accessibilityRole="radio"
-      accessibilityState={{ selected }}
+      aria-checked={selected}
       accessibilityLabel={`${letter}. ${label}`}
       onPress={handlePress}
       onPressIn={() => {

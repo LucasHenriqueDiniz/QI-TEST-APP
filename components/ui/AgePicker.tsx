@@ -72,7 +72,7 @@ export function AgePicker({ visible, selected, onSelect, onClose }: AgePickerPro
               return (
                 <Pressable
                   accessibilityRole="radio"
-                  accessibilityState={{ selected: active }}
+                  aria-checked={active}
                   onPress={() => onSelect(item)}
                   style={({ pressed }) => [
                     styles.row,

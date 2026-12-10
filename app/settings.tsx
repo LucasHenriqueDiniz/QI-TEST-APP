@@ -132,7 +132,7 @@ export default function Settings() {
               <Pressable
                 key={option.value}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                aria-checked={active}
                 onPress={() => setPreference(option.value)}
                 style={[
                   styles.segment,
@@ -171,7 +171,7 @@ export default function Settings() {
               <Pressable
                 key={language.code}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                aria-checked={active}
                 onPress={() => changeLanguage(language.code)}
                 style={[styles.row, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border }]}
               >
