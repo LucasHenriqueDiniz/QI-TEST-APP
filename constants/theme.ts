@@ -116,7 +116,9 @@ const light: Palette = {
 
   text: "#14142B",
   textMuted: "#63637E",
-  textFaint: "#6E6E8A",
+  // `#6E6E8A` dava 4.31:1 sobre `surfaceAlt` (a contagem "20 questões" no
+  // seletor de modo da Home), abaixo dos 4.5 de texto.
+  textFaint: "#696985",
 
   primary: "#5B4FE9",
   primaryText: "#5B4FE9",
@@ -145,7 +147,8 @@ const light: Palette = {
 
   success: "#0F9D58",
   successSoft: "#E3F5EC",
-  danger: "#D92D46",
+  // `#D92D46` dava 4.45:1 sobre `surface` ("Limpar histórico" nos Ajustes).
+  danger: "#CC2841",
   dangerSoft: "#FCE8EC",
 
   shadow: "#14142B",

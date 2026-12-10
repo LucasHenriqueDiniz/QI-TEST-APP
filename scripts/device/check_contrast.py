@@ -40,6 +40,10 @@ PAIRS = [
     (("primary",), "paperSelected", GRAPHIC, "selection ring on a figure tile"),
     (("textMuted",), "surfaceAlt", TEXT, "label on a disabled filled button"),
     (("primaryText",), "primarySoft", TEXT, "milestone chip, selected option text"),
+    (("textFaint",), "surfaceAlt", TEXT, "question count on an unselected home mode"),
+    (("danger",), "background", TEXT, "error message on the page"),
+    (("danger",), "surface", TEXT, "'Limpar histórico' row on a settings card"),
+    (("danger",), "dangerSoft", TEXT, "danger chip"),
     # `category.*` is nested in the palette; the parser flattens it, so the
     # area names are tokens. The category line draws them as text on the page.
     (("patterns",), "background", TEXT, "category line: Raciocínio visual"),
