@@ -81,6 +81,7 @@ export const pt = {
       title: "Teste de QI",
       counter: "{{current}}/{{total}}",
       counterA11y: "Questão {{current}} de {{total}}",
+      progressA11y: "Progresso do teste",
       remaining: "faltam {{count}}",
       remainingOne: "falta 1",
       lastQuestion: "última",

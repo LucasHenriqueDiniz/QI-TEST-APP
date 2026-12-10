@@ -81,6 +81,7 @@ export const es = {
       title: "Test de CI",
       counter: "{{current}}/{{total}}",
       counterA11y: "Pregunta {{current}} de {{total}}",
+      progressA11y: "Progreso del test",
       remaining: "faltan {{count}}",
       remainingOne: "falta 1",
       lastQuestion: "última",
