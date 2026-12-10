@@ -413,6 +413,7 @@ export default function Test() {
         <SegmentedProgress
           total={total}
           answered={index}
+          accessibilityLabel={t("test.progressA11y")}
           style={styles.progress}
         />
       </TopBar>

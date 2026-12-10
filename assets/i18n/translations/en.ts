@@ -81,6 +81,7 @@ export const en = {
       title: "IQ Test",
       counter: "{{current}}/{{total}}",
       counterA11y: "Question {{current}} of {{total}}",
+      progressA11y: "Test progress",
       remaining: "{{count}} left",
       remainingOne: "1 left",
       lastQuestion: "last one",

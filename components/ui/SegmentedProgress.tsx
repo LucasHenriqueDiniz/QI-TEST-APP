@@ -16,6 +16,8 @@ interface SegmentedProgressProps {
   total: number;
   /** Questões já respondidas. */
   answered: number;
+  /** Nome lido pelo leitor de tela; sem ele a barra é só um número solto. */
+  accessibilityLabel: string;
   style?: ViewStyle;
 }
 
@@ -25,13 +27,18 @@ interface SegmentedProgressProps {
  * preenchimento é `scaleX` com origem à esquerda — só transform, nada de
  * animar `width`. Um bloco que acaba de fechar dá um pulso.
  */
-export function SegmentedProgress({ total, answered, style }: SegmentedProgressProps) {
+export function SegmentedProgress({ total, answered, accessibilityLabel, style }: SegmentedProgressProps) {
   const fills = segmentFills(total, answered);
 
   return (
     <View
       accessibilityRole="progressbar"
-      accessibilityValue={{ min: 0, max: total, now: answered }}
+      accessibilityLabel={accessibilityLabel}
+      // aria-value* em vez de accessibilityValue: o react-native-web 0.21 ignora
+      // accessibilityValue, e no nativo os dois viram a mesma coisa.
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={answered}
       style={[styles.row, style]}
     >
       {fills.map((fill, index) => (
