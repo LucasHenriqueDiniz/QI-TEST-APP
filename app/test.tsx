@@ -56,6 +56,8 @@ const QUESTION_EXIT = SlideOutLeft.duration(motion.durations.exit * 1.5);
 const LETTERS = ["A", "B", "C", "D"];
 /** Lado do botão de ampliar da questão visual, em dp. */
 const ZOOM_BUTTON = 32;
+/** Lado da área de toque do botão de ampliar, em dp. */
+const ZOOM_TARGET = 48;
 
 /**
  * Rodadas de conferência, só no bundle de desenvolvimento. `patterns` abre os
@@ -454,19 +456,16 @@ export default function Test() {
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={t("questions.patterns.zoom")}
-                hitSlop={8}
                 onPress={() => setZoomed(true)}
-                style={({ pressed }) => [
-                  styles.zoomButton,
-                  { backgroundColor: colors.surfaceAlt, borderRadius: radius.pill },
-                  pressed && { opacity: 0.6 },
-                ]}
+                style={({ pressed }) => [styles.zoomTarget, pressed && { opacity: 0.6 }]}
               >
-                <Ionicons
-                  name="expand-outline"
-                  size={18}
-                  color={colors.text}
-                />
+                <View style={[styles.zoomButton, { backgroundColor: colors.surfaceAlt, borderRadius: radius.pill }]}>
+                  <Ionicons
+                    name="expand-outline"
+                    size={18}
+                    color={colors.text}
+                  />
+                </View>
               </Pressable>
             )}
             {/* Cobre o ícone e o nome da área; na questão visual para antes do
@@ -586,10 +585,20 @@ const styles = StyleSheet.create({
   categoryText: {
     flexShrink: 1,
   },
+  // O alvo tem 48 dp de verdade, não por hitSlop (que o web e o Accessibility
+  // Scanner não veem). A margem negativa devolve à linha a altura e a borda
+  // direita do círculo de 32, que fica onde estava.
+  zoomTarget: {
+    width: ZOOM_TARGET,
+    height: ZOOM_TARGET,
+    margin: -(ZOOM_TARGET - ZOOM_BUTTON) / 2,
+    marginLeft: "auto",
+    alignItems: "center",
+    justifyContent: "center",
+  },
   zoomButton: {
     width: ZOOM_BUTTON,
     height: ZOOM_BUTTON,
-    marginLeft: "auto",
     alignItems: "center",
     justifyContent: "center",
   },

@@ -134,8 +134,10 @@ export function PatternQuestion({
 
   return (
     <View>
+      {/* "button", não "imagebutton": o react-native-web não tem papel para
+          imagebutton e deixava um div com rótulo e sem papel. */}
       <Pressable
-        accessibilityRole="imagebutton"
+        accessibilityRole="button"
         accessibilityLabel={t("questions.patterns.zoom")}
         onPress={() => setZoomed(true)}
         style={[styles.card, { backgroundColor: colors.paper, borderRadius: radius.lg, borderColor: colors.border }]}
