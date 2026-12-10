@@ -73,7 +73,7 @@ export function FigureOption({ letter, selected, onPress, accessibilityLabel, wi
   return (
     <AnimatedPressable
       accessibilityRole="radio"
-      accessibilityState={{ selected }}
+      aria-checked={selected}
       accessibilityLabel={accessibilityLabel}
       onPress={handlePress}
       onPressIn={() => {

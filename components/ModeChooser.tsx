@@ -42,7 +42,7 @@ export function ModeChooser({ value, onChange }: ModeChooserProps) {
             <Pressable
               key={mode}
               accessibilityRole="radio"
-              accessibilityState={{ selected, disabled: !available }}
+              aria-checked={selected}
               accessibilityLabel={t(`home.modes.${mode}.a11y`, { count: roundLength(mode) })}
               disabled={!available}
               onPress={() => {
