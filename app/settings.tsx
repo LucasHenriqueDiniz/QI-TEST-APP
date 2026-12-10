@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Linking, Pressable, StyleSheet, Switch, View } from "react-native";
+import { Linking, Platform, Pressable, StyleSheet, Switch, View } from "react-native";
 import { AboutSheet } from "@/components/AboutSheet";
 import { ThemedText } from "@/components/ThemedText";
 import { AgePicker } from "@/components/ui/AgePicker";
@@ -97,7 +97,16 @@ export default function Settings() {
           padded={false}
           style={styles.below}
         >
-          <View style={styles.row}>
+          {/* A linha inteira é o switch: o alvo passa de 48 dp e o leitor de
+              tela lê um controle só. O Switch de dentro só mostra o estado. */}
+          <Pressable
+            accessibilityRole="switch"
+            aria-checked={haptics}
+            accessibilityLabel={t("settings.haptics.label")}
+            accessibilityHint={t("settings.haptics.hint")}
+            onPress={() => toggleHaptics(!haptics)}
+            style={styles.row}
+          >
             <Ionicons
               name="phone-portrait-outline"
               size={20}
@@ -112,14 +121,8 @@ export default function Settings() {
                 {t("settings.haptics.hint")}
               </ThemedText>
             </View>
-            <Switch
-              accessibilityLabel={t("settings.haptics.label")}
-              value={haptics}
-              onValueChange={toggleHaptics}
-              trackColor={{ false: colors.surfaceAlt, true: colors.primary }}
-              thumbColor={colors.surface}
-            />
-          </View>
+            <SwitchIndicator value={haptics} />
+          </Pressable>
         </Card>
       </Section>
 
@@ -269,6 +272,42 @@ export default function Settings() {
         onCancel={() => setConfirmClear(false)}
       />
     </Screen>
+  );
+}
+
+/**
+ * O estado de um switch cuja linha é o controle: não recebe toque nem foco.
+ * No web o `Switch` vira um `<input>` focável que nada consegue esconder do
+ * leitor de tela, então lá o trilho e o botão são desenhados à mão.
+ */
+function SwitchIndicator({ value }: { value: boolean }) {
+  const { colors } = useAppTheme();
+  const track = value ? colors.primary : colors.surfaceAlt;
+
+  return (
+    <View
+      pointerEvents="none"
+      importantForAccessibility="no-hide-descendants"
+      accessibilityElementsHidden
+    >
+      {Platform.OS === "web" ? (
+        <View style={[styles.webTrack, { backgroundColor: track }]}>
+          <View
+            style={[
+              styles.webThumb,
+              { backgroundColor: colors.surface, shadowColor: colors.shadow },
+              value && styles.webThumbOn,
+            ]}
+          />
+        </View>
+      ) : (
+        <Switch
+          value={value}
+          trackColor={{ false: colors.surfaceAlt, true: colors.primary }}
+          thumbColor={colors.surface}
+        />
+      )}
+    </View>
   );
 }
 
@@ -424,6 +463,24 @@ const styles = StyleSheet.create({
   },
   below: {
     marginTop: 12,
+  },
+  // Mesmas medidas do Switch do react-native-web: trilho de 40×14, botão de 20.
+  webTrack: {
+    width: 40,
+    height: 14,
+    borderRadius: 7,
+    justifyContent: "center",
+  },
+  webThumb: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.3,
+    shadowRadius: 2,
+  },
+  webThumbOn: {
+    alignSelf: "flex-end",
   },
   version: {
     marginTop: 16,
