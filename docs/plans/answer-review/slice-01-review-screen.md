@@ -86,7 +86,7 @@ The slice stays `doing` until the phone rows are run.
 | the 8 answered before it | the right one shows as chosen; the 7 wrong ones show the right answer and the "não foi guardada" line |
 | clear history | removes `testAnswers` |
 | a date with no stored round, by link | "As respostas deste teste não foram guardadas.", no crash |
-| axe on the list and four questions, light and dark | no contrast, role or name failure on the new controls; touch targets ≥ 48. What remains is the page shell of the web build (`document-title`, `region`) and `label-content-name-mismatch` on the rows |
+| axe on the list and four questions, light and dark | no contrast, role or name failure on the new controls; touch targets ≥ 48. What remains is the page shell of the web build (`document-title`, `region`). `label-content-name-mismatch` showed on the rows with no check icon: axe joins the text of a row with nothing in between, so "Questão 1" and "Ver resposta" read as "1Ver", which is not in the label. A space after the name clears it (6 rows to 0 on the same data); the label TalkBack reads did not change |
 | pt, en and es | read on screen; "Tu respuesta, correcta" fits one line under a figure |
 | the app on a phone, font scale 1.3, TalkBack | not run: no `adb` or phone on this PC |
 
