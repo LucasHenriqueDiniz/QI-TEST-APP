@@ -3,7 +3,6 @@ export const es = {
     common: {
       cancel: "Cancelar",
       close: "Cerrar",
-      share: "Compartir",
       home: "Inicio",
       tapToClose: "Toca para cerrar",
     },
@@ -28,10 +27,6 @@ export const es = {
       subtitle: "{{count}} preguntas de lógica, patrones visuales y vocabulario.",
       start: "Empezar test",
       resume: {
-        title: "Test en curso",
-        message: "Dejaste un test a medias. ¿Quieres continuar donde lo dejaste?",
-        continue: "Continuar",
-        restart: "Empezar de nuevo",
         button: "Continuar test",
       },
       tagline: "Descubre tu CI",
@@ -78,7 +73,6 @@ export const es = {
       },
     },
     test: {
-      title: "Test de CI",
       counter: "{{current}}/{{total}}",
       counterA11y: "Pregunta {{current}} de {{total}}",
       progressA11y: "Progreso del test",

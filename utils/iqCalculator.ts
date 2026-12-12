@@ -74,13 +74,3 @@ export function getIQClassification(iq: number): string {
   if (iq >= 70) return "classifications.borderline";
   return "classifications.veryLow";
 }
-
-export function getIQDescription(iq: number): string {
-  if (iq >= 130) return "descriptions.veryHigh";
-  if (iq >= 120) return "descriptions.high";
-  if (iq >= 110) return "descriptions.aboveAverage";
-  if (iq >= 90) return "descriptions.average";
-  if (iq >= 80) return "descriptions.belowAverage";
-  if (iq >= 70) return "descriptions.borderline";
-  return "descriptions.veryLow";
-}
