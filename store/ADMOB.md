@@ -53,9 +53,9 @@ Integração completa. O projeto está no **Expo SDK 57 (RN 0.86.2)** com
 > toca o bundle JS. As duas verificações do projeto são cegas para essa classe
 > de erro por construção. Só um build nativo detecta.
 >
-> ⚠ **O único build nativo já feito foi no SDK 52** (EAS `e32118c6`). Nada foi
-> compilado nativamente desde a migração — rode um build EAS antes de assumir
-> que está tudo de pé.
+> Último build nativo conferido em aparelho: `preview` e729f494, SDK 57,
+> 29/10/2026 (`docs/plans/ui-redesign/slice-11-release-check-and-screenshots.md`).
+> A cada SDK novo, a prova é um build novo.
 
 | Peça | Arquivo | Estado |
 |---|---|---|
@@ -73,15 +73,16 @@ Integração completa. O projeto está no **Expo SDK 57 (RN 0.86.2)** com
 
 ## Onde os anúncios aparecem, e por quê
 
-**Banner ancorado** no rodapé de todas as cinco telas — Início, Teste,
-Resultado, Histórico e Ajustes. Formato `ANCHORED_ADAPTIVE_BANNER`, que se
-ajusta à largura do aparelho e rende mais que o banner fixo de 320×50.
+**Banner ancorado** no rodapé de cinco telas — Início, Teste, Resultado,
+Histórico e Ajustes. Formato `ANCHORED_ADAPTIVE_BANNER`, que se ajusta à largura
+do aparelho e rende mais que o banner fixo de 320×50. As outras telas
+(velocidade, conclusão e revisão das respostas) não têm banner.
 
-O contêiner tem altura zero até o anúncio carregar. Sem isso, sobraria uma faixa
-cinza toda vez que a requisição falhasse — offline, sem preenchimento ou
-consentimento negado — que é exatamente quando o app precisa parecer normal.
+A altura fica reservada desde a abertura da tela, com ou sem anúncio: o AdMob
+pede um espaço que não desloque o conteúdo. A faixa vazia tem a cor do fundo
+(decisão D2 em `docs/architecture/ARCHITECTURE.md`).
 
-**Intersticial entre o fim do teste e o resultado**, em `app/test.tsx`. É o
+**Intersticial entre o fim do teste e o resultado**, em `app/finishing.tsx`. É o
 ponto de maior receita: 100% de quem termina o teste passa por ali, e a
 expectativa pelo número segura a pessoa durante o anúncio.
 
@@ -111,9 +112,9 @@ linha.
 — rewarded sem recompensa é só um intersticial com passos a mais.
 
 Para isso valer a pena seria preciso criar conteúdo que as pessoas queiram
-depois do resultado. O candidato natural: **revisão das questões erradas, com a
-resposta certa e a explicação**. A curiosidade é genuína naquele momento, e o
-resultado principal continua grátis, então não é paywall disfarçado.
+depois do resultado. A revisão das respostas já existe e é grátis; o candidato
+seria a **explicação de cada questão**. A curiosidade é genuína naquele momento,
+e o resultado principal continua grátis, então não é paywall disfarçado.
 
 **Anúncio ao abrir (app open).** Disponível no SDK já instalado
 (`useAppOpenAd`), mas irrita quem abre o app só para consultar o histórico.
@@ -214,8 +215,8 @@ Selecione o app, escolha os idiomas (pt, en, es), cole a URL da política de
 privacidade e publique. Também crie a mensagem de **IDFA** se for lançar no iOS.
 
 Sem isso publicado, `AdsConsent.gatherConsent()` não tem formulário para
-apresentar e os usuários europeus recebem anúncios não personalizados — ou
-nenhum.
+apresentar, e sem consentimento resolvido (`canRequestAds`) o app não pede
+anúncio nenhum.
 
 ### 6. Testar antes de publicar
 
@@ -232,13 +233,14 @@ eas build --platform android --profile preview   # gera APK instalável
 
 ### 7. Atualizar a Play Store antes de enviar
 
-Três coisas mudam de estado quando o AdMob entra:
+Três coisas mudam de estado quando o AdMob entra. As três estão feitas; o que
+falta para publicar fica em `CHECKLIST.md`.
 
-- [ ] **Ficha do app → "Contém anúncios": SIM** (estava "Não")
-- [ ] **Data safety**: marcar `Advertising ID` em "Dados coletados" e
+- [x] **Ficha do app → "Contém anúncios": SIM** (estava "Não")
+- [x] **Data safety**: marcar `Advertising ID` em "Dados coletados" e
       `Approximate location` se aplicável; marcar como **compartilhado com
       terceiros** (Google)
-- [ ] **Política de privacidade**: publicar a versão em
+- [x] **Política de privacidade**: publicar a versão em
       `store/privacy-page/index.html`, que já contém a seção 3 sobre AdMob
 
 Declarar "não contém anúncios" num app com AdMob é uma das causas mais comuns de

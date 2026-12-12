@@ -1,28 +1,33 @@
 # Teste de QI
 
-Aplicativo de teste de QI em React Native (Expo Router), com 30 questões
-sorteadas por rodada entre um banco de mais de 100, resultado com percentil e
-desempenho por área, histórico de evolução e três idiomas.
+Aplicativo de teste de QI em React Native (Expo Router), com três modos (20, 40
+ou 90 questões) sorteados de um banco de 188, resultado com faixa, percentil e
+desempenho por área, revisão das respostas, histórico de evolução e três idiomas.
 
-Gratuito e sem compras. Funciona offline — nenhum dado sai do aparelho.
+Gratuito e sem compras. O teste funciona offline e as respostas ficam no
+aparelho; só os anúncios usam a internet.
 
 | | |
 |---|---|
 | **Package** | `com.lhdiniz.testeqi` (imutável após o 1º upload) |
-| **Expo SDK** | 52 |
+| **Expo SDK** | 57 |
 | **Idiomas** | pt · en · es |
 
 ## Rodando localmente
 
 ```bash
 yarn install
-yarn start          # Metro; abra no Expo Go ou num dev build
-yarn android        # direto no emulador/aparelho Android
+git config core.hooksPath .githooks         # uma vez por clone: tira atribuição de IA das mensagens de commit
+npx expo start --dev-client --localhost     # Metro
 ```
+
+O app não abre no Expo Go, porque o AdMob é um módulo nativo: instale antes o
+build `development` do EAS (`store/CHECKLIST.md`, "Build").
 
 Verificações:
 
 ```bash
+yarn test                                 # banco, sorteio, pontuação, armazenamento
 npx tsc --noEmit                          # tipos
 npx expo export --platform android        # confirma que o bundle fecha
 ```
@@ -30,21 +35,28 @@ npx expo export --platform android        # confirma que o bundle fecha
 ## Estrutura
 
 ```
-app/                 6 telas planas (expo-router)
-  _layout.tsx        Stack raiz + ThemeProvider
-  index.tsx          Home
+app/                 Uma tela por rota (expo-router)
+  _layout.tsx        Stack raiz + ThemeProvider + AdsProvider
+  index.tsx          Home e seletor de modo
   test.tsx           Teste
+  speed.tsx          Tarefa de velocidade, opcional (Normal e Detalhado)
+  finishing.tsx      Conclusão, antes do intersticial
   results.tsx        Resultado
+  review.tsx         Lista das respostas de um teste
+  answer.tsx         Uma questão respondida, com a certa
   history.tsx        Histórico
   settings.tsx       Ajustes
 
-components/ui/       Primitivas (Button, Card, Screen, ProgressBar, ScoreCurve…)
+components/ui/       Primitivas (Button, Card, Screen, AdSlot, BellCurve…)
 constants/theme.ts   Tokens de design — fonte única de cor/espaço/tipografia
-context/             ThemeContext (claro/escuro/sistema, persistido)
+context/             Tema (claro/escuro/sistema) e anúncios (consentimento + SDK)
 data/questions.ts    Metadados das questões (categoria, peso, dificuldade)
 assets/i18n/         Textos das questões e da interface, por idioma
-assets/questions/    150 SVGs das matrizes de padrão
-utils/iqCalculator   Pontuação, percentil e recorte por categoria
+assets/questions/    270 SVGs das matrizes de padrão
+utils/               Lógica sem React: pontuação, sorteio, armazenamento, revisão
+tests/               Testes em Node puro
+scripts/device/      Conferências num aparelho por USB
+docs/architecture/   Decisões de produto (D1–D9) e por que foram tomadas
 store/               Material de publicação (ASO, fichas, privacidade)
 ```
 
@@ -59,13 +71,15 @@ store/               Material de publicação (ASO, fichas, privacidade)
 
 ## Como a pontuação é calculada
 
-`utils/iqCalculator.ts` soma o peso das questões acertadas, divide pelo peso
-total **das questões respondidas** (um teste interrompido não é penalizado),
-converte para z-score contra uma calibração fixa e mapeia para a escala de média
-100 e desvio 15. O percentil sai da CDF normal.
+`utils/scoring/eap.ts` estima a habilidade (EAP, modelo de item de três
+parâmetros) a partir da dificuldade de cada questão **respondida** — um teste
+interrompido não é penalizado — e mapeia para a escala de média 100 e desvio 15,
+com uma faixa em volta do número. O percentil sai da CDF normal. Os índices
+Verbal e Raciocínio só aparecem no Detalhado, e a tarefa de velocidade fica fora
+do QI. A escolha está em `docs/architecture/ARCHITECTURE.md` (D6 a D8).
 
 Não é um teste normatizado — não há amostra populacional. As constantes de
-calibração (`EXPECTED_RATIO`, `RATIO_SPREAD`) são o único ponto a ajustar se um
+calibração (`GUESSING`, `SLOPE`, `LOCATION`) são o único ponto a ajustar se um
 dia houver dados reais.
 
 ## Publicação
@@ -77,8 +91,8 @@ Todo o material está em `store/`:
 - `privacy-page/` — política de privacidade em HTML, pronta para hospedar
 - `ADMOB.md` — integração de anúncios e passo a passo do console
 - `ICON-BRIEF.md` — prompts para gerar ícone e feature graphic
-- `CHECKLIST.md` — passo a passo até a produção
-- `screenshots/` — rascunhos gerados do build web, para enquadramento
+- `CHECKLIST.md` — o que falta até a produção, no topo, e o registro do que já foi feito
+- `screenshots/` — as 6 capturas por idioma (como refazer: `scripts/store/README.md`)
 
 ## Anúncios
 
@@ -101,8 +115,9 @@ anúncio real em build de desenvolvimento é violação dos termos do AdMob.
 | Intersticial com trava de frequência | `hooks/useGatedInterstitial.ts` |
 | IDs e limites | `constants/ads.ts` |
 
-Banner ancorado no rodapé das cinco telas; só ocupa altura depois de carregar,
-para não deixar faixa vazia quando a requisição falha.
+Banner ancorado no rodapé de Início, Teste, Resultado, Histórico e Ajustes, com a
+altura reservada antes de carregar, para o layout não pular (decisão D2). Sem
+consentimento resolvido pelo UMP, nenhum anúncio é pedido.
 
 O intersticial aparece entre o fim do teste e o resultado, inclusive no primeiro
 teste — decisão deliberada para um app de sessão única, explicada em

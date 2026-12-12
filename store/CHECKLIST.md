@@ -1,6 +1,70 @@
 # Checklist de publicação
 
-Ordem sugerida. Os itens marcados já estão feitos no código.
+O que falta está em "Falta fazer". Depois dela vem só o registro do que já foi
+feito e do que mudou de rumo: não há passo aberto lá embaixo.
+
+## Falta fazer
+
+Revisto em 12/12/2026 lendo o repositório, sem abrir o Play Console.
+
+### 1. Conferir no Play Console
+
+O Play já recebeu as versões 8 e 9 (commits `2c906ea` e `3f2c4a0`), então parte
+disto pode já estar feita. Marque o que estiver.
+
+- [ ] URL da política de privacidade colada em Política do app → Política de
+      privacidade: `https://lucashdo.com/teste-de-qi/privacy`
+- [ ] Capturas de tela nos 3 idiomas — os arquivos estão em `store/screenshots/`
+- [ ] Faixa "Teste fechado - Alpha" com uma versão enviada para revisão
+
+### 2. Versão nova, com "Revisar respostas"
+
+- [ ] Build `preview`, instalado no celular, e `release_gate.py` com todos os
+      itens em `PASS` (comandos no `CLAUDE.md`, "Releasing")
+- [ ] As conferências no celular, logo abaixo
+- [ ] Build `production` e AAB na faixa de teste fechado. O `eas submit` não
+      serve para isso: no `eas.json` ele manda um rascunho para a faixa de
+      **produção**. Suba o arquivo pelo Play Console
+
+**No celular.** Nada disto foi visto num aparelho; os testes foram no navegador,
+em 12/12/2026.
+
+- [ ] **Atualizar sem perder nada.** Na versão antiga, termine um teste e pare
+      outro no meio. Instale a nova por cima, sem desinstalar: o histórico
+      continua lá e o teste parado abre na mesma questão. Se o Android recusar
+      a instalação por cima do app da Play, teste pelo teste interno da Play
+- [ ] **Revisar.** Termine um teste de 20 errando algumas de propósito e toque
+      em "Revisar respostas": o que você marcou e a resposta certa conferem,
+      numa questão de figura e numa de texto
+- [ ] **Teste longo.** Termine um de 40 com a tarefa de velocidade e abra a
+      revisão
+- [ ] **Letra grande** (a meta do app é 130% do padrão): início, lista, questão
+      de figura e resultado sem texto cortado
+- [ ] **TalkBack:** a lista fala "Questão 1, Ver resposta"; a questão fala qual
+      foi a sua resposta e qual é a certa
+- [ ] **Limpar o histórico** em Ajustes: some tudo e o app abre normal
+- [ ] **Modo avião:** dá para terminar um teste e ver o resultado
+- [ ] **Anúncios depois do modo avião:** com o app recém-instalado e aberto pela
+      primeira vez sem internet, não aparece anúncio. Feche, ligue a internet e
+      abra de novo: o banner volta
+
+### 3. Teste fechado
+
+- [ ] 12 testadores que **aceitaram** participar (e-mails Google de amigos,
+      família, grupos de dev). Na última anotação a lista tinha 1, o do dono
+- [ ] 14 dias seguidos — se um testador sair, o contador pode voltar
+- [ ] Solicitar acesso à produção
+
+### 4. Depois de publicar
+
+- [ ] Vincular o app do AdMob à ficha da Play Store — o status é "Requer
+      revisão", e a revisão só começa com o app vinculado
+- [ ] Monitorar Android vitals (ANR e crash rate) na primeira semana
+- [ ] Deixar título e descrição parados por 30 dias antes de avaliar ASO
+
+---
+
+# Registro
 
 ## 0. Bloqueador de 16 KB — RESOLVIDO
 
@@ -74,10 +138,8 @@ Detalhe completo em `ADMOB.md` e no cabeçalho de
       ligado em todos os países. Sem ela o app logava "no form(s) configured"
       a cada abertura; depois, 0 erros em 3 aberturas e o UMP grava
       `IABTCF_gdprApplies=0` no Brasil
-- [ ] Vincular o app à ficha da Play Store depois de publicar — o status hoje é
-      "Requer revisão", e a revisão só começa quando o app estiver vinculado
 
-## 2. Arte — ícone e feature graphic prontos, faltam as capturas
+## 2. Arte — pronta
 
 O ícone é a grade 3×3 com a célula faltando, do prompt principal de
 `ICON-BRIEF.md`. Todos os derivados saem do mesmo arquivo de origem.
@@ -93,7 +155,7 @@ O violeta do arquivo gerado saiu em `#523CE6`; os derivados foram normalizados
 para o `#5B4FE9` da marca, senão o `icon.png` e o fundo do ícone adaptativo
 (definido no `app.json`) apareceriam em tons diferentes no mesmo aparelho.
 
-## 3. Política de privacidade — no ar, falta colar no Play Console
+## 3. Política de privacidade — no ar
 
 A página pronta (HTML autocontido, pt + en, tema claro/escuro) está em
 `store/privacy-page/index.html`.
@@ -106,14 +168,15 @@ A página pronta (HTML autocontido, pt + en, tema claro/escuro) está em
       que a política está no ar, o `<title>` prova
 - [x] Conferir que a URL bate com `PRIVACY_POLICY_URL` em `constants/app.ts`
       (e é a mesma cadastrada na mensagem de consentimento do AdMob)
-- [ ] Colar a URL no Play Console (Política do app → Política de privacidade)
+- [x] Texto com as respostas guardadas para a revisão — no ar, conferido em
+      12/12/2026
 
 O que o Google verifica: página pública, sem login, não editável por terceiros,
 que cite o app pelo nome e descreva a coleta do AdMob. Link quebrado depois de
 publicado é violação de política — por isso o domínio próprio é preferível ao
 GitHub Pages, que muda de URL se você renomear o repositório.
 
-## 4. Play Console — tudo pronto menos as capturas e o AAB
+## 4. Play Console
 
 Conta **pessoal** "Amayacrab" (é o nome que aparece como desenvolvedor na
 loja). App criado em 19/10/2026 como "Teste de QI - Quiz de Lógica".
@@ -124,8 +187,6 @@ loja). App criado em 19/10/2026 como "Teste de QI - Quiz de Lógica".
       chave final; a keystore do EAS vira chave de upload) e leis de exportação
 - [x] Ficha pt-BR (padrão), es-419 e en-US: título, descrições, ícone e um
       feature graphic por idioma, tudo de `store/`
-- [ ] **Capturas de tela nos 3 idiomas** — prontas em `store/screenshots/`; falta subir no Play Console
-      (`docs/pitches/ui-redesign.md`)
 - [x] Categoria Educação, contato `lucas.diniz.hdo@gmail.com`, site
       `https://lucashdo.com` (o site da ficha é onde o AdMob procura o
       `app-ads.txt`)
@@ -191,29 +252,11 @@ segredo só esconde o problema.
 - [x] Instalar o APK num aparelho e confirmar que o app abre e o banner carrega
       — Galaxy A15, Android 16: teste completo de 30 questões, banner em todas
       as telas, intersticial antes do resultado, histórico e tema claro
-- [ ] Gerar o AAB de produção e testá-lo em aparelho real antes de subir
-- [ ] Build `preview` e depois `production`
-- [ ] Testar o `.aab` num aparelho real antes de enviar
-
-### No celular, antes de lançar a versão com "Revisar respostas"
-
-Nada disto foi visto num aparelho; os testes foram no navegador, em 12/12/2026.
-
-- [ ] **Atualizar sem perder nada.** Na versão antiga, termine um teste e pare
-      outro no meio. Instale a nova por cima, sem desinstalar: o histórico
-      continua lá e o teste parado abre na mesma questão. Se o Android recusar
-      a instalação por cima do app da Play, teste pelo teste interno da Play
-- [ ] **Revisar.** Termine um teste de 20 errando algumas de propósito e toque
-      em "Revisar respostas": o que você marcou e a resposta certa conferem,
-      numa questão de figura e numa de texto
-- [ ] **Teste longo.** Termine um de 40 com a tarefa de velocidade e abra a
-      revisão
-- [ ] **Letra grande** (a meta do app é 130% do padrão): início, lista, questão
-      de figura e resultado sem texto cortado
-- [ ] **TalkBack:** a lista fala "Questão 1, Ver resposta"; a questão fala qual
-      foi a sua resposta e qual é a certa
-- [ ] **Limpar o histórico** em Ajustes: some tudo e o app abre normal
-- [ ] **Modo avião:** dá para terminar um teste e ver o resultado
+- [x] Build `preview` e depois `production` — EAS `e729f494` e `c8117af5`,
+      29/10/2026; o `preview` passou em todos os itens do `release_gate.py` no A15
+- [x] Versões 8 e 9 no Play, com os avisos dele corrigidos: recurso de tela em
+      pé opcional (`2c906ea`), R8 e termos de serviço (`2d0fa6d`), recursos sem
+      uso fora do APK (`3f2c4a0`)
 
 ### O que o EAS envia, e o que ele deixa para trás
 
@@ -236,19 +279,13 @@ o EAS o ignoraria e ainda avisaria a cada build. Não recoloque.
 ## 6. Teste fechado — o gargalo real
 
 Contas pessoais criadas depois de novembro de 2023 precisam de **12 testadores
-rodando o app por 14 dias seguidos** antes de poder publicar em produção.
+rodando o app por 14 dias seguidos** antes de poder publicar em produção. O
+painel do Play confirma a regra: 12 que **aceitaram** participar, por 14 dias.
 
 - [x] Faixa "Teste fechado - Alpha": Brasil, lista "Testadores Teste de QI",
-      feedback em `lucas.diniz.hdo@gmail.com`. Falta só criar a versão (AAB)
-      e enviar para revisão
-- [ ] Juntar 12 e-mails Google (amigos, família, grupos de dev) — hoje a
-      lista tem 1, o do dono. O painel do Play confirma a regra: 12 que
-      **aceitaram** participar, por 14 dias
-- [ ] Manter os 14 dias sem interrupção — se um testador sair, o contador
-      pode voltar
-- [ ] Só então solicitar acesso à produção
+      feedback em `lucas.diniz.hdo@gmail.com`
 
-Comece isso **cedo**. É o item de maior prazo do projeto e não depende de código.
+É o item de maior prazo do projeto e não depende de código.
 
 > **Superado em 19/10/2026** pelas decisões D6–D9 (`docs/architecture/ARCHITECTURE.md`)
 > e por `docs/research/scoring-modes/README.md`: os modos passam a ser
@@ -257,7 +294,7 @@ Comece isso **cedo**. É o item de maior prazo do projeto e não depende de cód
 > lançamento espera tudo isso. O texto abaixo fica como registro da análise
 > anterior (15/30/60).
 
-### Trabalho para rodar durante os 14 dias
+### Plano antigo dos modos (15/30/60) — superado
 
 O contador corre sozinho, então este é o momento de mexer no app sem custo de
 prazo. Decidido: **três modos de teste — Rápido 15, Padrão 30, Completo 60.**
@@ -269,31 +306,22 @@ teste usaria o pool inteiro da maior categoria, e o rejogo perderia variedade.
 Em 60, padrões usa 24 de 30 e as demais sobram. Passar disso exige ampliar o
 banco de padrões, a um custo de 5 SVGs por questão nova.
 
-- [ ] `hooks/useQuestionSelection.ts` — um `BLUEPRINT` por modo
-- [ ] **`utils/iqCalculator.ts` — `RATIO_SPREAD` por modo.** Hoje é `0.18` fixo.
-      O ruído amostral do acerto cai com √n, então o mesmo divisor aplicado a 15
-      e a 60 questões faz o modo curto cuspir scores mais extremos e o longo
-      achatar todo mundo perto de 100. Sem isso, a mesma pessoa tira 132 no
-      Rápido e 106 no Completo — e isso vira avaliação de 1 estrela dizendo que
-      o app é aleatório
-- [ ] Seletor de modo na home
-- [ ] Guardar o modo em `types/storage.ts`, senão o histórico compara maçã com
-      laranja
-- [ ] Chaves novas nos **três** arquivos de `assets/i18n/translations/`
-- [ ] Atualizar as 3 fichas, os 3 feature graphics e o README — todos dizem
-      "30 questões" hoje. Na descrição curta, "15, 30 ou 60" cabe em 66 dos 80
-      caracteres e é diferencial real: o concorrente típico tem 20–30 fixas
+- `hooks/useQuestionSelection.ts` — um `BLUEPRINT` por modo
+- **`utils/iqCalculator.ts` — `RATIO_SPREAD` por modo.** Hoje é `0.18` fixo.
+  O ruído amostral do acerto cai com √n, então o mesmo divisor aplicado a 15
+  e a 60 questões faz o modo curto cuspir scores mais extremos e o longo
+  achatar todo mundo perto de 100. Sem isso, a mesma pessoa tira 132 no
+  Rápido e 106 no Completo — e isso vira avaliação de 1 estrela dizendo que
+  o app é aleatório
+- Seletor de modo na home
+- Guardar o modo em `types/storage.ts`, senão o histórico compara maçã com
+  laranja
+- Chaves novas nos **três** arquivos de `assets/i18n/translations/`
+- Atualizar as 3 fichas, os 3 feature graphics e o README — todos dizem
+  "30 questões" hoje. Na descrição curta, "15, 30 ou 60" cabe em 66 dos 80
+  caracteres e é diferencial real: o concorrente típico tem 20–30 fixas
 
-## 7. Depois de publicar
-
-- [ ] Monitorar Android vitals (ANR e crash rate) na primeira semana
-- [ ] Deixar título e descrição parados por 30 dias antes de avaliar ASO
-
----
-
-## Ordem cronológica sugerida
-
-Como o teste fechado leva 14 dias parado, vale disparar em paralelo:
+## 7. Ordem cronológica planejada em outubro
 
 ```
 Dia 1     Conta de desenvolvedor + verificação de identidade

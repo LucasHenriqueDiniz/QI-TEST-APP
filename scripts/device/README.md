@@ -36,9 +36,9 @@ adb install -r "$TMPDIR/eas-cli-nodejs/eas-build-run-cache/<project>_<build id>.
 All Python scripts run with `python3 -I` and need nothing beyond the standard
 library. Exit 0 means pass.
 
-| script | checks | today (2026-10-19) |
+| script | checks | last result |
 |---|---|---|
-| `check_contrast.py` | WCAG pairs of the colour tokens in `constants/theme.ts`; no device | 13 failing pairs → exit 1 |
+| `check_contrast.py` | WCAG pairs of the colour tokens in `constants/theme.ts`; no device | 0 failing pairs → exit 0 (2026-12-12); 13 before the redesign |
 | `answer_all.py [--start] [--seed N] [--max N]` | answers the test on screen to the end; `N/N` (stops after `--max`, 100, questions) | `30/30` → exit 0; Detalhado `90/90` (2026-10-28) |
 | `check_fit.py [--require LABEL] [--options N]` | options, primary button and labels fully visible, none clipped by their scroll viewport, none under the banner | q=69 alone: `FIT`; prompt margin pushed to 700 dp: `only 0 of 4 options on screen` → exit 1; to 250 dp: C and D clipped → exit 1 (2026-10-20) |
 | `check_fit_round.py [--only patterns] [--seed N]` | opens a round (every pattern item in order with `--only patterns`), runs `check_fit`'s rules on every question after the layout settles, answers it; `N/N fit` | pattern round: `30/30 fit` in light and dark; `54/54 fit` after the 05e merge (2026-10-28) → exit 0 |
@@ -57,7 +57,7 @@ library. Exit 0 means pass.
 | `check_pause.py [--answers N]` | answers N (5), system back → pause sheet, "Continuar o teste" keeps the question, back again → "Sair e continuar depois" → Home "Continuar teste" → counter N+1/total (no resume prompt since slice 08) | `PASS` (8 steps) → exit 0 (2026-10-20); `PASS` (7 steps) on the new Home (2026-10-29) |
 | `check_double_finish.py [--mode rapido] [--gap 0.08]` | two taps on the last question's "Ver meu resultado", `--gap` s apart; reads `testHistory` from the app's AsyncStorage: grew by 1 and that entry has as many answers as the round | `PASS`, history +1 with 20 answers → exit 0; without the guard: +2 (20 and 21 answers) (2026-10-20) |
 | `check_relink.py [--answers 5]` | a Normal round answered 5 times, then a link to `/test?mode=rapido` onto the open screen: the counter reads 1/20 | `PASS` (6/40 → 1/20) → exit 0; without the reset: 11/40 → 11/20 (2026-10-20) |
-| `ad_shift.py --screen home\|test\|results` | the screen frame (primary button, scroll viewport) is identical offline (no banner) and online (banner loaded) | test screen: viewport bottom 1978 → 1809 px when the banner loads → exit 1 |
+| `ad_shift.py --screen home\|test\|results` | the screen frame (primary button, scroll viewport) is identical offline (no banner) and online (banner loaded) | test screen: the frame does not move when the banner loads (2026-10-29); before slice 02 the viewport bottom went 1978 → 1809 px → exit 1 |
 | `check_16k.py <apk> [abis]` | 16 KB ELF and zip alignment of 64-bit native libs | 46/46 ok → exit 0 |
 | `cold.sh` | force-stop + open on Metro | — |
 | `shot.sh <name> [dir]` | screenshot, full and half size, into `$SHOTS_DIR` or `$TMPDIR/qi-shots` | — |

@@ -92,6 +92,6 @@ The slice stays `doing` until the phone rows are run.
 
 The web build replaces the ads SDK with an empty stand-in, outside the repo.
 
-**Before this reaches users.** `store/privacy-page/index.html` now says the
-chosen options are kept on the device. The live page is a copy in the portfolio
-repository and has to be updated by hand.
+**Privacy text.** `store/privacy-page/index.html` says the chosen options are
+kept on the device. The live page is a copy in the portfolio repository; it
+carried the new text on 2026-12-12.
