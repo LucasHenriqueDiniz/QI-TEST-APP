@@ -114,6 +114,9 @@ test. Decided 2026-10-19. The modes it mentioned moved before the release
 **Rules out.** Persisting chosen answers in this redesign, and the "Revise cada
 resposta" store screenshot for the first listing.
 
+**Update 2026-12-12.** The review is planned in
+`docs/plans/answer-review/slice-01-review-screen.md`, without explanations.
+
 ### D3 — The interstitial plays before Results, behind a finish screen
 
 **Context.** AdMob recommends the interstitial before the break page; Play's ads
