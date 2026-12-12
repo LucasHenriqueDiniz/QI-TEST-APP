@@ -106,7 +106,8 @@ function QuestionRow({ row, onPress }: { row: ReviewRow; onPress: () => void }) 
         variant="bodyStrong"
         style={styles.flex}
       >
-        {name}
+        {/* O espaço separa o nome do status no texto corrido da linha; sem ele, "Questão 1Ver resposta" não bate com o rótulo. */}
+        {`${name} `}
       </ThemedText>
       {row.isCorrect && (
         <Ionicons
