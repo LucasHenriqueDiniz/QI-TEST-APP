@@ -195,6 +195,26 @@ segredo só esconde o problema.
 - [ ] Build `preview` e depois `production`
 - [ ] Testar o `.aab` num aparelho real antes de enviar
 
+### No celular, antes de lançar a versão com "Revisar respostas"
+
+Nada disto foi visto num aparelho; os testes foram no navegador, em 12/12/2026.
+
+- [ ] **Atualizar sem perder nada.** Na versão antiga, termine um teste e pare
+      outro no meio. Instale a nova por cima, sem desinstalar: o histórico
+      continua lá e o teste parado abre na mesma questão. Se o Android recusar
+      a instalação por cima do app da Play, teste pelo teste interno da Play
+- [ ] **Revisar.** Termine um teste de 20 errando algumas de propósito e toque
+      em "Revisar respostas": o que você marcou e a resposta certa conferem,
+      numa questão de figura e numa de texto
+- [ ] **Teste longo.** Termine um de 40 com a tarefa de velocidade e abra a
+      revisão
+- [ ] **Letra grande** (a meta do app é 130% do padrão): início, lista, questão
+      de figura e resultado sem texto cortado
+- [ ] **TalkBack:** a lista fala "Questão 1, Ver resposta"; a questão fala qual
+      foi a sua resposta e qual é a certa
+- [ ] **Limpar o histórico** em Ajustes: some tudo e o app abre normal
+- [ ] **Modo avião:** dá para terminar um teste e ver o resultado
+
 ### O que o EAS envia, e o que ele deixa para trás
 
 O EAS empacota a **pasta de trabalho**, respeitando o `.gitignore` — não o
