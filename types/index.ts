@@ -19,6 +19,11 @@ export interface Answer {
   questionId: string;
   isCorrect: boolean;
   timeSpent: number;
+  /**
+   * Alternativa marcada, pela posição no banco (não na ordem exibida).
+   * Ausente nas respostas de um teste começado antes de o campo existir.
+   */
+  chosen?: number;
 }
 
 /** Desempenho agregado em uma categoria de questões. */

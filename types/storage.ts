@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
   hapticsEnabled: "hapticsEnabled",
   itemUsage: "itemUsage",
   reviewPromptedAt: "reviewPromptedAt",
+  testAnswers: "testAnswers",
 } as const;
 
 export type StorageKeys = keyof typeof STORAGE_KEYS;
@@ -45,6 +46,26 @@ export interface SpeedResult {
   seconds: number;
 }
 
+/** Uma resposta guardada para a revisão. */
+export interface StoredAnswer {
+  questionId: string;
+  /** Posição no banco da alternativa marcada. Ausente quando o app não a guardou. */
+  chosen?: number;
+  /** Ordem em que as alternativas apareceram (`RoundItem.optionOrder`). */
+  order: number[];
+}
+
+/**
+ * As respostas de uma rodada. Ficam fora do `HistoryItem` para o histórico
+ * que já existe não ser regravado e não crescer 90 respostas por teste.
+ */
+export interface AnsweredRound {
+  /** O `date` do `HistoryItem` desta rodada. */
+  date: string;
+  /** Na ordem em que as questões apareceram. */
+  answers: StoredAnswer[];
+}
+
 export interface UserData {
   name?: string;
   /** Guardado como string por vir de um seletor; converta com `Number()`. */
@@ -79,4 +100,6 @@ export interface StorageData {
   itemUsage: ItemUsage;
   /** Quando o app pediu avaliação pela última vez, em ms desde a época. */
   reviewPromptedAt: number;
+  /** Respostas das últimas rodadas, da mais recente para a mais antiga. */
+  testAnswers: AnsweredRound[];
 }

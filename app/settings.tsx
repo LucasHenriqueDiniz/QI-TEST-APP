@@ -61,6 +61,7 @@ export default function Settings() {
     setConfirmClear(false);
     await storage.removeItem("testHistory");
     await storage.removeItem("testProgress");
+    await storage.removeItem("testAnswers");
     setCleared(true);
   };
 
