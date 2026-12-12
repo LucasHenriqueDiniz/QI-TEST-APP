@@ -40,6 +40,11 @@ export interface Palette {
    * fica claro no escuro e sumiria sobre o papel.
    */
   onPaper: string;
+  /**
+   * Marca da resposta certa sobre `paper`. O `success` do escuro é claro e dá
+   * 1.76:1 sobre o papel; este serve aos dois modos.
+   */
+  onPaperSuccess: string;
 
   /** Texto principal. */
   text: string;
@@ -113,6 +118,7 @@ const light: Palette = {
   paper: "#FFFFFF",
   paperSelected: "#EDEBFE",
   onPaper: "#14142B",
+  onPaperSuccess: "#0B7A44",
 
   text: "#14142B",
   textMuted: "#63637E",
@@ -164,6 +170,7 @@ const dark: Palette = {
   paper: "#DCDCE8",
   paperSelected: "#D6D2FC",
   onPaper: "#14142B",
+  onPaperSuccess: "#0B7A44",
 
   text: "#F3F3F8",
   textMuted: "#A2A2C0",
