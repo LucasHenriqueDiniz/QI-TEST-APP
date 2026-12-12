@@ -33,6 +33,7 @@ import { useStorage } from "@/hooks/useStorage";
 import { Answer, TestMode } from "@/types";
 import { HistoryItem } from "@/types/storage";
 import { createActiveTimer } from "@/utils/activeTimer";
+import { answeredRound, keepRound } from "@/utils/answerReview";
 import { evaluateTest } from "@/utils/iqCalculator";
 import { inCountdown, Milestone, milestoneAt, remainingAfter } from "@/utils/progress";
 
@@ -289,6 +290,10 @@ export default function Test() {
       const existing = (await storage.getItem("testHistory")) ?? [];
       await storage.setItem("testHistory", [entry, ...existing]);
       await storage.removeItem("testProgress");
+      // Por último e em chave própria: se algo falhar aqui, o resultado já
+      // está salvo e só fica sem o "Revisar respostas".
+      const rounds = await storage.getItem("testAnswers");
+      await storage.setItem("testAnswers", keepRound(rounds, answeredRound(entry.date, finalAnswers, items)));
     }
 
     // A rodada de conferência vai direto ao resultado, sem anúncio.
@@ -328,6 +333,7 @@ export default function Test() {
       questionId: current.question.id,
       isCorrect: selected === questionData.correctAnswer,
       timeSpent: timer.take(),
+      chosen: current.optionOrder[selected],
     };
 
     const nextAnswers = [...answers, answer];

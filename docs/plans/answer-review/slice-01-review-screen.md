@@ -56,7 +56,7 @@ Related: the `question-bank` skill replaces an item in place, keeping its id.
 A review of an older round then shows the new text.
 
 **Tests.**
-- `tests/review.test.ts`: the choice survives shuffling, all three modes, the
+- `tests/answerReview.test.ts`: the choice survives shuffling, all three modes, the
   100-round limit, and each row of the table above.
 - The app on a seeded storage with data written by the current version: Home,
   History, an old result and the test in progress all open, and nothing in
