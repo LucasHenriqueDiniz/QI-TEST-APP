@@ -25,6 +25,9 @@ disto pode já estar feita. Marque o que estiver.
 - [ ] Build `production` e AAB na faixa de teste fechado. O `eas submit` não
       serve para isso: no `eas.json` ele manda um rascunho para a faixa de
       **produção**. Suba o arquivo pelo Play Console
+- [ ] Instalar pela Play no seu celular antes de avisar os testadores: abre e
+      termina um teste. O `preview` prova o código, não o arquivo que a Play
+      entrega, e esse teste nunca foi marcado como feito
 
 **No celular.** Nada disto foi visto num aparelho; os testes foram no navegador,
 em 12/12/2026.
