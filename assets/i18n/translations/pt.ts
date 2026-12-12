@@ -3,7 +3,6 @@ export const pt = {
     common: {
       cancel: "Cancelar",
       close: "Fechar",
-      share: "Compartilhar",
       home: "Início",
       tapToClose: "Toque para fechar",
     },
@@ -28,10 +27,6 @@ export const pt = {
       subtitle: "{{count}} questões de lógica, padrões visuais e vocabulário.",
       start: "Começar teste",
       resume: {
-        title: "Teste em andamento",
-        message: "Você deixou um teste pela metade. Quer continuar de onde parou?",
-        continue: "Continuar",
-        restart: "Começar de novo",
         button: "Continuar teste",
       },
       tagline: "Descubra seu QI",
@@ -78,7 +73,6 @@ export const pt = {
       },
     },
     test: {
-      title: "Teste de QI",
       counter: "{{current}}/{{total}}",
       counterA11y: "Questão {{current}} de {{total}}",
       progressA11y: "Progresso do teste",

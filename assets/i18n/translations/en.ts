@@ -3,7 +3,6 @@ export const en = {
     common: {
       cancel: "Cancel",
       close: "Close",
-      share: "Share",
       home: "Home",
       tapToClose: "Tap to close",
     },
@@ -28,10 +27,6 @@ export const en = {
       subtitle: "{{count}} questions on logic, visual patterns and vocabulary.",
       start: "Start test",
       resume: {
-        title: "Test in progress",
-        message: "You left a test halfway through. Want to pick up where you stopped?",
-        continue: "Continue",
-        restart: "Start over",
         button: "Continue test",
       },
       tagline: "Discover your IQ",
@@ -78,7 +73,6 @@ export const en = {
       },
     },
     test: {
-      title: "IQ Test",
       counter: "{{current}}/{{total}}",
       counterA11y: "Question {{current}} of {{total}}",
       progressA11y: "Test progress",
