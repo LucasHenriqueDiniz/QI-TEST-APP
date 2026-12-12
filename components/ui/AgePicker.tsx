@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/ThemedText";
 import { useAppTheme } from "@/context/ThemeContext";
 
-const MIN_AGE = 6;
+/** O público declarado na Play é 16+ (D1 em docs/architecture/ARCHITECTURE.md). */
+const MIN_AGE = 16;
 const MAX_AGE = 99;
 const ROW_HEIGHT = 52;
 
