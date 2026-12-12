@@ -1,0 +1,151 @@
+import { Ionicons } from "@expo/vector-icons";
+import { router, useLocalSearchParams } from "expo-router";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { Pressable, SectionList, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ThemedText } from "@/components/ThemedText";
+import { Button } from "@/components/ui/Button";
+import { Screen } from "@/components/ui/Screen";
+import { CATEGORY_ICONS } from "@/constants/categories";
+import { useAppTheme } from "@/context/ThemeContext";
+import { useAnswerReview } from "@/hooks/useAnswerReview";
+import { ReviewRow } from "@/utils/answerReview";
+
+/**
+ * Revisão de um teste: as questões por área, na ordem em que apareceram, cada
+ * uma com "Acertou" ou "Ver resposta". Tocar abre a questão em `/answer`.
+ */
+export default function Review() {
+  const { t } = useTranslation();
+  const { colors, spacing } = useAppTheme();
+  const insets = useSafeAreaInsets();
+  const { date } = useLocalSearchParams<{ date?: string }>();
+  const sections = useAnswerReview(date);
+
+  if (sections === null) return <Screen />;
+
+  if (sections.length === 0) {
+    return (
+      <Screen contentStyle={styles.missing}>
+        <ThemedText
+          tone="muted"
+          center
+        >
+          {t("review.missing")}
+        </ThemedText>
+        <Button
+          title={t("common.home")}
+          variant="outline"
+          onPress={() => router.replace("/")}
+        />
+      </Screen>
+    );
+  }
+
+  const rows = sections.flatMap((section) => section.data);
+
+  return (
+    <View style={[styles.flex, { backgroundColor: colors.background }]}>
+      <SectionList
+        sections={sections}
+        keyExtractor={(row) => String(row.number)}
+        stickySectionHeadersEnabled={false}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: insets.bottom + spacing.xl }}
+        ListHeaderComponent={
+          <ThemedText tone="muted">
+            {t("review.summary", { correct: rows.filter((row) => row.isCorrect).length, total: rows.length })}
+          </ThemedText>
+        }
+        renderSectionHeader={({ section }) => (
+          <View style={[styles.area, { marginTop: spacing.xl, marginBottom: spacing.sm }]}>
+            <Ionicons
+              name={CATEGORY_ICONS[section.category]}
+              size={18}
+              color={colors.category[section.category]}
+            />
+            <ThemedText
+              variant="bodyStrong"
+              accessibilityRole="header"
+            >
+              {t(`categories.${section.category}`)}
+            </ThemedText>
+          </View>
+        )}
+        ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
+        renderItem={({ item }) => (
+          <QuestionRow
+            row={item}
+            onPress={() => router.push({ pathname: "/answer", params: { date, number: item.number } })}
+          />
+        )}
+      />
+    </View>
+  );
+}
+
+function QuestionRow({ row, onPress }: { row: ReviewRow; onPress: () => void }) {
+  const { t } = useTranslation();
+  const { colors, radius, spacing } = useAppTheme();
+  const name = t("review.question", { number: row.number });
+  const status = t(row.isCorrect ? "review.right" : "review.see");
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${name}, ${status}`}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.row,
+        { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, gap: spacing.sm },
+        pressed && { opacity: 0.7 },
+      ]}
+    >
+      <ThemedText
+        variant="bodyStrong"
+        style={styles.flex}
+      >
+        {name}
+      </ThemedText>
+      {row.isCorrect && (
+        <Ionicons
+          name="checkmark-circle"
+          size={18}
+          color={colors.success}
+        />
+      )}
+      <ThemedText
+        variant="captionStrong"
+        tone={row.isCorrect ? "muted" : "primary"}
+      >
+        {status}
+      </ThemedText>
+      <Ionicons
+        name="chevron-forward"
+        size={18}
+        color={colors.textFaint}
+      />
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
+  missing: {
+    justifyContent: "center",
+    gap: 16,
+  },
+  area: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  row: {
+    minHeight: 56,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+});

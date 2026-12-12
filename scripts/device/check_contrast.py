@@ -44,6 +44,14 @@ PAIRS = [
     (("danger",), "background", TEXT, "error message on the page"),
     (("danger",), "surface", TEXT, "'Limpar histórico' row on a settings card"),
     (("danger",), "dangerSoft", TEXT, "danger chip"),
+    # Answer review: the right answer, and the person's choice when it was wrong.
+    (("text",), "successSoft", TEXT, "right answer's text and caption"),
+    (("success",), "successSoft", GRAPHIC, "right answer's border and check"),
+    (("success",), "surface", GRAPHIC, "check on a question row"),
+    (("onPaperSuccess",), "paper", GRAPHIC, "right answer's ring on a figure tile"),
+    (("onPrimary",), "onPaperSuccess", GRAPHIC, "check inside the right answer's badge"),
+    (("primary",), "surface", GRAPHIC, "border of the option the person chose"),
+    (("primary",), "paper", GRAPHIC, "ring of the figure the person chose"),
     # `category.*` is nested in the palette; the parser flattens it, so the
     # area names are tokens. The category line draws them as text on the page.
     (("patterns",), "background", TEXT, "category line: Raciocínio visual"),

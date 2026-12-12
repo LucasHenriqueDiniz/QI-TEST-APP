@@ -4,8 +4,9 @@ import { useTranslation } from "react-i18next";
 import { patternImages } from "@/assets/questions/patterns";
 import { holeScale } from "@/assets/questions/patterns/geometry";
 import { ThemedText } from "@/components/ThemedText";
-import { FigureOption, cellHeightFor, figureWidthFor } from "@/components/ui/FigureOption";
+import { FigureAnswer, FigureOption, cellHeightFor, figureWidthFor } from "@/components/ui/FigureOption";
 import { useAppTheme } from "@/context/ThemeContext";
+import { answerCaption } from "@/utils/answerReview";
 
 /**
  * Proporção largura/altura dos SVGs. As 54 matrizes têm `viewBox="0 0 500 335"`
@@ -36,7 +37,13 @@ interface PatternQuestionProps {
   /** Chave no formato `p12`. */
   questionKey: string;
   selected: number | null;
-  onSelect: (index: number) => void;
+  /** Ausente na revisão, em que nada se marca. */
+  onSelect?: (index: number) => void;
+  /**
+   * Posição da alternativa certa. Só a revisão passa: as alternativas viram
+   * leitura, com a certa e a escolhida (`selected`) marcadas e legendadas.
+   */
+  correct?: number;
   /** Largura disponível, em dp. Sem ela, a da janela menos as margens da tela. */
   width?: number;
   /**
@@ -72,6 +79,7 @@ export function PatternQuestion({
   questionKey,
   selected,
   onSelect,
+  correct,
   width,
   availableHeight,
   zoomed: zoomedProp,
@@ -149,22 +157,48 @@ export function PatternQuestion({
       </Pressable>
 
       <View style={styles.grid}>
-        {Options.map((Option, index) => (
-          <FigureOption
-            key={index}
-            letter={LETTERS[index]}
-            selected={selected === index}
-            onPress={() => onSelect(index)}
-            accessibilityLabel={t("questions.patterns.option", { number: index + 1 })}
-            width={cellWidth}
-            height={cellHeight}
-          >
+        {Options.map((Option, index) => {
+          const name = t("questions.patterns.option", { number: index + 1 });
+          const figure = (
             <Option
               width={optionWidth}
               height={optionHeight}
             />
-          </FigureOption>
-        ))}
+          );
+
+          if (correct !== undefined) {
+            const captionKey = answerCaption(selected === index, correct === index);
+            const caption = captionKey && t(captionKey);
+            return (
+              <FigureAnswer
+                key={index}
+                letter={LETTERS[index]}
+                chosen={selected === index}
+                correct={correct === index}
+                caption={caption}
+                accessibilityLabel={caption ? `${name}, ${caption}` : name}
+                width={cellWidth}
+                height={cellHeight}
+              >
+                {figure}
+              </FigureAnswer>
+            );
+          }
+
+          return (
+            <FigureOption
+              key={index}
+              letter={LETTERS[index]}
+              selected={selected === index}
+              onPress={() => onSelect?.(index)}
+              accessibilityLabel={name}
+              width={cellWidth}
+              height={cellHeight}
+            >
+              {figure}
+            </FigureOption>
+          );
+        })}
       </View>
 
       <Modal

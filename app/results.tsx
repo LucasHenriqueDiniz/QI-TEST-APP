@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams, useNavigation } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,6 +18,7 @@ import { Screen } from "@/components/ui/Screen";
 import { STORE_URL } from "@/constants/app";
 import { CATEGORY_ICONS } from "@/constants/categories";
 import { useAppTheme } from "@/context/ThemeContext";
+import { useAnswerReview } from "@/hooks/useAnswerReview";
 import { useStorage } from "@/hooks/useStorage";
 import { IndexDomain } from "@/types";
 import { HistoryItem } from "@/types/storage";
@@ -53,6 +54,7 @@ export default function Results() {
   const { colors, spacing, radius } = useAppTheme();
   const { width } = useWindowDimensions();
   const params = useLocalSearchParams<{ entry?: string; mode?: string }>();
+  const navigation = useNavigation();
   const storage = useStorage();
   const reducedMotion = useReducedMotion();
 
@@ -65,6 +67,9 @@ export default function Results() {
       return null;
     }
   }, [params.entry]);
+
+  // Vazia nos testes anteriores à revisão: sem respostas guardadas, sem botão.
+  const review = useAnswerReview(entry?.date);
 
   // Do histórico a tela já abre pronta: nada a revelar, nada a comemorar.
   const historyMode = params.mode === "history";
@@ -130,14 +135,17 @@ export default function Results() {
         const others = (history ?? []).filter((item) => item.date !== entry.date);
         const previousBest = others.reduce((best, item) => Math.max(best, item.iqScore), 0);
         if (others.length === 0 || entry.iqScore < previousBest) return;
-        timer = setTimeout(() => maybeAskForReview(storage), REVIEW_AFTER_MS);
+        // Quem já foi revisar as respostas não é interrompido pelo pedido.
+        timer = setTimeout(() => {
+          if (navigation.isFocused()) maybeAskForReview(storage);
+        }, REVIEW_AFTER_MS);
       })
       .catch((error) => console.error("Error reading history for the review prompt:", error));
     return () => {
       active = false;
       if (timer) clearTimeout(timer);
     };
-  }, [entry, historyMode, storage]);
+  }, [entry, historyMode, navigation, storage]);
 
   // O confete entra junto com o chip; pular antes disso cancela a festa.
   useEffect(() => {
@@ -384,6 +392,16 @@ export default function Results() {
             delayMs={BARS_AT_MS}
           />
         </Card>
+
+        {!!review?.length && (
+          <Button
+            block
+            variant="outline"
+            icon="checkmark-done-outline"
+            title={t("review.open")}
+            onPress={() => router.push({ pathname: "/review", params: { date: entry.date } })}
+          />
+        )}
 
         {entry.speed && (
           <Card style={{ borderRadius: radius.xl }}>

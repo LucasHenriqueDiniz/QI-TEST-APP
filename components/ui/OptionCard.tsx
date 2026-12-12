@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import React, { useEffect, useRef } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
@@ -116,6 +117,80 @@ export function OptionCard({ letter, label, selected, onPress }: OptionCardProps
         {label}
       </ThemedText>
     </AnimatedPressable>
+  );
+}
+
+interface OptionAnswerProps {
+  /** A, B, C ou D. */
+  letter: string;
+  label: string;
+  chosen: boolean;
+  correct: boolean;
+  /** "Sua resposta", "Resposta certa"; ausente nas outras alternativas. */
+  caption?: string;
+}
+
+/**
+ * A mesma alternativa na revisão, só para leitura: a certa com fundo verde e
+ * check, a marcada com a borda da marca. A legenda diz o mesmo em texto, então
+ * a cor nunca é a única pista. O erro não ganha vermelho.
+ */
+export function OptionAnswer({ letter, label, chosen, correct, caption }: OptionAnswerProps) {
+  const { colors, radius } = useAppTheme();
+
+  const marked = chosen || correct;
+  const borderWidth = marked ? SELECTED_BORDER : BORDER;
+
+  return (
+    <View
+      accessible
+      style={[
+        styles.card,
+        {
+          borderWidth,
+          paddingHorizontal: PAD_X + BORDER - borderWidth,
+          paddingVertical: PAD_Y + BORDER - borderWidth,
+          borderRadius: radius.lg,
+          backgroundColor: correct ? colors.successSoft : colors.surface,
+          borderColor: correct ? colors.success : chosen ? colors.primary : colors.outline,
+        },
+      ]}
+    >
+      <View
+        style={[
+          styles.badge,
+          chosen ? { backgroundColor: colors.primary } : { borderWidth: BORDER, borderColor: correct ? colors.textMuted : colors.outline },
+        ]}
+      >
+        <ThemedText
+          variant="captionStrong"
+          color={chosen ? colors.onPrimary : correct ? colors.text : colors.textMuted}
+          maxFontSizeMultiplier={1.3}
+        >
+          {letter}
+        </ThemedText>
+      </View>
+
+      <View style={styles.label}>
+        <ThemedText variant={marked ? "bodyStrong" : "body"}>{label}</ThemedText>
+        {caption && (
+          <ThemedText
+            variant="captionStrong"
+            tone={correct ? "default" : "primary"}
+          >
+            {caption}
+          </ThemedText>
+        )}
+      </View>
+
+      {correct && (
+        <Ionicons
+          name="checkmark-circle"
+          size={24}
+          color={colors.success}
+        />
+      )}
+    </View>
   );
 }
 

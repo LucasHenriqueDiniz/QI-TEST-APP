@@ -72,6 +72,14 @@ function RootNavigator() {
           options={{ title: t("history.title") }}
         />
         <Stack.Screen
+          name="review"
+          options={{ title: t("review.title") }}
+        />
+        <Stack.Screen
+          name="answer"
+          options={{ title: t("review.title") }}
+        />
+        <Stack.Screen
           name="settings"
           options={{ title: t("settings.title") }}
         />

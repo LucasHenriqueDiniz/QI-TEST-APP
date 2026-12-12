@@ -87,3 +87,10 @@ export function reviewSections(rounds: readonly AnsweredRound[] | null, date: st
     (section) => section.data.length > 0
   );
 }
+
+/** Chave da legenda de uma alternativa na revisão; nenhuma nas que não são a marcada nem a certa. */
+export function answerCaption(chosen: boolean, correct: boolean): string | undefined {
+  if (chosen && correct) return "review.yoursCorrect";
+  if (correct) return "review.correct";
+  return chosen ? "review.yours" : undefined;
+}

@@ -128,7 +128,99 @@ export function FigureOption({ letter, selected, onPress, accessibilityLabel, wi
   );
 }
 
+interface FigureAnswerProps {
+  /** A, B, C ou D. */
+  letter: string;
+  chosen: boolean;
+  correct: boolean;
+  /** "Sua resposta", "Resposta certa"; ausente nas outras alternativas. */
+  caption?: string;
+  accessibilityLabel: string;
+  width: number;
+  height: number;
+  /** A figura, já dimensionada com `figureWidthFor`. */
+  children: React.ReactNode;
+}
+
+/**
+ * A mesma alternativa na revisão, só para leitura: anel verde e check na
+ * certa, anel da marca na escolhida, e a legenda embaixo da célula. O fundo
+ * continua `paper`, porque o traço dos SVGs é preto nos dois temas.
+ */
+export function FigureAnswer({ letter, chosen, correct, caption, accessibilityLabel, width, height, children }: FigureAnswerProps) {
+  const { colors, radius } = useAppTheme();
+
+  const borderWidth = chosen || correct ? RING : BORDER;
+
+  return (
+    <View
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={accessibilityLabel}
+      style={{ width }}
+    >
+      <View
+        style={[
+          styles.cell,
+          {
+            width,
+            height,
+            borderWidth,
+            padding: PAD + BORDER - borderWidth,
+            borderRadius: radius.lg,
+            backgroundColor: colors.paper,
+            borderColor: correct ? colors.onPaperSuccess : chosen ? colors.primary : colors.outline,
+          },
+        ]}
+      >
+        <View style={styles.gutter}>
+          <View
+            style={[
+              styles.badge,
+              chosen ? { backgroundColor: colors.primary } : { borderWidth: BORDER, borderColor: colors.outline },
+            ]}
+          >
+            <ThemedText
+              variant="overline"
+              color={chosen ? colors.onPrimary : colors.onPaper}
+              style={styles.letter}
+              maxFontSizeMultiplier={1.3}
+            >
+              {letter}
+            </ThemedText>
+          </View>
+          {correct && (
+            <View style={[styles.badge, { backgroundColor: colors.onPaperSuccess }]}>
+              <Ionicons
+                name="checkmark"
+                size={14}
+                color={colors.onPrimary}
+              />
+            </View>
+          )}
+        </View>
+
+        <View style={styles.figure}>{children}</View>
+      </View>
+
+      {caption && (
+        <ThemedText
+          variant="captionStrong"
+          tone={correct ? "default" : "primary"}
+          center
+          style={styles.caption}
+        >
+          {caption}
+        </ThemedText>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  caption: {
+    marginTop: 4,
+  },
   cell: {
     flexDirection: "row",
     gap: GUTTER_GAP,
