@@ -71,3 +71,27 @@ tapped.
 
 **If stuck.** If the four figures and their captions do not fit the width at
 font scale 1.3, let the caption wrap to two lines before shrinking the figures.
+
+**Result (2026-12-12, web build in a 384×832 window; no phone connected).**
+
+The slice stays `doing` until the phone rows are run.
+
+| check | result |
+|---|---|
+| `node --test "tests/**/*.test.ts"` | 103 pass, 10 of them new. Five deliberate breaks in `utils/answerReview.ts` each fail at least one test |
+| `npx tsc --noEmit`, `npx expo export --platform android` | both exit 0 |
+| `check_contrast.py` | 0 failing pairs, with 7 new ones per theme. `success` gives 1.76:1 on the dark theme's `paper`, so the right figure uses a new token, `onPaperSuccess` |
+| update with real data: a finished round and a test stopped at 8/20, both written by the build of `8679d36`, then the new build on the same storage | `testHistory` and `testProgress` byte-identical after opening; the test resumes at 9/20 and finishes; the old history entry is unchanged and its result has no review button |
+| 12 questions answered after the update | the 12 stored choices are the options tapped |
+| the 8 answered before it | the right one shows as chosen; the 7 wrong ones show the right answer and the "não foi guardada" line |
+| clear history | removes `testAnswers` |
+| a date with no stored round, by link | "As respostas deste teste não foram guardadas.", no crash |
+| axe on the list and four questions, light and dark | no contrast, role or name failure on the new controls; touch targets ≥ 48. What remains is the page shell of the web build (`document-title`, `region`) and `label-content-name-mismatch` on the rows |
+| pt, en and es | read on screen; "Tu respuesta, correcta" fits one line under a figure |
+| the app on a phone, font scale 1.3, TalkBack | not run: no `adb` or phone on this PC |
+
+The web build replaces the ads SDK with an empty stand-in, outside the repo.
+
+**Before this reaches users.** `store/privacy-page/index.html` now says the
+chosen options are kept on the device. The live page is a copy in the portfolio
+repository and has to be updated by hand.
