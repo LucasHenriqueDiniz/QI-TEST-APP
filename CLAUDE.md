@@ -7,8 +7,8 @@ plus an optional 90 s speed task.
 `docs/architecture/ARCHITECTURE.md` holds the product decisions (D1–D9: audience, ads, scoring, modes) with their
 reasons. They are the owner's: if a task conflicts with one, say so instead of working around it.
 
-`README.md` predates SDK 57 and the modes. Its SDK version, Expo Go step, question count, scoring section and
-banner behaviour are wrong today; trust the code and `ARCHITECTURE.md`.
+House rules (architecture, naming, git, testing) are skills of the `hexagram` Claude Code plugin
+(`imgabrieldev/hexagram`), installed per machine. Where they differ from this file, this file wins.
 
 ## Commands
 
@@ -16,6 +16,7 @@ Yarn 1 (`yarn.lock`).
 
 ```bash
 yarn install
+git config core.hooksPath .githooks         # once per clone: strips AI attribution from commit messages
 npx expo start --dev-client --localhost     # Metro; needs the EAS `development` build, AdMob does not run in Expo Go
 node --test "tests/**/*.test.ts"            # unit tests: bank, selection, scoring, progress
 node --test scripts/patterns/generate.test.mjs   # pattern generator; not part of `yarn test`
@@ -24,9 +25,9 @@ npx expo export --platform android          # the JS bundle closes
 python3 -I scripts/device/check_contrast.py # colour tokens, no phone needed
 ```
 
-- On Windows, `yarn test` finds 0 tests and still exits 0: cmd keeps the single quotes in the glob. Use the `node --test`
-  line above.
-- `yarn lint` has no ESLint config or dependency behind it; `expo lint` would try to install them.
+- Keep the double quotes around the glob, here and in `package.json`. In single quotes, cmd on Windows finds 0 tests and
+  still exits 0.
+- There is no linter.
 - Tests run on plain Node with no bundler. A module they reach must import by relative path with the `.ts` extension
   (`./scoring/score.ts`), not `@/`, and must not pull in React Native. That is why scoring and selection live in
   `utils/scoring/` and the hooks only wrap them.
