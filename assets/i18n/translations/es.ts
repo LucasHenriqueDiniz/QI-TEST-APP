@@ -233,7 +233,7 @@ export const es = {
       bullets: [
         "Las preguntas se sortean en cada test, así que ninguna ronda es igual.",
         "Tu puntuación se compara con una curva normal de media 100 y desviación 15.",
-        "No se envía nada a ningún servidor — los resultados quedan en tu dispositivo.",
+        "Tus respuestas y resultados quedan en tu dispositivo. Los anuncios son de Google AdMob, que recopila sus propios datos.",
       ],
       disclaimerTitle: "Esto es entretenimiento",
       disclaimerFull: "Esta app no es un instrumento psicométrico validado y no sustituye una evaluación profesional. Para un informe real, consulta a un psicólogo.",

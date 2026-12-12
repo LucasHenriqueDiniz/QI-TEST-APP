@@ -233,7 +233,7 @@ export const en = {
       bullets: [
         "Questions are drawn at random each time, so no two runs are alike.",
         "Your score is mapped onto a normal curve with mean 100 and standard deviation 15.",
-        "Nothing is sent to a server — results stay on your device.",
+        "Your answers and results stay on your device. Ads come from Google AdMob, which collects its own data.",
       ],
       disclaimerTitle: "This is entertainment",
       disclaimerFull: "This app is not a validated psychometric instrument and does not replace a professional assessment. For a real evaluation, consult a psychologist.",
