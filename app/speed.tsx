@@ -70,10 +70,8 @@ export default function SpeedScreen() {
     try {
       const parsed = JSON.parse(params.entry ?? "") as HistoryItem;
       const updated: HistoryItem = { ...parsed, speed };
-      const history = (await storage.getItem("testHistory")) ?? [];
-      await storage.setItem(
-        "testHistory",
-        history.map((item) => (item.date === parsed.date ? updated : item))
+      await storage.updateItem("testHistory", (history) =>
+        (history ?? []).map((item) => (item.date === parsed.date ? updated : item))
       );
       entry = JSON.stringify(updated);
     } catch (error) {
