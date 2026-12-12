@@ -14,13 +14,16 @@ AsyncStorage on the device.
 
 ```
 app/             screens, one file per route (expo-router)
-components/      PatternQuestion, AboutSheet, ThemedText
+components/      pieces of one screen (HomeHero, ResultHero, RecordCard, PauseSheet, ShareCard…) and ThemedText
 components/ui/   design-system primitives (Button, Screen, AdSlot, TopBar, BellCurve, ScoreCountUp…)
 constants/       theme tokens, ad unit resolution, app constants
 context/         ThemeContext (light/dark/system), AdsContext (UMP consent + SDK init)
 data/            question metadata (category, weight, difficulty, correct answer)
-hooks/           question selection, storage, gated interstitial
-utils/           IQ scoring
+hooks/           React wrappers: question selection, storage, answer review, gated interstitial
+utils/           plain logic: storage, answer review, speed task, timer, progress, ad consent
+utils/scoring/   item selection, blueprints, EAP scoring
+tests/           unit tests on plain Node (bank, selection, scoring, storage, consent)
+scripts/         device/ checks on a phone over USB, patterns/ SVG generator, bank/ counts, store/ artwork
 assets/i18n/     pt, en, es strings and question texts
 plugins/         withKotlinMetadataCheck (required for the AdMob native build)
 store/           Play Store material: listings, graphics, privacy page, CHECKLIST
@@ -114,8 +117,9 @@ test. Decided 2026-10-19. The modes it mentioned moved before the release
 **Rules out.** Persisting chosen answers in this redesign, and the "Revise cada
 resposta" store screenshot for the first listing.
 
-**Update 2026-12-12.** The review is planned in
-`docs/plans/answer-review/slice-01-review-screen.md`, without explanations.
+**Update 2026-12-12.** The review is built, without explanations
+(`docs/plans/answer-review/slice-01-review-screen.md`). It has not been checked
+on a phone yet.
 
 ### D3 — The interstitial plays before Results, behind a finish screen
 
@@ -165,9 +169,7 @@ ads for those users.
 
 ## Known gaps
 
-- [ ] No automated tests; correctness is checked by `tsc`, `expo export` and a
-      device run over USB. The device harness still lives outside the repo
-      (`docs/plans/ui-redesign/slice-00-device-harness.md` brings it in).
+- [ ] The unit tests cover the plain modules only. Screens, hooks and ads are
+      checked by `tsc`, `expo export` and the scripts in `scripts/device/`,
+      which need a phone; there is no CI.
 - [ ] D2 is a mitigation, not a removal: Google gives no minimum distance.
-- [ ] Contrast fails in three token pairs (`textFaint`, primary text on dark,
-      option outlines); fixed by `docs/plans/ui-redesign/slice-01-*`.
