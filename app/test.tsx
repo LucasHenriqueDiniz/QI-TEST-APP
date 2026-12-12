@@ -33,9 +33,10 @@ import { useStorage } from "@/hooks/useStorage";
 import { Answer, TestMode } from "@/types";
 import { HistoryItem } from "@/types/storage";
 import { createActiveTimer } from "@/utils/activeTimer";
-import { answeredRound, keepRound } from "@/utils/answerReview";
+import { answeredRound } from "@/utils/answerReview";
 import { evaluateTest } from "@/utils/iqCalculator";
 import { inCountdown, Milestone, milestoneAt, remainingAfter } from "@/utils/progress";
+import { saveFinishedRound } from "@/utils/storage";
 
 /** Modo quando a rota não pede nenhum (o seletor da Home é a fatia 08). */
 const DEFAULT_MODE: TestMode = "normal";
@@ -287,13 +288,7 @@ export default function Test() {
     // A rodada de conferência não entra no histórico nem mexe no progresso
     // de um teste de verdade que esteja pela metade.
     if (!devMode) {
-      const existing = (await storage.getItem("testHistory")) ?? [];
-      await storage.setItem("testHistory", [entry, ...existing]);
-      await storage.removeItem("testProgress");
-      // Por último e em chave própria: se algo falhar aqui, o resultado já
-      // está salvo e só fica sem o "Revisar respostas".
-      const rounds = await storage.getItem("testAnswers");
-      await storage.setItem("testAnswers", keepRound(rounds, answeredRound(entry.date, finalAnswers, items)));
+      await saveFinishedRound(storage, entry, answeredRound(entry.date, finalAnswers, items));
     }
 
     // A rodada de conferência vai direto ao resultado, sem anúncio.
