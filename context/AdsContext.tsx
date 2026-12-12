@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import mobileAds, { AdsConsent, AdsConsentPrivacyOptionsRequirementStatus, MaxAdContentRating } from "react-native-google-mobile-ads";
+import { resolveConsent } from "@/utils/adsConsent";
 
 interface AdsContextValue {
   /** O SDK terminou de inicializar e pode servir anúncios. */
@@ -21,6 +22,7 @@ const AdsContext = createContext<AdsContextValue>({
  *
  * A ordem importa: o SDK precisa ser inicializado *após* `gatherConsent`, senão
  * a primeira requisição sai sem a base legal correta no EEE e no Reino Unido.
+ * E só é inicializado se o UMP disser que pode pedir anúncio (`canRequestAds`).
  */
 export function AdsProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
@@ -30,15 +32,13 @@ export function AdsProvider({ children }: { children: React.ReactNode }) {
     let active = true;
 
     const bootstrap = async () => {
-      try {
-        // Mostra o formulário do UMP se a região exigir; resolve na hora nas
-        // demais. Nunca deve derrubar o app — daí o try/catch amplo.
-        const info = await AdsConsent.gatherConsent();
-        if (!active) return;
-        setCanShowPrivacyOptions(info.privacyOptionsRequirementStatus === AdsConsentPrivacyOptionsRequirementStatus.REQUIRED);
-      } catch (error) {
-        console.error("Error gathering ads consent:", error);
-      }
+      const info = await resolveConsent(AdsConsent);
+      if (!active) return;
+      setCanShowPrivacyOptions(info?.privacyOptionsRequirementStatus === AdsConsentPrivacyOptionsRequirementStatus.REQUIRED);
+
+      // Sem consentimento resolvido, nenhuma requisição de anúncio sai. O app
+      // funciona igual; a próxima abertura tenta de novo.
+      if (!info?.canRequestAds) return;
 
       try {
         await mobileAds().setRequestConfiguration({
