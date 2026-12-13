@@ -19,8 +19,9 @@ const LANGUAGES = { pt, en, es };
 type Item = { question: string; options: string[] };
 
 function itemOf(lang: keyof typeof LANGUAGES, question: Question): Item {
-  const items = LANGUAGES[lang].translation.questions.items as Record<string, Record<string, Item>>;
-  return items[question.category][question.questionKey];
+  // Pattern items hold only an explanation.
+  const { patterns: _figures, ...text } = LANGUAGES[lang].translation.questions.items;
+  return (text as Record<string, Record<string, Item>>)[question.category][question.questionKey];
 }
 
 const numbers = (text: string) => text.match(/\d+/g) ?? [];
