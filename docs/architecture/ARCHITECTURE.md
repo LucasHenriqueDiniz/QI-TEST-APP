@@ -36,6 +36,24 @@ reached through `react-native-google-mobile-ads` directly; see Divergences.
 
 ## Decisions
 
+### D10 — One rewarded ad unlocks a test's explanations, and never blocks them
+
+**Context.** The result and the answer review are free (D4). `store/ADMOB.md`
+ruled rewarded ads out while there was nothing to unlock, and named the
+explanation of each question as the candidate: people want it right after
+seeing what they got wrong, and the result stays free.
+
+**Decision.** Each reviewed question has "Ver explicação". A tap shows a
+rewarded ad, announced above the button, and the reward unlocks every
+explanation of that test (`AnsweredRound.explanations`). With no ad (it fails
+to load, does not load within 5 s, does not open within 3 s, consent is
+unresolved, or the store build has no real rewarded unit) the tapped
+explanation opens anyway and the next tap tries the ad again. Closing the ad
+before the reward opens nothing. Requested by the owner 2026-12-13.
+
+**Rules out.** An ad on the result or the review list, one ad per question once
+a test is unlocked, and an explanation that stays locked because no ad came.
+
 ### D9 — The first release waits for the bank and ships all three modes
 
 **Context.** Rápido and Normal work with today's 110 items; Detalhado needs the
