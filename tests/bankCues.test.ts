@@ -24,8 +24,9 @@ const GUARDED: QuestionCategory[] = ["similarities", "vocabulary", "matrix", "co
 const LANGUAGES = { pt, en, es };
 
 function optionsOf(lang: keyof typeof LANGUAGES, question: Question): string[] {
-  const items = LANGUAGES[lang].translation.questions.items as Record<string, Record<string, { options: string[] }>>;
-  return items[question.category][question.questionKey].options;
+  // Pattern items hold only an explanation.
+  const { patterns: _figures, ...text } = LANGUAGES[lang].translation.questions.items;
+  return (text as Record<string, Record<string, { options: string[] }>>)[question.category][question.questionKey].options;
 }
 
 /** True when the key is strictly longer, in characters, than every distractor. */
