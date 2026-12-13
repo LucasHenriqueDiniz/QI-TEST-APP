@@ -171,3 +171,39 @@ test("the correct option is spread across positions 1-4", () => {
   for (const { item } of built.values()) counts[item.correctIndex]++;
   assert.ok(counts.every((n) => n >= 4), `distribution ${counts.join("/")}`);
 });
+
+// The explanation of each item (questions.items.patterns.p31..p54 in the
+// translation files, p = 30 + NN) was written from these rules, row 3 values
+// included. A spec change that alters them makes the explanation wrong: rewrite
+// it in pt, en and es, then update the entry here.
+const EXPLAINED = {
+  g01: ["rot: progression 90 deg across each row (row 3: 180, 270, 0)"],
+  g02: ["rot: progression 45 deg across each row (row 3: 225, 270, 315)"],
+  g03: ["count: each of {2, 1, 3} once per row and once per column (row 3 needs 1)", "rot: progression 90 deg across each row (row 3: 45, 135, 225)"],
+  g04: ["pos: progression 90 deg around the frame across each row (row 3: 2, 4, 6)"],
+  g05: ["pos: progression -90 deg around the frame across each row (row 3: 5, 3, 1)"],
+  g06: ["shape: each of {triangle, cross, star} once per row and once per column (row 3 needs triangle)", "frame: each of {square, hexagon, circle} once per row and once per column (row 3 needs hexagon)"],
+  g07: ["parts: row 3 = row 1 XOR row 2 (B+D1+D2 xor B+D2+L = D1+L)"],
+  g08: ["parts: row 3 = row 1 UNION row 2 (D2+L+T union B+L+T = B+D2+L+T)"],
+  g09: ["parts: row 3 = row 1 XOR row 2 (c+nw+se+sw xor ne+se+sw = c+ne+nw)"],
+  g10: ["parts: row 3 = row 1 UNION row 2 (c+sw union c+ne = c+ne+sw)"],
+  g11: ["shape: each of {circle, square, diamond} once per row and once per column (row 3 needs circle)", "count: progression +1 across each row (row 3: 2, 3, 4)"],
+  g12: ["count: progression +1 down each column (row 3: 4, 4, 3)", "fill: each of {empty, dotted, solid} once per row and once per column (row 3 needs dotted)"],
+  g13: ["shape: each of {hexagon, square, diamond} once per row and once per column (row 3 needs square)", "fill: each of {striped, empty, solid} once per row and once per column (row 3 needs striped)"],
+  g14: ["count: progression +1 across each row (row 3: 1, 2, 3)", "rot: progression 90 deg down each column, constant within a row (row 3: 315, 315, 315)"],
+  g15: ["count: progression +1 across each row (row 3: 2, 3, 4)", "fill: each of {solid, empty, dotted} once per row and once per column (row 3 needs empty)"],
+  g16: ["shape: each of {diamond, square, triangle} once per row and once per column (row 3 needs diamond)", "fill: each of {dotted, empty, solid} once per row and once per column (row 3 needs empty)"],
+  g17: ["fill: each of {striped, solid, empty} once per row and once per column (row 3 needs striped)", "rot: progression 90 deg across each row (row 3: 135, 225, 315)"],
+  g18: ["rot: progression 90 deg across each row (row 3: 90, 180, 270)", "frame: each of {circle, hexagon, square} once per row and once per column (row 3 needs circle)"],
+  g19: ["frame: each of {hexagon, square, circle} once per row and once per column (row 3 needs square)", "parts: row 3 = row 1 XOR row 2 (c+sw xor c+ne+se+sw = ne+se)"],
+  g20: ["pos: progression 90 deg around the frame across each row (row 3: 6, 0, 2)", "frame: each of {circle, square, diamond} once per row and once per column (row 3 needs circle)"],
+  g21: ["count: progression +1 across each row (row 3: 1, 2, 3)", "rot: progression -90 deg across each row (row 3: 90, 0, 270)"],
+  g22: ["shape: each of {pointer, pacman, tee} once per row and once per column (row 3 needs pointer)", "fill: each of {striped, solid, empty} once per row and once per column (row 3 needs solid)", "rot: progression 90 deg across each row (row 3: 225, 315, 45)"],
+  g23: ["frame: each of {hexagon, circle, square} once per row and once per column (row 3 needs circle)", "parts: row 3 = row 1 UNION row 2 (ne+sw union c+sw = c+ne+sw)"],
+  g24: ["fill: each of {solid, empty, striped} once per row and once per column (row 3 needs empty)", "rot: progression 45 deg across each row (row 3: 270, 315, 0)"],
+};
+
+test("the rules each explanation was written for are still the generated rules", () => {
+  for (const { item } of built.values()) assert.deepEqual(item.described, EXPLAINED[item.spec.id], `${item.spec.id}: rewrite p${30 + Number(item.spec.id.slice(1))}'s explanation`);
+  assert.deepEqual(Object.keys(EXPLAINED), ITEMS.map((spec) => spec.id));
+});
