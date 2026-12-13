@@ -799,7 +799,7 @@ export const questions: Question[] = [
     category: "patterns",
     questionKey: "p18",
     difficulty: "easy",
-    correctAnswer: 2,
+    correctAnswer: 1,
     weight: 1,
     type: "image",
   },
