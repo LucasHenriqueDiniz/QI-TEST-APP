@@ -14,6 +14,9 @@ that. A wrong key or a second defensible answer is only caught by the blind solv
 - `data/questions.ts`: `id`, `category`, `questionKey`, `difficulty`, `correctAnswer`, `weight` (1 easy, 2 medium, 3 hard),
   and `type: "image"` for patterns.
 - Text: `questions.items.<category>.<questionKey>` in `assets/i18n/translations/{pt,en,es}.ts`, four options each.
+- Explanation: an `explanation` next to the options, and for a pattern `questions.items.patterns.pN.explanation`. One or
+  two sentences on why the key is right, never naming an option by position (they are shuffled). A new or replaced
+  item needs one in all three languages: `tests/explanations.test.ts` fails without it.
 - `correctAnswer` is one index for the three languages, so en and es are translations of pt with options in the same
   order. The app shuffles options when it draws them.
 - Saved progress and the recency record refer to `id`. Replace an item in place, keeping `id`, `difficulty` and key
@@ -47,6 +50,8 @@ the files on disk with its output. If a rule family gives ambiguous distractors,
 2. Register the five files in `assets/questions/patterns/index.ts`.
 3. Cover the new numbers in `FAMILIES` in `geometry.ts`, or the options are drawn larger than the matrix hole.
 4. Add the metadata to `data/questions.ts`; difficulty, weight and key are in the item's `meta.json`.
+5. Write the explanation from the item's rules (`described` in `buildItem`), and add them to `EXPLAINED` in
+   `generate.test.mjs`. A spec change that alters the rules fails that test until the explanation is rewritten.
 
 ## Blind solve
 
@@ -60,9 +65,12 @@ when it agrees on all of them in pt, en and es with no second answer defensible.
 
 ## Before calling it done
 
-- `node --test "tests/**/*.test.ts"` passes (cues, parity, duplicates, geometry, cell counts), and
+- `node --test "tests/**/*.test.ts"` passes (cues, parity, duplicates, geometry, cell counts, explanations; for
+  numeric items, `tests/numericRules.test.ts` needs the rule the explanation states), and
   `node --test scripts/patterns/generate.test.mjs` if patterns changed.
 - With a phone connected: `check_fit_round.py --longest-text` for text, `check_fit_round.py --only patterns` and
   `check_option_scale.py` for patterns (`scripts/device/README.md`). Without one, say the fit was not checked.
+- An explanation is checked like a key: a fresh agent reads each one next to its item (the image, for patterns) and
+  reports any claim that is false, does not lead to the key, or leads to another option too.
 - The owner approves a batch before it is merged into the app files: a table of the items in pt, or a contact sheet for
   patterns.
