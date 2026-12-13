@@ -295,7 +295,7 @@ export const pt = {
           q8: {
             question: "O que têm em comum música e pintura?",
             options: ["São formas de expressão artística", "Precisam de tela e pincel para existir", "São percebidas pelos ouvidos", "Dependem de instrumentos de sopro"],
-            explanation: "As duas são formas de arte, maneiras de expressar ideias e sentimentos. Tela e pincel são só da pintura; ouvido e instrumento de sopro, só da música.",
+            explanation: "As duas são formas de arte, maneiras de expressar ideias e sentimentos. Tela e pincel são coisas da pintura, só a música se percebe pelo ouvido, e nem toda música usa instrumentos de sopro.",
           },
           q9: {
             question: "Qual a semelhança entre sabedoria e experiência?",
@@ -360,7 +360,7 @@ export const pt = {
           q21: {
             question: "O que uma maçã e uma laranja têm em comum?",
             options: ["Ambas têm a mesma cor", "Ambas são frutas", "Ambas crescem debaixo da terra", "Ambas são amargas"],
-            explanation: "As duas são frutas. Têm cores diferentes, crescem em árvores, e nenhuma das duas é amarga.",
+            explanation: "As duas são frutas. Costumam ter cores diferentes, crescem em árvores e, em geral, não são amargas.",
           },
           q22: {
             question: "Qual a semelhança entre um martelo e um serrote?",
@@ -437,7 +437,7 @@ export const pt = {
           q6: {
             question: 'Qual o significado de "paradoxal"?',
             options: ["Que serve de exemplo a seguir", "Que parece contradizer a si mesmo", "Que acontece de forma repentina", "Que foi copiado de outra obra"],
-            explanation: "Paradoxal é o que parece contradizer a si mesmo, como dizer que menos é mais. Não tem a ver com exemplo, pressa ou cópia.",
+            explanation: "Paradoxal é o que parece contradizer a si mesmo, como dizer que menos é mais. Não tem a ver com servir de exemplo, acontecer de repente ou ser cópia.",
           },
           q7: {
             question: 'O que significa a palavra "efêmero"?',
@@ -467,7 +467,7 @@ export const pt = {
           q12: {
             question: 'Qual o significado de "idiossincrasia"?',
             options: ["Palavra que só existe em uma língua", "Conjunto de regras de um jogo", "Traço peculiar de um indivíduo", "Crença compartilhada por um povo"],
-            explanation: "Idiossincrasia é um traço próprio de uma pessoa, um jeito particular de ser ou de reagir. Crença de um povo e regra de jogo são outras coisas.",
+            explanation: "Idiossincrasia é o jeito de ser próprio e peculiar de alguém, seus traços ou sua forma de reagir. Uma crença, mesmo que compartilhada por um povo, não é um traço de caráter, e regras de jogo não têm nada a ver.",
           },
           q13: {
             question: "O que significa 'tenaz'?",
@@ -552,7 +552,7 @@ export const pt = {
           q29: {
             question: 'O que significa a palavra "cauteloso"?',
             options: ["Que tem medo de quase tudo", "Que planeja cada detalhe com antecedência", "Que age com cuidado e evita riscos", "Que demora e adia tudo o que pode"],
-            explanation: "Cauteloso é quem age com cuidado para evitar riscos. Ter medo de tudo ou adiar as coisas vai além disso.",
+            explanation: "Cauteloso é quem age com cuidado para evitar riscos. Ter medo de tudo já é exagero, e adiar as coisas é outra coisa: é procrastinar.",
           },
           q30: {
             question: 'Qual o significado de "ingênuo"?',
@@ -597,7 +597,7 @@ export const pt = {
           q38: {
             question: 'O que significa a palavra "nocivo"?',
             options: ["Prejudicial", "Barulhento", "Amargo", "Inútil"],
-            explanation: "Nocivo é o que faz mal, que prejudica, como o cigarro faz à saúde. Não tem a ver com barulho, gosto ou utilidade.",
+            explanation: "Nocivo é o que faz mal, que prejudica, como o cigarro para a saúde. Não tem a ver com barulho, gosto ou utilidade.",
           },
         },
         matrix: {
@@ -759,12 +759,12 @@ export const pt = {
           q32: {
             question: "Qual número completa a sequência: 1, 2, 6, 24, __?",
             options: ["48", "72", "96", "120"],
-            explanation: "A cada passo multiplica-se por um número a mais: ×2, ×3, ×4. Agora vem ×5, e 24 × 5 = 120.",
+            explanation: "A cada passo, o multiplicador aumenta 1: ×2, ×3, ×4. Agora vem ×5, e 24 × 5 = 120.",
           },
           q33: {
             question: "Complete a sequência: 2, 3, 5, 7, 11, 13, __",
             options: ["14", "15", "16", "17"],
-            explanation: "São os números primos, que só se dividem por 1 e por eles mesmos. Depois do 13, o próximo primo é 17.",
+            explanation: "São os números primos, que só são divisíveis por 1 e por eles mesmos. Depois do 13, o próximo primo é 17.",
           },
           q34: {
             question: "Qual número completa a sequência: 1, 3, 7, 15, 31, __?",
@@ -811,7 +811,7 @@ export const pt = {
           q6: {
             question: "Por que devemos preservar o meio ambiente?",
             options: ["Para que as cidades parem de crescer e de se espalhar", "Porque dependemos dele para viver, hoje e no futuro", "Para que o país tenha uma boa imagem no exterior", "Para que o clima do planeta volte a ser como era antes"],
-            explanation: "É do meio ambiente que tiramos a água, o ar e a comida de que precisamos para viver, hoje e no futuro. Os outros motivos são secundários ou não acontecem.",
+            explanation: "É do meio ambiente que tiramos a água, o ar e a comida de que precisamos para viver, hoje e no futuro. Os outros motivos são secundários ou não são resultados que a preservação traz.",
           },
           q7: {
             question: "Por que é importante dormir bem?",
@@ -871,7 +871,7 @@ export const pt = {
           q18: {
             question: "Por que as plantas precisam de luz solar?",
             options: ["Porque usam a luz para fabricar o próprio alimento", "Para se aquecerem e não congelarem nas noites frias", "Para absorverem pelas folhas a água de que precisam", "Para que as flores ganhem cores mais vivas"],
-            explanation: "As plantas usam a luz do sol para fabricar o próprio alimento, na fotossíntese. A água elas absorvem principalmente pelas raízes.",
+            explanation: "As plantas usam a luz do sol para fabricar o próprio alimento, na fotossíntese. Já a água, elas absorvem principalmente pelas raízes.",
           },
           q19: {
             question: "Por que devemos separar o lixo reciclável?",
@@ -936,7 +936,7 @@ export const pt = {
         },
         patterns: {
           p1: {
-            explanation: "O fundo alterna tracinhos deitados e em pé, sempre no mesmo espaçamento. A peça certa continua essa trama sem quebrar o desenho.",
+            explanation: "O fundo alterna tracinhos deitados e em pé, sempre com o mesmo espaçamento. A peça certa continua esse padrão sem quebrar o desenho.",
           },
           p2: {
             explanation: "O fundo é uma trama cruzada em diagonal, fina e regular. A peça certa tem as mesmas linhas, com a mesma espessura e o mesmo espaçamento.",
@@ -966,10 +966,10 @@ export const pt = {
             explanation: "As cunhas pretas nascem finas à esquerda e se alargam para a direita. A peça certa continua cada cunha de onde ela chega ao buraco, cada vez mais larga para a direita.",
           },
           p11: {
-            explanation: "Onde um leque de linhas cruza outro, a área do cruzamento fica preta. O buraco cobre o cruzamento do leque da direita com o de baixo, então a peça certa tem esse quadrilátero preto, com linhas do mesmo traço.",
+            explanation: "Onde dois leques de linhas se cruzam, a área do cruzamento fica preta. O buraco cobre o cruzamento do leque que desce à direita com o leque de baixo, então a peça certa tem esse quadrilátero preto, com linhas da mesma espessura das outras.",
           },
           p12: {
-            explanation: "Na linha de baixo, as faixas grossas verticais se abrem no meio; na coluna da direita, as linhas horizontais duplas se aproximam no meio. A peça certa junta essas duas coisas.",
+            explanation: "Na metade de baixo do desenho, as faixas grossas verticais se afastam no meio; na metade da direita, as linhas horizontais duplas se aproximam no meio. A peça certa junta essas duas coisas.",
           },
           p13: {
             explanation: "As três figuras são a mesma flor-de-lis, do mesmo tamanho. A que falta é igual a elas.",
@@ -1017,13 +1017,13 @@ export const pt = {
             explanation: "O número de colunas de bolinhas acompanha a coluna da figura, e o número de fileiras acompanha a linha. Na última posição são 3 por 3, ou seja, 9 bolinhas.",
           },
           p28: {
-            explanation: "O número de traços deitados é o número da coluna, e o de traços em pé é o número da linha. A que falta tem três de cada.",
+            explanation: "O número de traços horizontais é o número da coluna, e o de traços verticais é o número da linha. A que falta tem três de cada.",
           },
           p29: {
             explanation: "A cada passo para a direita ou para baixo, a flor ganha uma pétala. A que falta tem cinco pétalas, uma a mais que as vizinhas.",
           },
           p30: {
-            explanation: "Indo para a direita, o braço deitado perde um quadrado a cada passo; indo para baixo, o braço em pé também. Na última posição sobra só o quadrado do canto.",
+            explanation: "Indo para a direita, o braço horizontal perde um quadrado a cada passo; indo para baixo, o braço vertical também. Na última posição sobra só o quadrado do canto.",
           },
           p31: {
             explanation: "Em cada linha, a seta gira um quarto de volta no sentido horário de uma figura para a outra. Na última linha ela aponta para baixo, depois para a esquerda, e por fim para cima.",
@@ -1032,13 +1032,13 @@ export const pt = {
             explanation: "Em cada linha, o T gira um oitavo de volta (45°) no sentido horário de uma figura para a outra. A que falta é a vizinha da esquerda girada mais 45°.",
           },
           p33: {
-            explanation: "Cada linha e cada coluna têm uma, duas e três setas, e em cada linha as setas giram um quarto de volta no sentido horário. A que falta tem uma seta só, apontando para baixo à esquerda.",
+            explanation: "Cada linha e cada coluna têm uma, duas e três setas, e em cada linha as setas giram um quarto de volta no sentido horário. A que falta tem uma seta só, apontando na diagonal para baixo e para a esquerda.",
           },
           p34: {
-            explanation: "Em cada linha, a bolinha anda um quarto de volta no sentido horário em volta do quadrado. Na última linha ela passa da direita para baixo e chega à esquerda.",
+            explanation: "Em cada linha, a bolinha anda um quarto de volta no sentido horário ao redor do quadrado. Na última linha ela passa da direita para baixo e chega à esquerda.",
           },
           p35: {
-            explanation: "Em cada linha, a bolinha anda um quarto de volta no sentido anti-horário em volta do círculo. Na última linha ela vai de baixo à esquerda para baixo à direita e chega em cima, à direita.",
+            explanation: "Em cada linha, a bolinha anda um quarto de volta no sentido anti-horário ao redor do círculo. Na última linha ela passa de embaixo à esquerda para embaixo à direita e chega em cima, à direita.",
           },
           p36: {
             explanation: "Cada linha e cada coluna têm um triângulo, uma cruz e uma estrela, e uma moldura quadrada, uma hexagonal e uma redonda. Na última linha faltam o triângulo e o hexágono.",
@@ -1065,7 +1065,7 @@ export const pt = {
             explanation: "Cada linha e cada coluna têm um hexágono, um quadrado e um losango, e uma figura listrada, uma vazia e uma preta. A que falta é o quadrado listrado.",
           },
           p44: {
-            explanation: "Em cada linha o número de setas aumenta de um em um, e de uma linha para a outra as setas giram um quarto de volta no sentido horário. A que falta tem três setas apontando para cima à esquerda, como as outras da sua linha.",
+            explanation: "Em cada linha o número de setas aumenta de um em um, e de uma linha para a outra as setas giram um quarto de volta no sentido horário. A que falta tem três setas apontando para cima e para a esquerda, como as outras da sua linha.",
           },
           p45: {
             explanation: "Em cada linha o número de círculos aumenta de um em um, e cada linha e cada coluna têm círculos pretos, vazios e com ponto. A que falta tem quatro círculos vazios.",
@@ -1074,7 +1074,7 @@ export const pt = {
             explanation: "Cada linha e cada coluna têm losangos, quadrados e triângulos, e figuras com ponto, vazias e pretas. A que falta tem dois losangos vazios.",
           },
           p47: {
-            explanation: "Em cada linha a seta gira um quarto de volta no sentido horário, e cada linha e cada coluna têm uma seta listrada, uma preta e uma vazia. A que falta é listrada e aponta para cima à esquerda.",
+            explanation: "Em cada linha a seta gira um quarto de volta no sentido horário, e cada linha e cada coluna têm uma seta listrada, uma preta e uma vazia. A que falta é listrada e aponta para cima e para a esquerda.",
           },
           p48: {
             explanation: "Em cada linha a seta gira um quarto de volta no sentido horário, e cada linha e cada coluna têm uma moldura redonda, uma hexagonal e uma quadrada. A que falta tem moldura redonda e a seta apontando para a esquerda.",
@@ -1083,19 +1083,19 @@ export const pt = {
             explanation: "Em cada linha, a terceira figura tem só as bolinhas que aparecem em uma das duas primeiras, e cada linha e cada coluna têm uma moldura de cada tipo. A que falta tem moldura quadrada e as duas bolinhas da direita.",
           },
           p50: {
-            explanation: "Em cada linha a bolinha anda um quarto de volta no sentido horário em volta da moldura, e cada linha e cada coluna têm uma moldura quadrada, uma redonda e uma em losango. A que falta tem moldura redonda e a bolinha à direita.",
+            explanation: "Em cada linha a bolinha anda um quarto de volta no sentido horário ao redor da moldura, e cada linha e cada coluna têm uma moldura quadrada, uma redonda e uma em losango. A que falta tem moldura redonda e a bolinha à direita.",
           },
           p51: {
             explanation: "Em cada linha o número de setas aumenta de um em um, e elas giram um quarto de volta no sentido anti-horário. A que falta tem três setas apontando para a esquerda.",
           },
           p52: {
-            explanation: "Cada linha e cada coluna têm uma seta, um T e um círculo com uma fatia aberta, e uma figura listrada, uma preta e uma vazia. Em cada linha as figuras giram um quarto de volta no sentido horário, então a que falta é a seta preta apontando para cima à direita.",
+            explanation: "Cada linha e cada coluna têm uma seta, um T e um círculo sem uma fatia, e uma figura listrada, uma preta e uma vazia. Em cada linha as figuras giram um quarto de volta no sentido horário, então a que falta é a seta preta apontando para cima e para a direita.",
           },
           p53: {
             explanation: "Em cada linha, a terceira figura junta as bolinhas das duas primeiras, e cada linha e cada coluna têm uma moldura de cada tipo. A que falta tem moldura redonda e as bolinhas do centro, de cima à direita e de baixo à esquerda.",
           },
           p54: {
-            explanation: "Em cada linha o T gira um oitavo de volta (45°) no sentido horário, e cada linha e cada coluna têm um T preto, um vazio e um listrado. A que falta é o T vazio, em pé.",
+            explanation: "Em cada linha o T gira um oitavo de volta (45°) no sentido horário, e cada linha e cada coluna têm um T preto, um vazio e um listrado. A que falta é o T vazio, em pé, com a barra em cima.",
           },
         },
       },

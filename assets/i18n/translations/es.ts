@@ -295,7 +295,7 @@ export const es = {
           q8: {
             question: "¿Qué tienen en común la música y la pintura?",
             options: ["Son formas de expresión artística", "Necesitan lienzo y pincel para existir", "Se perciben por los oídos", "Dependen de instrumentos de viento"],
-            explanation: "Las dos son formas de arte, maneras de expresar ideas y sentimientos. El lienzo y el pincel son solo de la pintura; el oído y los instrumentos de viento, solo de la música.",
+            explanation: "Las dos son formas de arte, maneras de expresar ideas y sentimientos. El lienzo y el pincel son cosas de la pintura, solo la música se percibe por el oído, y no toda la música usa instrumentos de viento.",
           },
           q9: {
             question: "¿Qué tienen en común la sabiduría y la experiencia?",
@@ -315,7 +315,7 @@ export const es = {
           q12: {
             question: "¿Qué tienen en común la intuición y el razonamiento?",
             options: ["Son formas de conocimiento", "Son órganos del cuerpo humano", "Siguen pasos lógicos explícitos", "Solo funcionan al dormir"],
-            explanation: "Las dos son maneras de conocer y de llegar a conclusiones. Solo el razonamiento sigue pasos lógicos explícitos, y ninguna de las dos es un órgano del cuerpo.",
+            explanation: "Los dos son maneras de conocer y de llegar a conclusiones. Solo el razonamiento sigue pasos lógicos explícitos, y ninguno de los dos es un órgano del cuerpo.",
           },
           q13: {
             question: "¿Qué tienen en común el elogio y el castigo?",
@@ -360,7 +360,7 @@ export const es = {
           q21: {
             question: "¿Qué tienen en común una manzana y una naranja?",
             options: ["Ambas tienen el mismo color", "Ambas son frutas", "Ambas crecen bajo tierra", "Ambas son amargas"],
-            explanation: "Las dos son frutas. Tienen colores distintos, crecen en árboles, y ninguna de las dos es amarga.",
+            explanation: "Las dos son frutas. Suelen tener colores distintos, crecen en árboles y, por lo general, no son amargas.",
           },
           q22: {
             question: "¿Qué tienen en común un martillo y un serrucho?",
@@ -370,7 +370,7 @@ export const es = {
           q23: {
             question: "¿Qué tienen en común una camisa y un pantalón?",
             options: ["Son prendas de vestir", "Tienen bolsillos", "Cubren las piernas", "Son de cuero"],
-            explanation: "Las dos son prendas de vestir. Solo el pantalón cubre las piernas, y no toda camisa o pantalón tiene bolsillos.",
+            explanation: "Los dos son prendas de vestir. Solo el pantalón cubre las piernas, y no toda camisa o pantalón tiene bolsillos.",
           },
           q24: {
             question: "¿Qué tienen en común la leche y el jugo?",
@@ -437,12 +437,12 @@ export const es = {
           q6: {
             question: '¿Qué significa "paradójico"?',
             options: ["Que sirve de ejemplo a seguir", "Que parece contradecirse a sí mismo", "Que ocurre de manera repentina", "Que fue copiado de otra obra"],
-            explanation: "Paradójico es lo que parece contradecirse a sí mismo, como decir que menos es más. No tiene que ver con ejemplos, prisa ni copias.",
+            explanation: "Paradójico es lo que parece contradecirse a sí mismo, como decir que menos es más. No tiene que ver con servir de ejemplo, ocurrir de repente ni ser una copia.",
           },
           q7: {
             question: '¿Qué significa "efímero"?',
             options: ["Que nunca llega a su fin", "Que dura poco tiempo", "Que vuelve de vez en cuando", "Que cuesta mucho dinero"],
-            explanation: "Efímero es lo que dura poco tiempo, como una pompa de jabón. Lo que nunca termina es eterno, lo contrario.",
+            explanation: "Efímero es lo que dura poco tiempo, como una burbuja de jabón. Lo que nunca termina es eterno, lo contrario.",
           },
           q8: {
             question: '¿Qué significa "dicotomía"?',
@@ -467,7 +467,7 @@ export const es = {
           q12: {
             question: '¿Qué significa "idiosincrasia"?',
             options: ["Palabra que solo existe en un idioma", "Conjunto de reglas de un juego", "Rasgo peculiar de un individuo", "Creencia compartida por un pueblo"],
-            explanation: "Idiosincrasia es un rasgo propio de una persona, una manera particular de ser o de reaccionar. La creencia de un pueblo o las reglas de un juego son otras cosas.",
+            explanation: "Idiosincrasia es la manera de ser propia y peculiar de alguien, sus rasgos o su forma de reaccionar. Una creencia, aunque la comparta todo un pueblo, no es un rasgo de carácter, y las reglas de un juego no tienen nada que ver.",
           },
           q13: {
             question: "¿Qué significa 'tenaz'?",
@@ -497,7 +497,7 @@ export const es = {
           q18: {
             question: '¿Qué significa "resignado"?',
             options: ["Que acepta la situación sin luchar", "Que se mantiene calmado ante todo", "Que fue nombrado para un cargo", "Que escribe con la mano izquierda"],
-            explanation: "Resignado es quien acepta una situación mala sin luchar contra ella. Mantener la calma ante todo es ser sereno, y ser nombrado para un cargo es ser designado.",
+            explanation: "Resignado es quien acepta una mala situación sin luchar contra ella. Mantener la calma ante todo es ser sereno, y ser nombrado para un cargo es ser designado.",
           },
           q19: {
             question: '¿Qué significa "indócil"?',
@@ -552,7 +552,7 @@ export const es = {
           q29: {
             question: '¿Qué significa "cauteloso"?',
             options: ["Que le teme a casi todo", "Que planea cada detalle con anticipación", "Que actúa con cuidado y evita riesgos", "Que tarda y aplaza todo lo que puede"],
-            explanation: "Cauteloso es quien actúa con cuidado para evitar riesgos. Tenerle miedo a todo o aplazar las cosas va más allá de eso.",
+            explanation: "Cauteloso es quien actúa con cuidado para evitar riesgos. Tenerle miedo a todo ya es exagerar, y aplazar las cosas es otra cosa: es procrastinar.",
           },
           q30: {
             question: '¿Qué significa "ingenuo"?',
@@ -759,12 +759,12 @@ export const es = {
           q32: {
             question: "¿Qué número completa la secuencia: 1, 2, 6, 24, __?",
             options: ["48", "72", "96", "120"],
-            explanation: "En cada paso se multiplica por un número más: ×2, ×3, ×4. Ahora viene ×5, y 24 × 5 = 120.",
+            explanation: "En cada paso, el multiplicador aumenta en 1: ×2, ×3, ×4. Ahora viene ×5, y 24 × 5 = 120.",
           },
           q33: {
             question: "¿Qué número completa la secuencia: 2, 3, 5, 7, 11, 13, __?",
             options: ["14", "15", "16", "17"],
-            explanation: "Son los números primos, que solo se dividen entre 1 y entre sí mismos. Después del 13, el siguiente primo es 17.",
+            explanation: "Son los números primos, que solo son divisibles por 1 y por sí mismos. Después del 13, el siguiente primo es 17.",
           },
           q34: {
             question: "¿Qué número completa la secuencia: 1, 3, 7, 15, 31, __?",
@@ -786,7 +786,7 @@ export const es = {
           q1: {
             question: "¿Por qué es importante lavarse las manos antes de comer?",
             options: ["Para no pasar gérmenes de las manos a la boca", "Para mostrar respeto a quien preparó la comida", "Para quitar el olor a condimento de las manos", "Para mantener la piel de las manos suave y bonita"],
-            explanation: "Las manos recogen gérmenes de todo lo que tocan, y llegan a la boca junto con la comida. Lavarlas antes de comer ayuda a evitar enfermedades.",
+            explanation: "Las manos recogen gérmenes de todo lo que tocan, y esos gérmenes llegan a la boca junto con la comida. Lavarlas antes de comer ayuda a evitar enfermedades.",
           },
           q2: {
             question: "¿Por qué debemos ahorrar agua?",
@@ -811,7 +811,7 @@ export const es = {
           q6: {
             question: "¿Por qué debemos preservar el medio ambiente?",
             options: ["Para que las ciudades dejen de crecer y extenderse", "Porque dependemos de él para vivir, hoy y en el futuro", "Para que el país tenga buena imagen en el exterior", "Para que el clima del planeta vuelva a ser como era antes"],
-            explanation: "Del medio ambiente sacamos el agua, el aire y la comida que necesitamos para vivir, hoy y en el futuro. Los otros motivos son secundarios o no ocurren.",
+            explanation: "Del medio ambiente sacamos el agua, el aire y la comida que necesitamos para vivir, hoy y en el futuro. Los otros motivos son secundarios o no son resultados que la preservación logre.",
           },
           q7: {
             question: "¿Por qué es importante dormir bien?",
@@ -846,7 +846,7 @@ export const es = {
           q13: {
             question: "¿Por qué debemos reciclar residuos?",
             options: ["Para que menos basura acabe en vertederos y ríos", "Para que la basura de la casa deje de oler mal", "Para que el municipio cobre una tasa de basura menor", "Para dar ejemplo de conciencia ambiental a los vecinos"],
-            explanation: "Al reciclar, el material vuelve a usarse, así que menos basura termina contaminando vertederos y ríos. Los otros efectos no son el motivo.",
+            explanation: "Al reciclar, el material vuelve a usarse, así que menos basura termina en vertederos y ríos, donde contamina el ambiente. Los otros efectos no son el motivo.",
           },
           q14: {
             question: "¿Por qué es importante el sueño?",
@@ -936,7 +936,7 @@ export const es = {
         },
         patterns: {
           p1: {
-            explanation: "El fondo alterna rayitas acostadas y de pie, siempre con la misma separación. La pieza correcta continúa esa trama sin romper el dibujo.",
+            explanation: "El fondo alterna rayitas horizontales y verticales, siempre con la misma separación. La pieza correcta continúa ese patrón sin romper el dibujo.",
           },
           p2: {
             explanation: "El fondo es una trama cruzada en diagonal, fina y regular. La pieza correcta tiene las mismas líneas, con el mismo grosor y la misma separación.",
@@ -957,7 +957,7 @@ export const es = {
             explanation: "El hueco está donde la franja vertical de la derecha cruza la franja horizontal de abajo. Por eso la pieza correcta muestra una cruz con las dos franjas.",
           },
           p8: {
-            explanation: "El hueco está donde la franja vertical doble cruza la franja horizontal doble. Por eso la pieza correcta tiene dos líneas de pie y dos acostadas que se cruzan.",
+            explanation: "El hueco está donde la franja vertical doble cruza la franja horizontal doble. Por eso la pieza correcta tiene dos franjas verticales y dos horizontales que se cruzan.",
           },
           p9: {
             explanation: "Las rayas blancas son cada vez más finas de izquierda a derecha. A la altura del hueco ya son muy finas, y la pieza correcta continúa las que se ven arriba y abajo de él.",
@@ -966,10 +966,10 @@ export const es = {
             explanation: "Las cuñas negras nacen finas a la izquierda y se ensanchan hacia la derecha. La pieza correcta continúa cada cuña desde donde llega al hueco, cada vez más ancha hacia la derecha.",
           },
           p11: {
-            explanation: "Donde un abanico de líneas cruza otro, el área del cruce es negra. El hueco cubre el cruce del abanico de la derecha con el de abajo, así que la pieza correcta tiene ese cuadrilátero negro, con líneas del mismo trazo.",
+            explanation: "Donde dos abanicos de líneas se cruzan, el área del cruce es negra. El hueco cubre el cruce del abanico que baja a la derecha con el abanico de abajo, así que la pieza correcta tiene ese cuadrilátero negro, con líneas del mismo grosor que las demás.",
           },
           p12: {
-            explanation: "En la fila de abajo, las franjas gruesas verticales se abren en el medio; en la columna de la derecha, las líneas horizontales dobles se acercan en el medio. La pieza correcta junta las dos cosas.",
+            explanation: "En la mitad de abajo del dibujo, las franjas gruesas verticales se separan en el medio; en la mitad de la derecha, las líneas horizontales dobles se acercan en el medio. La pieza correcta junta las dos cosas.",
           },
           p13: {
             explanation: "Las tres figuras son la misma flor de lis, del mismo tamaño. La que falta es igual a ellas.",
@@ -984,13 +984,13 @@ export const es = {
             explanation: "De izquierda a derecha la figura se refleja como en un espejo, y de arriba abajo también. Por eso la que falta tiene el cuarto de círculo negro en la esquina de arriba a la izquierda.",
           },
           p17: {
-            explanation: "En la columna de la derecha la franja se refleja y su esquina se vuelve recta; en la fila de abajo queda de cabeza. La que falta es la franja de esquina recta que viene de la izquierda y sube por la derecha.",
+            explanation: "En la columna de la derecha la franja se refleja y su esquina se vuelve recta; en la fila de abajo queda invertida de arriba abajo. La que falta es la franja de esquina recta que viene de la izquierda y sube por la derecha.",
           },
           p18: {
-            explanation: "De izquierda a derecha el triángulo se refleja y pasa de negro a rayado; de arriba abajo queda de cabeza. Por eso la que falta es rayada, en la esquina de abajo a la derecha.",
+            explanation: "De izquierda a derecha el triángulo se refleja y pasa de negro a rayado; en la fila de abajo queda invertido de arriba abajo. Por eso la que falta es rayada, en la esquina de abajo a la derecha.",
           },
           p19: {
-            explanation: "De izquierda a derecha el triángulo se refleja; de arriba abajo queda de cabeza y rayado. La que falta es el triángulo rayado con el ángulo recto en la esquina de arriba a la izquierda.",
+            explanation: "De izquierda a derecha el triángulo se refleja; en la fila de abajo queda invertido de arriba abajo y rayado. La que falta es el triángulo rayado con el ángulo recto en la esquina de arriba a la izquierda.",
           },
           p20: {
             explanation: "La columna de la izquierda tiene círculos, y la de la derecha, cuadrados; en todas las figuras la mitad de arriba es blanca y la de abajo, negra. La que falta es el cuadrado blanco arriba y negro abajo.",
@@ -1002,7 +1002,7 @@ export const es = {
             explanation: "La columna de la derecha cambia el rombo por la estrella de cuatro puntas, y la fila de abajo agrega un punto en el medio. La que falta es la estrella con el punto.",
           },
           p23: {
-            explanation: "La fila de arriba tiene rombos, y la de abajo, cuadrados; en la columna de la derecha desaparece la cruz de adentro. La que falta es el cuadrado vacío.",
+            explanation: "La fila de arriba tiene rombos, y la de abajo, cuadrados; en la columna de la derecha desaparece la cruz interior. La que falta es el cuadrado vacío.",
           },
           p24: {
             explanation: "Hacia la derecha desaparece el círculo; hacia abajo desaparece el rombo. En la que falta desaparecen los dos y queda solo el cuadrado.",
@@ -1017,13 +1017,13 @@ export const es = {
             explanation: "El número de columnas de puntos sigue la columna de la figura, y el número de filas de puntos sigue su fila. En la última posición son 3 por 3, o sea, 9 puntos.",
           },
           p28: {
-            explanation: "El número de rayas acostadas es el número de la columna, y el de rayas de pie es el número de la fila. La que falta tiene tres de cada una.",
+            explanation: "El número de rayas horizontales es el número de la columna, y el de rayas verticales es el número de la fila. La que falta tiene tres de cada una.",
           },
           p29: {
             explanation: "Con cada paso hacia la derecha o hacia abajo, la flor gana un pétalo. La que falta tiene cinco pétalos, uno más que sus vecinas.",
           },
           p30: {
-            explanation: "Hacia la derecha, el brazo acostado pierde un cuadrado en cada paso; hacia abajo, el brazo de pie también. En la última posición queda solo el cuadrado de la esquina.",
+            explanation: "Hacia la derecha, el brazo horizontal pierde un cuadrado en cada paso; hacia abajo, el brazo vertical también. En la última posición queda solo el cuadrado de la esquina.",
           },
           p31: {
             explanation: "En cada fila, la flecha gira un cuarto de vuelta en el sentido de las agujas del reloj de una figura a la siguiente. En la última fila apunta hacia abajo, luego a la izquierda y por último hacia arriba.",
@@ -1032,13 +1032,13 @@ export const es = {
             explanation: "En cada fila, la T gira un octavo de vuelta (45°) en el sentido de las agujas del reloj de una figura a la siguiente. La que falta es su vecina de la izquierda girada otros 45°.",
           },
           p33: {
-            explanation: "Cada fila y cada columna tienen una, dos y tres flechas, y en cada fila las flechas giran un cuarto de vuelta en el sentido de las agujas del reloj. La que falta tiene una sola flecha, que apunta hacia abajo a la izquierda.",
+            explanation: "Cada fila y cada columna tienen una, dos y tres flechas, y en cada fila las flechas giran un cuarto de vuelta en el sentido de las agujas del reloj. La que falta tiene una sola flecha, que apunta en diagonal hacia abajo y a la izquierda.",
           },
           p34: {
             explanation: "En cada fila, el punto avanza un cuarto de vuelta en el sentido de las agujas del reloj alrededor del cuadrado. En la última fila pasa de la derecha a abajo y termina a la izquierda.",
           },
           p35: {
-            explanation: "En cada fila, el punto avanza un cuarto de vuelta en sentido contrario a las agujas del reloj alrededor del círculo. En la última fila va de abajo a la izquierda a abajo a la derecha y termina arriba a la derecha.",
+            explanation: "En cada fila, el punto avanza un cuarto de vuelta en sentido contrario a las agujas del reloj alrededor del círculo. En la última fila pasa de la parte inferior izquierda a la inferior derecha y termina en la superior derecha.",
           },
           p36: {
             explanation: "Cada fila y cada columna tienen un triángulo, una cruz y una estrella, y un marco cuadrado, uno hexagonal y uno redondo. En la última fila faltan el triángulo y el hexágono.",
@@ -1065,7 +1065,7 @@ export const es = {
             explanation: "Cada fila y cada columna tienen un hexágono, un cuadrado y un rombo, y una figura rayada, una vacía y una negra. La que falta es el cuadrado rayado.",
           },
           p44: {
-            explanation: "En cada fila el número de flechas aumenta de uno en uno, y de una fila a la otra las flechas giran un cuarto de vuelta en el sentido de las agujas del reloj. La que falta tiene tres flechas que apuntan hacia arriba a la izquierda, como las otras de su fila.",
+            explanation: "En cada fila el número de flechas aumenta de uno en uno, y de una fila a la otra las flechas giran un cuarto de vuelta en el sentido de las agujas del reloj. La que falta tiene tres flechas que apuntan hacia arriba y a la izquierda, como las otras de su fila.",
           },
           p45: {
             explanation: "En cada fila el número de círculos aumenta de uno en uno, y cada fila y cada columna tienen círculos negros, vacíos y con punto. La que falta tiene cuatro círculos vacíos.",
@@ -1074,7 +1074,7 @@ export const es = {
             explanation: "Cada fila y cada columna tienen rombos, cuadrados y triángulos, y figuras con punto, vacías y negras. La que falta tiene dos rombos vacíos.",
           },
           p47: {
-            explanation: "En cada fila la flecha gira un cuarto de vuelta en el sentido de las agujas del reloj, y cada fila y cada columna tienen una flecha rayada, una negra y una vacía. La que falta es rayada y apunta hacia arriba a la izquierda.",
+            explanation: "En cada fila la flecha gira un cuarto de vuelta en el sentido de las agujas del reloj, y cada fila y cada columna tienen una flecha rayada, una negra y una vacía. La que falta es rayada y apunta hacia arriba y a la izquierda.",
           },
           p48: {
             explanation: "En cada fila la flecha gira un cuarto de vuelta en el sentido de las agujas del reloj, y cada fila y cada columna tienen un marco redondo, uno hexagonal y uno cuadrado. La que falta tiene marco redondo y la flecha apuntando a la izquierda.",
@@ -1089,13 +1089,13 @@ export const es = {
             explanation: "En cada fila el número de flechas aumenta de uno en uno, y giran un cuarto de vuelta en sentido contrario a las agujas del reloj. La que falta tiene tres flechas que apuntan a la izquierda.",
           },
           p52: {
-            explanation: "Cada fila y cada columna tienen una flecha, una T y un círculo con una porción abierta, y una figura rayada, una negra y una vacía. En cada fila las figuras giran un cuarto de vuelta en el sentido de las agujas del reloj, así que la que falta es la flecha negra que apunta hacia arriba a la derecha.",
+            explanation: "Cada fila y cada columna tienen una flecha, una T y un círculo sin una porción, y una figura rayada, una negra y una vacía. En cada fila las figuras giran un cuarto de vuelta en el sentido de las agujas del reloj, así que la que falta es la flecha negra que apunta hacia arriba y a la derecha.",
           },
           p53: {
             explanation: "En cada fila, la tercera figura junta los puntos de las dos primeras, y cada fila y cada columna tienen un marco de cada tipo. La que falta tiene marco redondo y los puntos del centro, de arriba a la derecha y de abajo a la izquierda.",
           },
           p54: {
-            explanation: "En cada fila la T gira un octavo de vuelta (45°) en el sentido de las agujas del reloj, y cada fila y cada columna tienen una T negra, una vacía y una rayada. La que falta es la T vacía, derecha.",
+            explanation: "En cada fila la T gira un octavo de vuelta (45°) en el sentido de las agujas del reloj, y cada fila y cada columna tienen una T negra, una vacía y una rayada. La que falta es la T vacía, en posición normal, con la barra arriba.",
           },
         },
       },

@@ -295,12 +295,12 @@ export const en = {
           q8: {
             question: "What do music and painting have in common?",
             options: ["Both are forms of artistic expression", "Both need a canvas and brushes to exist", "Both are perceived through the ears", "Both rely on wind instruments"],
-            explanation: "Both are forms of art, ways of expressing ideas and feelings. Canvas and brushes belong only to painting; the ears and wind instruments, only to music.",
+            explanation: "Both are forms of art, ways of expressing ideas and feelings. Canvas and brushes belong to painting, only music is perceived through the ears, and not all music uses wind instruments.",
           },
           q9: {
             question: "What do wisdom and experience have in common?",
             options: ["Both are acquired over time", "Both are present from birth", "Both are learned only from books", "Both are used up when applied"],
-            explanation: "Both come with time, as we live and learn. Nobody is born with them, they do not come only from books, and they are not used up by use.",
+            explanation: "Both come with time, as we live and learn. Nobody is born with them, they do not come only from books, and using them does not wear them out.",
           },
           q10: {
             question: "What do freedom and responsibility have in common?",
@@ -360,7 +360,7 @@ export const en = {
           q21: {
             question: "What do an apple and an orange have in common?",
             options: ["Both are the same color", "Both are fruits", "Both grow underground", "Both are bitter"],
-            explanation: "Both are fruits. They have different colors, they grow on trees, and neither is bitter.",
+            explanation: "Both are fruits. They usually differ in color, they grow on trees, and neither is normally bitter.",
           },
           q22: {
             question: "What do a hammer and a saw have in common?",
@@ -422,7 +422,7 @@ export const en = {
           q3: {
             question: 'What does "empathetic" mean?',
             options: ["Agrees with everything they hear", "Manages their own time very well", "Understands what others are feeling", "Strikes up a chat with anyone easily"],
-            explanation: "Empathetic describes someone who understands what others feel, as if in their place. Agreeing with everything or chatting easily is not the same.",
+            explanation: "Empathetic describes someone who understands what others feel, as if they were in their shoes. Agreeing with everything or chatting easily is something else.",
           },
           q4: {
             question: 'What does "perceptive" mean?',
@@ -467,7 +467,7 @@ export const en = {
           q12: {
             question: 'What does "idiosyncrasy" mean?',
             options: ["Word that exists in only one language", "Set of rules for a game", "Peculiar trait of an individual", "Belief shared by a whole people"],
-            explanation: "An idiosyncrasy is a trait of one person, a peculiar way of being or reacting. A belief of a people or the rules of a game are other things.",
+            explanation: "An idiosyncrasy is a peculiar trait of someone, a particular way of being or reacting. A belief, even one shared by a whole people, is not a trait of character, and the rules of a game have nothing to do with it.",
           },
           q13: {
             question: "What does 'tenacious' mean?",
@@ -497,7 +497,7 @@ export const en = {
           q18: {
             question: 'What does "resigned" mean?',
             options: ["Accepts things without a fight", "Stays calm no matter what happens", "Was appointed to a position", "Writes with the left hand"],
-            explanation: "Resigned describes someone who accepts a bad situation without fighting it. Staying calm no matter what is being serene, and being appointed to a position is being designated.",
+            explanation: "Resigned describes someone who accepts a bad situation without fighting it. Staying calm no matter what is serenity, and being appointed to a position is the opposite of resigning from one.",
           },
           q19: {
             question: 'What does "indocile" mean?',
@@ -552,7 +552,7 @@ export const en = {
           q29: {
             question: 'What does "cautious" mean?',
             options: ["Afraid of almost everything", "Planning every detail in advance", "Acting carefully to avoid risks", "Delaying and putting off whatever possible"],
-            explanation: "Cautious describes someone who acts carefully to avoid risks. Being afraid of everything or putting things off goes beyond that.",
+            explanation: "Cautious describes someone who acts carefully to avoid risks. Being afraid of everything goes too far, and putting things off is something else: procrastination.",
           },
           q30: {
             question: 'What does "naive" mean?',
@@ -759,7 +759,7 @@ export const en = {
           q32: {
             question: "What number completes the sequence: 1, 2, 6, 24, __?",
             options: ["48", "72", "96", "120"],
-            explanation: "Each step multiplies by one more than the last: ×2, ×3, ×4. Next comes ×5, and 24 × 5 = 120.",
+            explanation: "The multiplier goes up by 1 at each step: ×2, ×3, ×4. Next comes ×5, and 24 × 5 = 120.",
           },
           q33: {
             question: "Complete the sequence: 2, 3, 5, 7, 11, 13, __",
@@ -786,7 +786,7 @@ export const en = {
           q1: {
             question: "Why is it important to wash hands before eating?",
             options: ["So germs on the hands don't reach the mouth", "To show respect for whoever prepared the meal", "To get the smell of spices off the hands", "To keep the skin of the hands soft and nice"],
-            explanation: "Hands pick up germs from everything they touch, and the germs reach the mouth along with the food. Washing them before eating helps prevent illness.",
+            explanation: "Hands pick up germs from everything they touch, and the germs reach the mouth along with the food. Washing your hands before eating helps prevent illness.",
           },
           q2: {
             question: "Why should we save water?",
@@ -811,7 +811,7 @@ export const en = {
           q6: {
             question: "Why should we preserve the environment?",
             options: ["So that cities stop growing and spreading out", "Because our lives, now and in the future, depend on it", "So that the country has a good image abroad", "So that the planet's climate goes back to how it used to be"],
-            explanation: "The environment gives us the water, air and food we need to live, now and in the future. The other reasons are secondary or do not happen.",
+            explanation: "The environment gives us the water, air and food we need to live, now and in the future. The other reasons are secondary or are not things preservation actually achieves.",
           },
           q7: {
             question: "Why is it important to sleep well?",
@@ -846,7 +846,7 @@ export const en = {
           q13: {
             question: "Why should we recycle waste?",
             options: ["So that less waste ends up in landfills and rivers", "So that the household trash stops smelling bad", "So that the city charges a lower waste collection fee", "To set an example of environmental awareness to neighbors"],
-            explanation: "Recycling puts the material back into use, so less waste ends up polluting landfills and rivers. The other effects are not the reason.",
+            explanation: "Recycling puts the material back into use, so less waste ends up in landfills and rivers, where it pollutes the environment. The other effects are not the reason.",
           },
           q14: {
             question: "Why is sleep important?",
@@ -881,7 +881,7 @@ export const en = {
           q20: {
             question: "Why is it important to respect differences between people?",
             options: ["So that different people can live together in peace", "So that everyone ends up thinking the same way", "To seem like a modern, well-informed person", "Because disagreeing with someone is always bad manners"],
-            explanation: "Respecting differences lets people who think and live in different ways live together in peace. Respecting is not making everyone think alike.",
+            explanation: "Respecting differences lets people who think and live in different ways live together in peace. Respect does not mean making everyone think alike.",
           },
           q21: {
             question: "Why should we look both ways before crossing the street?",
@@ -936,40 +936,40 @@ export const en = {
         },
         patterns: {
           p1: {
-            explanation: "The background alternates lying and standing dashes, always at the same spacing. The right piece continues this weave without breaking the design.",
+            explanation: "The background alternates horizontal and vertical dashes, always at the same spacing. The correct piece continues this pattern without breaking it.",
           },
           p2: {
-            explanation: "The background is a fine, regular diagonal crosshatch. The right piece has the same lines, with the same thickness and the same spacing.",
+            explanation: "The background is a fine, regular diagonal crosshatch. The correct piece has the same lines, with the same thickness and the same spacing.",
           },
           p3: {
-            explanation: "The background is a black grid with small white squares that covers everything. The right piece continues the whole grid, with no blank parts or stripes.",
+            explanation: "The background is a black grid with small white squares that covers everything. The correct piece continues the whole grid, with no blank parts or stripes.",
           },
           p4: {
-            explanation: "The background is a grid of black dots in regular rows and columns. The right piece continues the dots with the same size and spacing.",
+            explanation: "The background is a grid of black dots in regular rows and columns. The correct piece continues the dots with the same size and spacing.",
           },
           p5: {
-            explanation: "The background repeats the same four-pointed star in rows and columns with the same spacing. The right piece continues this repetition.",
+            explanation: "The background repeats the same four-pointed star in rows and columns with the same spacing. The correct piece continues this repetition.",
           },
           p6: {
-            explanation: "The background has horizontal black stripes, all equally thick and equally far apart. The right piece continues these stripes without changing their thickness.",
+            explanation: "The background has horizontal black stripes, all equally thick and equally far apart. The correct piece continues these stripes without changing their thickness.",
           },
           p7: {
-            explanation: "The hole sits where the right vertical band crosses the lower horizontal band. So the right piece shows a cross made of the two bands.",
+            explanation: "The hole sits where the right-hand vertical band crosses the lower horizontal band. So the correct piece shows a cross made of the two bands.",
           },
           p8: {
-            explanation: "The hole sits where the double vertical band crosses the double horizontal band. So the right piece has two standing and two lying lines crossing.",
+            explanation: "The hole sits where the double vertical band crosses the double horizontal band. So the correct piece has two vertical and two horizontal bars crossing each other.",
           },
           p9: {
             explanation: "The white stripes get thinner and thinner from left to right. Where the hole is they are already very thin, and the right piece continues the ones that show above and below it.",
           },
           p10: {
-            explanation: "The black wedges start thin on the left and widen to the right. The right piece continues each wedge from where it meets the hole, wider and wider to the right.",
+            explanation: "The black wedges start thin on the left and widen toward the right. The correct piece continues each wedge from where it meets the hole, getting wider toward the right.",
           },
           p11: {
-            explanation: "Where one fan of lines crosses another, the crossing area is black. The hole covers the crossing of the right fan with the lower one, so the right piece has that black quadrilateral, with lines of the same weight.",
+            explanation: "Where two fans of lines cross, the crossing area is black. The hole covers the crossing of the right-hand fan coming down from the top with the lower fan, so the correct piece has that black quadrilateral, with lines as thick as the rest.",
           },
           p12: {
-            explanation: "In the bottom row, the thick vertical bands spread apart in the middle; in the right column, the double horizontal lines come together in the middle. The right piece combines both.",
+            explanation: "In the lower half of the picture, the thick vertical bands bow apart in the middle; in the right half, the double horizontal lines come together in the middle. The correct piece combines both.",
           },
           p13: {
             explanation: "The three figures are the same fleur-de-lis, all the same size. The missing one is identical to them.",
@@ -1017,22 +1017,22 @@ export const en = {
             explanation: "The number of dot columns follows the figure's column, and the number of dot rows follows its row. In the last position that is 3 by 3, or 9 dots.",
           },
           p28: {
-            explanation: "The number of lying lines is the column number, and the number of standing lines is the row number. The missing one has three of each.",
+            explanation: "The number of horizontal lines is the column number, and the number of vertical lines is the row number. The missing one has three of each.",
           },
           p29: {
             explanation: "With each step right or down, the flower gains a petal. The missing one has five petals, one more than its neighbors.",
           },
           p30: {
-            explanation: "Going right, the lying arm loses one square per step; going down, the standing arm does too. In the last position only the corner square is left.",
+            explanation: "Going right, the horizontal arm loses one square per step; going down, the vertical arm does too. In the last position only the corner square is left.",
           },
           p31: {
-            explanation: "In each row, the arrow turns a quarter turn clockwise from one figure to the next. In the last row it points down, then left, and finally up.",
+            explanation: "In each row, the arrow rotates a quarter turn clockwise from one figure to the next. In the last row it points down, then left, and finally up.",
           },
           p32: {
-            explanation: "In each row, the T turns an eighth of a turn (45°) clockwise from one figure to the next. The missing one is its left neighbor turned another 45°.",
+            explanation: "In each row, the T rotates an eighth of a turn (45°) clockwise from one figure to the next. The missing one is its left neighbor rotated another 45°.",
           },
           p33: {
-            explanation: "Each row and each column has one, two and three arrows, and in each row the arrows turn a quarter turn clockwise. The missing one has a single arrow pointing down and to the left.",
+            explanation: "Each row and each column has one, two and three arrows, and in each row the arrows rotate a quarter turn clockwise. The missing one has a single arrow pointing down and to the left.",
           },
           p34: {
             explanation: "In each row, the dot moves a quarter turn clockwise around the square. In the last row it goes from the right to the bottom and ends on the left.",
@@ -1065,7 +1065,7 @@ export const en = {
             explanation: "Each row and each column has a hexagon, a square and a diamond, and a striped, an empty and a black figure. The missing one is the striped square.",
           },
           p44: {
-            explanation: "In each row the number of arrows goes up by one, and from one row to the next the arrows turn a quarter turn clockwise. The missing one has three arrows pointing up and to the left, like the others in its row.",
+            explanation: "In each row the number of arrows goes up by one, and from one row to the next the arrows rotate a quarter turn clockwise. The missing one has three arrows pointing up and to the left, like the others in its row.",
           },
           p45: {
             explanation: "In each row the number of circles goes up by one, and each row and each column has black, empty and dotted circles. The missing one has four empty circles.",
@@ -1074,10 +1074,10 @@ export const en = {
             explanation: "Each row and each column has diamonds, squares and triangles, and dotted, empty and black figures. The missing one has two empty diamonds.",
           },
           p47: {
-            explanation: "In each row the arrow turns a quarter turn clockwise, and each row and each column has a striped, a black and an empty arrow. The missing one is striped and points up and to the left.",
+            explanation: "In each row the arrow rotates a quarter turn clockwise, and each row and each column has a striped, a black and an empty arrow. The missing one is striped and points up and to the left.",
           },
           p48: {
-            explanation: "In each row the arrow turns a quarter turn clockwise, and each row and each column has a round, a hexagonal and a square frame. The missing one has a round frame and the arrow pointing left.",
+            explanation: "In each row the arrow rotates a quarter turn clockwise, and each row and each column has a round, a hexagonal and a square frame. The missing one has a round frame and the arrow pointing left.",
           },
           p49: {
             explanation: "In each row, the third figure keeps only the dots that appear in just one of the first two, and each row and each column has one frame of each kind. The missing one has a square frame and the two dots on the right.",
@@ -1086,16 +1086,16 @@ export const en = {
             explanation: "In each row the dot moves a quarter turn clockwise around the frame, and each row and each column has a square, a round and a diamond frame. The missing one has a round frame and the dot on the right.",
           },
           p51: {
-            explanation: "In each row the number of arrows goes up by one, and they turn a quarter turn counterclockwise. The missing one has three arrows pointing left.",
+            explanation: "In each row the number of arrows goes up by one, and they rotate a quarter turn counterclockwise. The missing one has three arrows pointing left.",
           },
           p52: {
-            explanation: "Each row and each column has an arrow, a T and a circle with a slice cut out, and a striped, a black and an empty figure. In each row the figures turn a quarter turn clockwise, so the missing one is the black arrow pointing up and to the right.",
+            explanation: "Each row and each column has an arrow, a T and a circle with a slice cut out, and a striped, a black and an empty figure. In each row the figures rotate a quarter turn clockwise, so the missing one is the black arrow pointing up and to the right.",
           },
           p53: {
             explanation: "In each row, the third figure combines the dots of the first two, and each row and each column has one frame of each kind. The missing one has a round frame and the center, top right and bottom left dots.",
           },
           p54: {
-            explanation: "In each row the T turns an eighth of a turn (45°) clockwise, and each row and each column has a black, an empty and a striped T. The missing one is the empty T, standing upright.",
+            explanation: "In each row the T rotates an eighth of a turn (45°) clockwise, and each row and each column has a black, an empty and a striped T. The missing one is the empty T, upright, with the bar on top.",
           },
         },
       },
