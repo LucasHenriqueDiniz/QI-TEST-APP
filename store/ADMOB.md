@@ -62,10 +62,11 @@ Integração completa. O projeto está no **Expo SDK 57 (RN 0.86.2)** com
 | SDK | `react-native-google-mobile-ads@^16.4.0` | instalado |
 | Compat. Kotlin | `plugins/withKotlinMetadataCheck.js` | obrigatório |
 | Plugin nativo | `app.json` | App ID **real** do Android; iOS segue no de teste |
-| Ad unit IDs reais | `.env.local` | banner e intersticial criados |
+| Ad unit IDs reais | `.env.local` | banner e intersticial criados; o premiado **falta criar** (§3) |
 | Inicialização + consentimento UMP | `context/AdsContext.tsx` | pronto |
 | Banner | `components/ui/AdSlot.tsx` | pronto |
 | Intersticial com trava de frequência | `hooks/useGatedInterstitial.ts` | pronto |
+| Premiado que libera as explicações | `hooks/useExplanations.ts`, `utils/rewardedGate.ts` | pronto no código; sem o ID real, a explicação abre sem anúncio |
 | Opções de privacidade nos Ajustes | `app/settings.tsx` | pronto |
 | Política de privacidade com seção de anúncios | `store/privacy-page/` | pronta |
 
@@ -106,15 +107,33 @@ de aparecer direto no resultado de busca. Se as avaliações começarem a reclam
 de anúncio, subir `INTERSTITIAL_AFTER_TESTS` para `1` reverte a decisão numa
 linha.
 
+**Premiado na explicação de cada questão**, em `app/answer.tsx` (decisão D10).
+Na revisão, cada questão tem "Ver explicação". O toque mostra um anúncio
+premiado, avisado logo acima do botão, e a recompensa libera as explicações de
+todas as questões daquele teste. O resultado e a revisão continuam grátis.
+
+A explicação nunca fica presa atrás de um anúncio que não veio. Sem anúncio
+(falhou ao carregar, não carregou em 5 s, não abriu em 3 s depois de pedido,
+sem consentimento resolvido, ou build sem o ID real do bloco premiado), abre a
+explicação daquela questão, e o toque seguinte tenta o anúncio de novo; só a
+recompensa libera o teste inteiro. Se a pessoa fechar o anúncio antes da
+recompensa, nada abre e o próximo anúncio já começa a carregar.
+
+O anúncio começa a carregar quando a questão abre, não no início do app, para
+não pedir anúncio a quem nunca abre a revisão. Um anúncio carregado há mais de
+50 min é trocado (vence em 1 h), e quem sai da tela durante a espera não recebe
+o anúncio em outro lugar.
+
+No Android, `show()` do SDK resolve mesmo quando o anúncio não consegue abrir,
+sem evento nenhum. Por isso o limite de 3 s, e o anúncio é recriado: o mesmo
+objeto não carrega de novo. O intersticial (`useGatedInterstitial`) tem a mesma
+fraqueza e não foi mexido aqui; se ele não abrir, `/finishing` não sai do lugar.
+
+No `preview` (APK dos testadores) a explicação abre sem anúncio, porque esse
+perfil não tem IDs reais de propósito (§5 do `CHECKLIST.md`). Para ver o fluxo
+com o anúncio de teste, use um build `development`.
+
 ### O que ainda não existe
-
-**Anúncio premiado (rewarded).** Não há o que desbloquear num app 100% gratuito
-— rewarded sem recompensa é só um intersticial com passos a mais.
-
-Para isso valer a pena seria preciso criar conteúdo que as pessoas queiram
-depois do resultado. A revisão das respostas já existe e é grátis; o candidato
-seria a **explicação de cada questão**. A curiosidade é genuína naquele momento,
-e o resultado principal continua grátis, então não é paywall disfarçado.
 
 **Anúncio ao abrir (app open).** Disponível no SDK já instalado
 (`useAppOpenAd`), mas irrita quem abre o app só para consultar o histórico.
@@ -148,15 +167,20 @@ Ao final, o console mostra o **App ID**, no formato `ca-app-pub-XXXXXXXX~YYYYYYY
 
 ### 3. Criar as ad units
 
-**Blocos de anúncios → Adicionar bloco de anúncios**, duas vezes:
+**Blocos de anúncios → Adicionar bloco de anúncios**, uma vez por formato:
 
 | Formato | Nome sugerido | Configuração |
 |---|---|---|
 | Banner | `testeqi-banner` | deixe os padrões |
 | Intersticial | `testeqi-interstitial` | deixe os padrões |
+| Premiado | `testeqi-rewarded` | recompensa: quantidade `1`, item `explicação`; o resto nos padrões, sem verificação no servidor |
+
+O app não lê a quantidade nem o item da recompensa: o que libera as explicações
+é a recompensa ter sido ganha. Banner e intersticial já existem; falta o
+premiado.
 
 Cada um devolve um **ad unit ID** no formato `ca-app-pub-XXXXXXXX/ZZZZZZZ`
-(com **barra `/`**). São esses dois que vão no `.env.local`.
+(com **barra `/`**). São esses que vão no `.env.local` e no EAS.
 
 > A confusão mais comum: App ID usa `~`, ad unit ID usa `/`. Trocar um pelo
 > outro faz o SDK travar na inicialização.
@@ -181,6 +205,7 @@ Cada um devolve um **ad unit ID** no formato `ca-app-pub-XXXXXXXX/ZZZZZZZ`
 ```
 EXPO_PUBLIC_ADMOB_BANNER_ANDROID=ca-app-pub-SEUID/SEUBANNER
 EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID=ca-app-pub-SEUID/SEUINTERSTICIAL
+EXPO_PUBLIC_ADMOB_REWARDED_ANDROID=ca-app-pub-SEUID/SEUPREMIADO
 ```
 
 Não coloque no `.env` versionado. Ad unit ID não é segredo crítico, mas o hábito

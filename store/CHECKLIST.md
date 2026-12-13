@@ -51,6 +51,27 @@ em 12/12/2026.
       primeira vez sem internet, não aparece anúncio. Feche, ligue a internet e
       abra de novo: o banner volta
 
+### 2b. Explicações com anúncio premiado
+
+O código está nos PRs das explicações e do botão. Sem os passos abaixo, o app
+mostra a explicação sem anúncio, então dá para publicar antes deles; só não
+rende nada.
+
+- [ ] No AdMob, criar o bloco **premiado** `testeqi-rewarded` (`ADMOB.md` §3)
+- [ ] Pôr o ID do bloco no ambiente `production` do EAS, como os outros dois
+      (comando em §5, "Antes do primeiro build de produção"), e no seu
+      `.env.local`, para os exports locais
+- [ ] Gerar o build `production` depois de juntar os dois PRs. Pode ser o
+      mesmo build do item 2
+- [ ] **No celular, num build `development`** (anúncio de teste): abra a
+      revisão, toque em "Ver explicação": aparece o anúncio de teste e, depois
+      da recompensa, a explicação. As outras questões do mesmo teste já abrem
+      com a explicação. Num outro teste, o botão pede o anúncio de novo
+- [ ] Fechar o anúncio antes da recompensa: a explicação continua fechada
+- [ ] Em modo avião, "Ver explicação" abre a explicação daquela questão sem
+      anúncio; a questão seguinte ainda mostra o botão
+- [ ] Letra grande e TalkBack na explicação: o texto não corta e é lido ao abrir
+
 ### 3. Teste fechado
 
 - [ ] 12 testadores que **aceitaram** participar (e-mails Google de amigos,
@@ -233,6 +254,7 @@ IDs de teste sem dar erro nenhum. Registre as variáveis no próprio EAS:
 ```bash
 eas env:set --name EXPO_PUBLIC_ADMOB_BANNER_ANDROID --value ca-app-pub-2600827684802809/6014793287 --environment production --visibility plaintext
 eas env:set --name EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID --value ca-app-pub-2600827684802809/7500737524 --environment production --visibility plaintext
+eas env:set --name EXPO_PUBLIC_ADMOB_REWARDED_ANDROID --value <ID do bloco testeqi-rewarded> --environment production --visibility plaintext
 ```
 
 (`env:create` também funciona, mas está depreciado a partir do eas-cli 22.)
@@ -241,6 +263,7 @@ eas env:set --name EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID --value ca-app-pub-260
 vai para o aparelho de todo mundo, então não são segredo — tratá-los como
 segredo só esconde o problema.
 
+- [ ] Registrar `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID` no EAS, `production` (item 2b)
 - [x] Registrar as duas variáveis no EAS — feitas no ambiente `production`.
       Ficaram **de fora** de `preview` de propósito: se o APK dos testadores
       servisse anúncio real, 12 pessoas clicando vira tráfego inválido
