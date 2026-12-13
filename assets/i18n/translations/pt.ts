@@ -176,6 +176,9 @@ export const pt = {
       unknown: "A alternativa que você marcou não foi guardada: esta questão é de antes da atualização do app.",
       previous: "Anterior",
       next: "Próxima",
+      explain: "Ver explicação",
+      explanation: "Por que esta é a certa",
+      explainAd: "Um anúncio curto libera a explicação de todas as questões deste teste.",
       missing: "As respostas deste teste não foram guardadas.",
     },
     history: {

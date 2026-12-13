@@ -13,6 +13,7 @@ import { TestIds } from "react-native-google-mobile-ads";
  *
  *   EXPO_PUBLIC_ADMOB_BANNER_ANDROID=ca-app-pub-XXXX/YYYY
  *   EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID=ca-app-pub-XXXX/YYYY
+ *   EXPO_PUBLIC_ADMOB_REWARDED_ANDROID=ca-app-pub-XXXX/YYYY
  *
  * O App ID (formato `ca-app-pub-XXXX~YYYY`, com til) é outra coisa e vai no
  * app.json, não aqui.
@@ -39,7 +40,21 @@ export const AD_UNITS = {
     }),
     TestIds.INTERSTITIAL
   ),
+  rewarded: resolve(
+    Platform.select({
+      android: process.env.EXPO_PUBLIC_ADMOB_REWARDED_ANDROID,
+      ios: process.env.EXPO_PUBLIC_ADMOB_REWARDED_IOS,
+    }),
+    TestIds.REWARDED
+  ),
 } as const;
+
+/**
+ * Se a explicação passa por um anúncio premiado. Em desenvolvimento passa, com
+ * o anúncio de teste. Num build de loja, só com o ID real: sem ele a
+ * explicação abre direto, em vez de pedir um anúncio de teste que rende zero.
+ */
+export const REWARDED_ENABLED = __DEV__ || AD_UNITS.rewarded !== TestIds.REWARDED;
 
 /**
  * Intervalo mínimo entre dois intersticiais, em ms.
