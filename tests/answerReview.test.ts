@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import type { Answer, TestMode } from "../types/index.ts";
 import type { AnsweredRound, TestProgress } from "../types/storage.ts";
-import { ROUNDS_KEPT, answeredRound, keepRound, reviewSections, type ReviewRow } from "../utils/answerReview.ts";
+import {
+  ROUNDS_KEPT,
+  answeredRound,
+  explanationsUnlocked,
+  keepRound,
+  reviewSections,
+  unlockExplanations,
+  type ReviewRow,
+} from "../utils/answerReview.ts";
 import { roundLength } from "../utils/scoring/blueprints.ts";
 import { mulberry32 } from "../utils/scoring/random.ts";
 import { buildRound, identityOrder, restoreRound, type Round } from "../utils/scoring/selection.ts";
@@ -138,5 +146,31 @@ describe("what storage can hold", () => {
     assert.deepEqual(row.optionOrder, identityOrder());
     assert.equal(row.chosen, stored.answers[0].chosen);
     assert.equal(row.correct, row.question.correctAnswer);
+  });
+});
+
+describe("explanations unlocked per test", () => {
+  const OTHER = "2026-12-11T12:00:00.000Z";
+  const stored = (date: string): AnsweredRound => ({ date, answers: [{ questionId: "1", chosen: 0, order: identityOrder() }] });
+
+  test("unlocking one test leaves the others locked, and survives the next finished test", async () => {
+    const storage = new FakeStorage();
+    await storage.setItem("testAnswers", [stored(DATE), stored(OTHER)]);
+    await storage.setItem("testAnswers", unlockExplanations(await storage.getItem<AnsweredRound[]>("testAnswers"), OTHER));
+
+    const after = await storage.getItem<AnsweredRound[]>("testAnswers");
+    assert.equal(explanationsUnlocked(after, OTHER), true);
+    assert.equal(explanationsUnlocked(after, DATE), false);
+    assert.deepEqual(after?.[0], stored(DATE), "the other round is written back unchanged");
+
+    const next = keepRound(after, stored("2026-12-13T12:00:00.000Z"));
+    assert.equal(explanationsUnlocked(next, OTHER), true);
+    assert.equal(explanationsUnlocked(next, "2026-12-13T12:00:00.000Z"), false);
+  });
+
+  test("nothing stored, or a test that is not stored, stays locked and adds nothing", () => {
+    assert.equal(explanationsUnlocked(null, DATE), false);
+    assert.deepEqual(unlockExplanations(null, DATE), []);
+    assert.deepEqual(unlockExplanations([stored(OTHER)], DATE), [stored(OTHER)]);
   });
 });

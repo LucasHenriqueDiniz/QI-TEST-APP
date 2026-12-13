@@ -176,6 +176,9 @@ export const en = {
       unknown: "The option you picked was not saved: you answered this question before the app was updated.",
       previous: "Previous",
       next: "Next",
+      explain: "See explanation",
+      explanation: "Why this one is right",
+      explainAd: "A short ad unlocks the explanation of every question in this test.",
       missing: "The answers of this test were not saved.",
     },
     history: {

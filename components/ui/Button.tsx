@@ -89,6 +89,8 @@ export function Button({
   return (
     <AnimatedPressable
       accessibilityRole="button"
+      // Carregando, o rótulo some atrás do indicador; o leitor de tela continua dizendo o nome.
+      accessibilityLabel={title}
       accessibilityState={{ disabled: !!isDisabled, busy: !!loading }}
       onPress={handlePress}
       onPressIn={() => {

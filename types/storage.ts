@@ -64,6 +64,8 @@ export interface AnsweredRound {
   date: string;
   /** Na ordem em que as questões apareceram. */
   answers: StoredAnswer[];
+  /** As explicações deste teste foram liberadas (anúncio premiado assistido até a recompensa). */
+  explanations?: true;
 }
 
 export interface UserData {

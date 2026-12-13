@@ -88,6 +88,16 @@ export function reviewSections(rounds: readonly AnsweredRound[] | null, date: st
   );
 }
 
+/** As explicações do teste de `date` já foram liberadas. */
+export function explanationsUnlocked(rounds: readonly AnsweredRound[] | null, date: string): boolean {
+  return rounds?.find((round) => round.date === date)?.explanations === true;
+}
+
+/** Marca as explicações do teste de `date` como liberadas; as outras rodadas ficam como estão. */
+export function unlockExplanations(rounds: readonly AnsweredRound[] | null, date: string): AnsweredRound[] {
+  return (rounds ?? []).map((round) => (round.date === date ? { ...round, explanations: true } : round));
+}
+
 /** Chave da legenda de uma alternativa na revisão; nenhuma nas que não são a marcada nem a certa. */
 export function answerCaption(chosen: boolean, correct: boolean): string | undefined {
   if (chosen && correct) return "review.yoursCorrect";
