@@ -176,6 +176,9 @@ export const es = {
       unknown: "La opción que marcaste no se guardó: respondiste esta pregunta antes de actualizar la app.",
       previous: "Anterior",
       next: "Siguiente",
+      explain: "Ver explicación",
+      explanation: "Por qué esta es la correcta",
+      explainAd: "Un anuncio corto desbloquea la explicación de todas las preguntas de este test.",
       missing: "Las respuestas de este test no se guardaron.",
     },
     history: {
