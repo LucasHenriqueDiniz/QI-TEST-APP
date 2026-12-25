@@ -104,29 +104,31 @@ function QuestionRow({ row, onPress }: { row: ReviewRow; onPress: () => void }) 
     >
       <ThemedText
         variant="bodyStrong"
-        style={styles.flex}
+        style={styles.name}
       >
         {/* O espaço separa o nome do status no texto corrido da linha; sem ele, "Questão 1Ver resposta" não bate com o rótulo. */}
         {`${name} `}
       </ThemedText>
-      {row.isCorrect && (
+      <View style={[styles.status, { gap: spacing.sm }]}>
+        {row.isCorrect && (
+          <Ionicons
+            name="checkmark-circle"
+            size={18}
+            color={colors.success}
+          />
+        )}
+        <ThemedText
+          variant="captionStrong"
+          tone={row.isCorrect ? "muted" : "primary"}
+        >
+          {status}
+        </ThemedText>
         <Ionicons
-          name="checkmark-circle"
+          name="chevron-forward"
           size={18}
-          color={colors.success}
+          color={colors.textFaint}
         />
-      )}
-      <ThemedText
-        variant="captionStrong"
-        tone={row.isCorrect ? "muted" : "primary"}
-      >
-        {status}
-      </ThemedText>
-      <Ionicons
-        name="chevron-forward"
-        size={18}
-        color={colors.textFaint}
-      />
+      </View>
     </Pressable>
   );
 }
@@ -144,9 +146,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 8,
   },
+  // Com a letra muito grande, o status desce para a linha de baixo em vez de
+  // espremer "Questão 3" até quebrar no meio da palavra.
   row: {
     minHeight: 56,
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
+  },
+  name: {
+    flexGrow: 1,
+  },
+  status: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginLeft: "auto",
   },
 });
