@@ -53,15 +53,13 @@ em 12/12/2026.
 
 ### 2b. Explicações com anúncio premiado
 
-O código está nos PRs das explicações e do botão. Sem os passos abaixo, o app
-mostra a explicação sem anúncio, então dá para publicar antes deles; só não
-rende nada.
+O bloco existe e o ID está no EAS desde 13/12/2026: a partir da 1.1.0, a versão
+da loja pede o anúncio premiado.
 
-- [ ] No AdMob, criar o bloco **premiado** `testeqi-rewarded` (`ADMOB.md` §3)
-- [ ] Pôr o ID do bloco no ambiente `production` do EAS, como os outros dois
-      (comando em §5, "Antes do primeiro build de produção"), e no seu
-      `.env.local`, para os exports locais
-- [ ] Gerar o build `production` depois de juntar os dois PRs. Pode ser o
+- [x] No AdMob, criar o bloco **premiado** `testeqi-rewarded` (`ADMOB.md` §3)
+- [x] Pôr o ID do bloco no ambiente `production` do EAS, como os outros dois
+- [ ] Pôr o ID no `.env.local`, para os exports locais
+- [ ] Gerar o build `production` com os dois PRs, já no master. Pode ser o
       mesmo build do item 2
 - [ ] **No celular, num build `development`** (anúncio de teste): abra a
       revisão, toque em "Ver explicação": aparece o anúncio de teste e, depois
@@ -263,7 +261,7 @@ eas env:set --name EXPO_PUBLIC_ADMOB_REWARDED_ANDROID --value <ID do bloco teste
 vai para o aparelho de todo mundo, então não são segredo — tratá-los como
 segredo só esconde o problema.
 
-- [ ] Registrar `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID` no EAS, `production` (item 2b)
+- [x] Registrar `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID` no EAS, `production` (13/12/2026)
 - [x] Registrar as duas variáveis no EAS — feitas no ambiente `production`.
       Ficaram **de fora** de `preview` de propósito: se o APK dos testadores
       servisse anúncio real, 12 pessoas clicando vira tráfego inválido

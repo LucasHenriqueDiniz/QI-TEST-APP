@@ -62,11 +62,11 @@ Integração completa. O projeto está no **Expo SDK 57 (RN 0.86.2)** com
 | SDK | `react-native-google-mobile-ads@^16.4.0` | instalado |
 | Compat. Kotlin | `plugins/withKotlinMetadataCheck.js` | obrigatório |
 | Plugin nativo | `app.json` | App ID **real** do Android; iOS segue no de teste |
-| Ad unit IDs reais | `.env.local` | banner e intersticial criados; o premiado **falta criar** (§3) |
+| Ad unit IDs reais | `.env.local` e EAS | banner, intersticial e premiado criados; no EAS, os três estão no ambiente `production` |
 | Inicialização + consentimento UMP | `context/AdsContext.tsx` | pronto |
 | Banner | `components/ui/AdSlot.tsx` | pronto |
 | Intersticial com trava de frequência | `hooks/useGatedInterstitial.ts` | pronto |
-| Premiado que libera as explicações | `hooks/useExplanations.ts`, `utils/rewardedGate.ts` | pronto no código; sem o ID real, a explicação abre sem anúncio |
+| Premiado que libera as explicações | `hooks/useExplanations.ts`, `utils/rewardedGate.ts` | pronto; sem o ID real, a explicação abre sem anúncio |
 | Opções de privacidade nos Ajustes | `app/settings.tsx` | pronto |
 | Política de privacidade com seção de anúncios | `store/privacy-page/` | pronta |
 
@@ -176,8 +176,7 @@ Ao final, o console mostra o **App ID**, no formato `ca-app-pub-XXXXXXXX~YYYYYYY
 | Premiado | `testeqi-rewarded` | recompensa: quantidade `1`, item `explicação`; o resto nos padrões, sem verificação no servidor |
 
 O app não lê a quantidade nem o item da recompensa: o que libera as explicações
-é a recompensa ter sido ganha. Banner e intersticial já existem; falta o
-premiado.
+é a recompensa ter sido ganha. Os três blocos já existem.
 
 Cada um devolve um **ad unit ID** no formato `ca-app-pub-XXXXXXXX/ZZZZZZZ`
 (com **barra `/`**). São esses que vão no `.env.local` e no EAS.
