@@ -1,0 +1,47 @@
+# A release APK for testing, for when EAS has no free builds left. Built like
+# the EAS `preview` profile (release JS, R8, Google's test ad units), but signed
+# with the debug key of the Expo template. No secrets, never for the store.
+name: Test APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      rewarded:
+        description: Show Google's test rewarded ad before the explanations (preview shows none)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: yarn install --frozen-lockfile
+      - name: Turn the test rewarded ad on
+        if: inputs.rewarded
+        run: |
+          sed -i 's/^export const REWARDED_ENABLED = .*/export const REWARDED_ENABLED = true;/' constants/ads.ts
+          grep -qx 'export const REWARDED_ENABLED = true;' constants/ads.ts
+      - run: npx expo prebuild --platform android --no-install
+      - run: ./gradlew assembleRelease --no-daemon
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teste-de-qi-${{ inputs.rewarded && 'rewarded-test' || 'preview' }}
+          path: android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 5
+          if-no-files-found: error
