@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams, useNavigation } from "expo-router";
+import { router, useIsFocused, useLocalSearchParams, useNavigation } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,6 +6,7 @@ import { LayoutRectangle, Share, StyleSheet, useWindowDimensions, View } from "r
 import RNShare from "react-native-share";
 import { captureRef } from "react-native-view-shot";
 import { useReducedMotion } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ResultHero, HERO_OVERLAP, ResultHeroTimeline } from "@/components/ResultHero";
 import { SHARE_CARD_HEIGHT, SHARE_CARD_WIDTH, ShareCard } from "@/components/ShareCard";
 import { ThemedText } from "@/components/ThemedText";
@@ -55,6 +56,9 @@ export default function Results() {
   const { width } = useWindowDimensions();
   const params = useLocalSearchParams<{ entry?: string; mode?: string }>();
   const navigation = useNavigation();
+  const focused = useIsFocused();
+  const insets = useSafeAreaInsets();
+  const [pastHero, setPastHero] = useState(false);
   const storage = useStorage();
   const reducedMotion = useReducedMotion();
 
@@ -265,9 +269,12 @@ export default function Results() {
       scroll
       adPlacement="results-bottom"
       contentStyle={styles.content}
+      onScroll={(y) => setPastHero(!!heroLayout && y > heroLayout.height - insets.top)}
     >
-      {/* O herói é violeta nos dois temas; os ícones do sistema ficam claros. */}
-      <StatusBar style="light" />
+      {/* O herói é violeta nos dois temas, e sobre ele os ícones do sistema
+          ficam claros. Com o herói rolado para fora, ou com a revisão aberta
+          por cima, volta a valer a cor do tema (app/_layout.tsx). */}
+      {focused && !pastHero && <StatusBar style="light" />}
 
       {/* Fora da tela: só existe para virar a imagem compartilhada. */}
       <View

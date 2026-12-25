@@ -224,6 +224,7 @@ const styles = StyleSheet.create({
   },
   step: {
     flexGrow: 1,
-    minWidth: "45%",
+    // A porcentagem conta a margem da tela junto: com 45% dois botões não cabiam na linha.
+    minWidth: "40%",
   },
 });
