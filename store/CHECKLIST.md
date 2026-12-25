@@ -266,8 +266,8 @@ segredo só esconde o problema.
       Ficaram **de fora** de `preview` de propósito: se o APK dos testadores
       servisse anúncio real, 12 pessoas clicando vira tráfego inválido
 - [x] Deixar o EAS gerar e guardar a keystore — gerada na nuvem no 1º build.
-      **Perder a keystore = perder o app**, não há como assinar atualização
-      com outra chave
+      É só a chave de upload (§4): se ela se perder ou vazar, dá para pedir a
+      troca no Play Console
 - [x] **Primeiro build nativo concluído** — EAS `e32118c6`, perfil
       `development`, APK gerado. Foi a primeira vez que o AdMob compilou.
       Esse build é do SDK 52 e não vale mais como prova
