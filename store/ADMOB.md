@@ -126,8 +126,9 @@ o anúncio em outro lugar.
 
 No Android, `show()` do SDK resolve mesmo quando o anúncio não consegue abrir,
 sem evento nenhum. Por isso o limite de 3 s, e o anúncio é recriado: o mesmo
-objeto não carrega de novo. O intersticial (`useGatedInterstitial`) tem a mesma
-fraqueza e não foi mexido aqui; se ele não abrir, `/finishing` não sai do lugar.
+objeto não carrega de novo. O intersticial (`utils/interstitialGate.ts`) segue a
+mesma regra desde a 1.1.0: antes, se ele não abrisse, `/finishing` não saía do
+lugar.
 
 No `preview` (APK dos testadores) a explicação abre sem anúncio, porque esse
 perfil não tem IDs reais de propósito (§5 do `CHECKLIST.md`). Para ver o fluxo
