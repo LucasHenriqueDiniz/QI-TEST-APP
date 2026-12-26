@@ -374,10 +374,15 @@ const styles = StyleSheet.create({
   feedback: {
     minHeight: 24,
   },
+  // Lado a lado enquanto as palavras cabem; com letra maior, uma embaixo da
+  // outra, em vez de partir "Diferentes" no meio.
   answers: {
     flexDirection: "row",
+    flexWrap: "wrap",
   },
   answer: {
-    flex: 1,
+    flexGrow: 1,
+    minWidth: "45%",
+    paddingHorizontal: 12,
   },
 });
