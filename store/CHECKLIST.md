@@ -11,15 +11,17 @@ Revisto em 26/12/2026. O app está público com a 1.1.0, atualizada em 25/12/202
 
 ### 1. Antes de publicar a 1.2.0
 
-- [ ] Juntar no `master` o PR do Astuto
-- [ ] Build `preview` no celular e `release_gate.py` com todos os itens em
-      `PASS` (comandos no `CLAUDE.md`, "Releasing")
-- [ ] No celular, o que o emulador não prova:
+- [x] Política de privacidade e termos com o nome novo, no ar no site desde
+      26/12/2026. Citam também o nome antigo. A Play confere se a política cita
+      o app
+- [ ] No celular, com o build `preview`, o que o emulador não prova:
+  - `release_gate.py` (comandos no `CLAUDE.md`, "Releasing"): no emulador, em
+    26/12/2026, só o `reveal` não passou, e ele também não passa lá com a 1.0.0
+    e a 1.1.0
   - o pedido de avaliação aparece uma vez, depois do primeiro resultado
   - **TalkBack:** a lista da revisão fala "Questão 1, Ver resposta"; a questão
-    fala a sua resposta, a certa e a explicação ao abrir
-- [ ] Juntar no `bento-portifolio` o PR que põe o nome novo na política de
-      privacidade e nos termos. A Play confere se a política cita o app
+    fala a sua resposta, a certa e a explicação ao abrir. Os rótulos já foram
+    conferidos no emulador; falta ouvir
 
 ### 2. No dia: a página e a versão juntas
 
