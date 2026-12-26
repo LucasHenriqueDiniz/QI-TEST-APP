@@ -21,12 +21,17 @@ function RootNavigator() {
   const { t } = useTranslation();
   const { colors, mode, typography, fonts } = useAppTheme();
 
+  // Com o véu de contraste desligado (plugin no app.json), a cor dos botões do Android é nossa: segue o tema do app, não
+  // o do sistema. Mudar a letra do sistema refaz a janela com botões claros, e a biblioteca não repete um estilo que já
+  // aplicou: pedir o contrário antes obriga a aplicar de novo.
+  useEffect(() => {
+    NavigationBar.setStyle(mode === "dark" ? "dark" : "light");
+    NavigationBar.setStyle(mode === "dark" ? "light" : "dark");
+  }, [mode]);
+
   return (
     <>
       <StatusBar style={mode === "dark" ? "light" : "dark"} />
-      {/* Com o véu de contraste desligado (plugin no app.json), a cor dos
-          botões do Android é nossa: segue o tema do app, não o do sistema. */}
-      <NavigationBar style={mode === "dark" ? "light" : "dark"} />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: colors.background },

@@ -134,7 +134,7 @@ export const es = {
       title: "Tu resultado",
       overline: "Tu CI estimado",
       betterThan: "Lo hiciste mejor que el {{percentile}}% de las personas",
-      strongest: "Tu punto fuerte: {{area}} ({{correct}} de {{total}})",
+      strongest: "Tu punto fuerte: {{area}} ({{correct}}\u00a0de\u00a0{{total}})",
       strip: {
         correct: "{{correct}}/{{total}} aciertos",
         minutes: "{{count}} min",

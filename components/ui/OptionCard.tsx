@@ -109,6 +109,7 @@ export function OptionCard({ letter, label, selected, compact = false, onPress }
         <ThemedText
           variant="captionStrong"
           color={selected ? colors.onPrimary : colors.textMuted}
+          style={styles.letter}
           maxFontSizeMultiplier={1.3}
         >
           {letter}
@@ -170,6 +171,7 @@ export function OptionAnswer({ letter, label, chosen, correct, caption }: Option
         <ThemedText
           variant="captionStrong"
           color={chosen ? colors.onPrimary : correct ? colors.text : colors.textMuted}
+          style={styles.letter}
           maxFontSizeMultiplier={1.3}
         >
           {letter}
@@ -228,6 +230,12 @@ const styles = StyleSheet.create({
     width: COMPACT.badge,
     height: COMPACT.badge,
     borderRadius: COMPACT.badge / 2,
+  },
+  // A altura de linha segue a fonte do sistema além do teto de 1,3× da letra: no Android 10, a 2,0×, metade dela
+  // saía do círculo.
+  letter: {
+    lineHeight: undefined,
+    includeFontPadding: false,
   },
   label: {
     flex: 1,
