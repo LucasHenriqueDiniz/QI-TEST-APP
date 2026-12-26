@@ -6,7 +6,9 @@
  *   node scripts/store/publish.mjs --send --release 13   the page and the draft release 13, with its notes
  *
  * `--send` is public: Google reviews the change and then shows it on the store.
- * Run it only when the owner asks for that step (CLAUDE.md, "Releasing").
+ * Run it only when the owner asks for that step (CLAUDE.md, "Releasing"), and
+ * look at "Publishing overview" in the Console first: Google sends whatever is
+ * waiting there along with it, and the API has no way to list that.
  *
  * Everything goes in one "edit" of the Play API, so a failure half way leaves
  * the store as it was. The key is the one `eas submit` uses; `--key <file>`
@@ -141,6 +143,7 @@ export async function send(locales, key, { release, request = fetch, log = conso
       const track = await call("GET", `/${id}/tracks/production`);
       const draft = track.releases?.find((item) => item.status === "draft" && item.versionCodes?.includes(String(release)));
       if (!draft) throw new Error(`no draft with versionCode ${release} in the production track`);
+      if (draft.versionCodes.length > 1) throw new Error(`the draft has more than that version: ${draft.versionCodes.join(", ")}`);
       draft.status = "completed";
       draft.releaseNotes = locales.map(({ listing, notes }) => ({ language: listing.language, text: notes }));
       await call("PUT", `/${id}/tracks/production`, { json: { track: "production", releases: [draft] } });
@@ -168,7 +171,8 @@ async function main() {
   }
   console.log(`\ndefault language: ${DEFAULT_LANGUAGE}`);
   if (!values.send) {
-    console.log("Nothing was sent. With --send this goes to Google's review and then to the store.");
+    console.log("Nothing was sent. With --send this goes to Google's review and then to the store, and so does anything else");
+    console.log('waiting in the Console: look at "Publishing overview" first.');
     return;
   }
 

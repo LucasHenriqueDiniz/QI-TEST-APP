@@ -28,6 +28,8 @@ geral da publicação), nada vai ao ar antes de você mandar, e o nome novo não
 aparece com o app antigo.
 
 - [ ] Build `production` e `eas submit`, que deixa um rascunho em Produção
+- [ ] Na Visão geral da publicação, conferir que não há outra mudança parada: o
+      comando abaixo manda para revisão tudo o que estiver esperando ali
 - [ ] `node scripts/store/publish.mjs --send --release <código da versão>`: manda
       para revisão, de uma vez, a versão com as notas e a página inteira (textos,
       ícone, capa, capturas e o idioma padrão em inglês, `ASO.md` §3). **Nunca

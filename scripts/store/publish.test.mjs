@@ -31,7 +31,7 @@ const ALLOWED = [
 ];
 
 /** A Google that says yes to everything, except the call named in `refuse`. */
-function google({ refuse, tablets = false } = {}) {
+function google({ refuse, tablets = false, draft = ["13"] } = {}) {
   const calls = [];
   const reply = (body, status = 200) => new Response(JSON.stringify(body), { status });
   const request = async (url, { method, headers, body }) => {
@@ -49,7 +49,7 @@ function google({ refuse, tablets = false } = {}) {
     if (name === refuse) return reply({ error: "no" }, 403);
     if (name === "POST ") return reply({ id: "e1" });
     if (name === "GET /e1/tracks/production") {
-      return reply({ track: "production", releases: [{ versionCodes: ["13"], status: "draft", name: "1.2.0" }, { versionCodes: ["12"], status: "completed" }] });
+      return reply({ track: "production", releases: [{ versionCodes: draft, status: "draft", name: "1.2.0" }, { versionCodes: ["12"], status: "completed" }] });
     }
     if (method === "GET" && tablets) return reply({ images: [{ id: "old" }] });
     return reply({});
@@ -100,12 +100,13 @@ test("with a versionCode, that draft goes out with its notes", async () => {
   assert.deepEqual(sent.releases[0].releaseNotes.map((note) => note.language), LOCALES);
 });
 
-for (const [why, options, refuse] of [
-  ["a refused picture", {}, "POST /e1/listings/es-419/icon?uploadType=media"],
+for (const [why, options, answers] of [
+  ["a refused picture", {}, { refuse: "POST /e1/listings/es-419/icon?uploadType=media" }],
   ["a release that is not a draft", { release: "12" }],
+  ["a draft that carries another version too", { release: "13" }, { draft: ["13", "14"] }],
 ]) {
   test(`${why} leaves the store as it was`, async () => {
-    const play = google({ refuse });
+    const play = google(answers);
     await assert.rejects(send(locales, KEY, { ...play, ...options }));
     assert.equal(play.names().at(-1), "DELETE /e1");
     assert.ok(!play.names().some((name) => name.includes(":commit")));
