@@ -25,18 +25,20 @@ Revisto em 26/12/2026. O app está público com a 1.1.0, atualizada em 25/12/202
 
 ### 2. No dia: a página e a versão juntas
 
-A Play revisa as mudanças juntas. Com a **publicação gerenciada** ligada (Visão
-geral da publicação), nada vai ao ar antes de você mandar, e o nome novo não
-aparece com o app antigo.
+A Play revisa as mudanças juntas. A **publicação gerenciada** está desligada
+(visto em 26/12/2026): o que for aprovado entra no ar sozinho. Para escolher a
+hora, ligue-a antes, na Visão geral da publicação.
 
 - [ ] Build `production` e `eas submit`, que deixa um rascunho em Produção
 - [ ] Na Visão geral da publicação, conferir que não há outra mudança parada: o
-      comando abaixo manda para revisão tudo o que estiver esperando ali
+      comando abaixo manda para revisão tudo o que estiver esperando ali. Em
+      26/12/2026 não havia nenhuma
+- [ ] `node scripts/store/publish.mjs --rehearse --release <código da versão>`:
+      pergunta ao Google se ele aceitaria tudo e não muda nada. A página inteira
+      já passou, em 26/12/2026
 - [ ] `node scripts/store/publish.mjs --send --release <código da versão>`: manda
       para revisão, de uma vez, a versão com as notas e a página inteira (textos,
-      ícone, capa, capturas e o idioma padrão em inglês, `ASO.md` §3). **Nunca
-      rodou de verdade:** se a chave não tiver permissão para mudar a página, ele
-      para sem mudar nada, e o caminho é o de baixo
+      ícone, capa, capturas e o idioma padrão em inglês, `ASO.md` §3)
 - [ ] Se for à mão: as notas de `release-notes-1.2.0.md` no rascunho; em Presença
       na loja → Detalhes do app, para cada idioma, os três textos do
       `listing-*.md`, o `play-icon-512.png`, o `feature-graphic-*.png` e as oito
