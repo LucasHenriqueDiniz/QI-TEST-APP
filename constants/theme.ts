@@ -252,6 +252,9 @@ export const foxColors = {
   lens: "#FFF6EE",
 } as const;
 
+/** O fundo da splash, igual ao do `app.json`: ela também não muda com o tema. */
+export const splashColor = "#5B4FE9";
+
 /** Escala de espaçamento em passos de 4. */
 export const spacing = {
   xs: 4,

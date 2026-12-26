@@ -10,6 +10,7 @@ import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { SplashCover } from "@/components/SplashCover";
 import { AdsProvider } from "@/context/AdsContext";
 import { ThemeProvider, useAppTheme } from "@/context/ThemeContext";
 import { loadHapticsPreference } from "@/utils/haptics";
@@ -121,6 +122,7 @@ export default function RootLayout() {
         <ThemeProvider>
           <AdsProvider>
             <RootNavigator />
+            <SplashCover />
           </AdsProvider>
         </ThemeProvider>
       </SafeAreaProvider>
