@@ -10,7 +10,7 @@ Windows and Linux; set `CHROME` otherwise).
 | `icons.py` | the app's icons in `assets/images/` and `store/play-icon-512.png` |
 | `marketing.py <raw>` | `store/screenshots/<locale>/1…8.png` (1080×1920) and `store/feature-graphic-<locale>.png` (1024×500) |
 | `check_listings.py` | nothing: checks the texts in `store/` against Play's limits (CI runs it) |
-| `publish.mjs` | nothing here: with `--send`, puts the texts and images of `store/` on the Play Console. Only when the owner asks |
+| `publish.mjs` | nothing here: `--rehearse` asks Google whether it would take the texts and images of `store/`, `--send` puts them on the Play Console. Only when the owner asks |
 
 ## The eight screenshots
 

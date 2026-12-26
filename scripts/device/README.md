@@ -119,9 +119,11 @@ the longest text question of each language (`ui.open_single_question`).
 ## Things that bite
 
 - **Screenshots stay out of the repo.** `shot.sh` writes to a temp folder.
-- **`ad_shift.py` toggles airplane mode** with
-  `adb shell cmd connectivity airplane-mode enable|disable` and always turns
-  it off again; if a run is killed, check `adb shell settings get global airplane_mode_on`.
+- **`ui.airplane` takes the phone offline** and every script that calls it
+  brings it back; if a run is killed, check `adb shell settings get global
+  airplane_mode_on`. Before Android 11 adb has no airplane mode, so it turns
+  Wi-Fi and mobile data off instead, and the Galaxy J6 (Android 10) may need a
+  tap on its saved network to join it again.
 - **Tapping too fast after a cold start** starts a new test even when one is
   in progress, because Home reads saved progress asynchronously. Scripts that
   need the same question twice compare only what does not depend on it.

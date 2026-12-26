@@ -75,9 +75,8 @@ def gate_reveal():
 
 
 def gate_offline():
-    ui.adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
+    ui.airplane(True)
     try:
-        time.sleep(2.5)
         ui.cold_start()
         ui.wait_for(ui.start_button, timeout=45)
         ui.open_route("testeqi://test?mode=rapido")
@@ -95,7 +94,7 @@ def gate_offline():
         ui.tap(button)
         recording.wait()
     finally:
-        ui.adb("shell", "cmd", "connectivity", "airplane-mode", "disable")
+        ui.airplane(False)
     finishing, results = finish_timeline()
     if finishing is None or results is None:
         return False, f"finish moment at {finishing} s, Results at {results} s in the video"
