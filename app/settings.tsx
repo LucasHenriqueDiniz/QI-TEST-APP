@@ -279,11 +279,12 @@ export default function Settings() {
 /**
  * O estado de um switch cuja linha é o controle: não recebe toque nem foco.
  * No web o `Switch` vira um `<input>` focável que nada consegue esconder do
- * leitor de tela, então lá o trilho e o botão são desenhados à mão.
+ * leitor de tela, então lá o trilho e o botão são desenhados à mão. O botão é
+ * branco nos dois temas: na cor do cartão ele sumia no escuro.
  */
 function SwitchIndicator({ value }: { value: boolean }) {
   const { colors } = useAppTheme();
-  const track = value ? colors.primary : colors.surfaceAlt;
+  const track = value ? colors.primary : colors.outline;
 
   return (
     <View
@@ -296,7 +297,7 @@ function SwitchIndicator({ value }: { value: boolean }) {
           <View
             style={[
               styles.webThumb,
-              { backgroundColor: colors.surface, shadowColor: colors.shadow },
+              { backgroundColor: colors.onPrimary, shadowColor: colors.shadow },
               value && styles.webThumbOn,
             ]}
           />
@@ -304,8 +305,8 @@ function SwitchIndicator({ value }: { value: boolean }) {
       ) : (
         <Switch
           value={value}
-          trackColor={{ false: colors.surfaceAlt, true: colors.primary }}
-          thumbColor={colors.surface}
+          trackColor={{ false: track, true: track }}
+          thumbColor={colors.onPrimary}
         />
       )}
     </View>

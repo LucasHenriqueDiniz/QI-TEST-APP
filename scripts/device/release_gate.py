@@ -13,12 +13,13 @@ dev client, no Metro, no `__DEV__` logs, no `run-as`):
              ms over 92 frames) than the reveal (22-23 ms over ~540).
   16k        check_16k.py on the APK: every 64-bit native lib 16 KB aligned
   contrast   check_contrast.py: the colour tokens, both themes
-  round      check_fit_round.py: a Normal round from Home, each question fits
+  round      check_fit_round.py: a Normal round, each question fits
   offline    airplane mode, a Rápido round by link to its last answer, the
              screen recorded through it: from the first frame of the finish
-             moment to the first frame of Results (its violet hero) <= 2.7 s
-             (the hand-over is at 2 s). Timed on video because uiautomator
-             cannot dump during the reveal and its retries read 7.7 s.
+             moment to the first frame of Results <= 2.7 s (the hand-over is
+             at 2 s). Timed on video because uiautomator cannot dump during
+             the reveal and its retries read 7.7 s. The frames come from
+             ffmpeg, or from swift on a Mac without it.
   banner     ad_shift.py --screen test: the frame does not move when the
              banner loads
 Prints `<gate>: PASS|FAIL (...)` per gate; exits 0 only when all pass. The
@@ -30,6 +31,7 @@ system setting and is left to the owner.
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -46,8 +48,9 @@ RADIO = "android.widget.RadioButton"
 
 
 def script(name, *args, timeout=900):
-    run = subprocess.run([sys.executable, "-I", os.path.join(HERE, name), *args], capture_output=True, text=True,
-                         timeout=timeout, env={**os.environ, "QI_RELEASE": "1"})
+    # -X utf8: on Windows the child would print accents in cp1252, and -I hides PYTHONUTF8 from it.
+    run = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(HERE, name), *args], capture_output=True,
+                         encoding="utf-8", timeout=timeout, env={**os.environ, "QI_RELEASE": "1"})
     lines = [line for line in run.stdout.strip().splitlines() if line.strip()]
     return run.returncode, lines[-1] if lines else run.stderr.strip()[-200:]
 
@@ -101,23 +104,27 @@ def gate_offline():
 
 
 def finish_timeline():
-    """(finish moment, Results) first-frame times in the offline recording, from the top band's colour:
-    the question screen is grey-dark (~67,66,80), the finish moment's glow violet-dark (~30,23,73), the
-    Results hero bright violet (~105,93,234)."""
+    """(finish moment, Results) first-frame times in the offline recording. The finish moment is violet
+    from top to bottom, and it is the only one of the three screens that is violet three quarters down."""
     folder = tempfile.mkdtemp(prefix="qi-offline-")
     video = os.path.join(folder, "offline.mp4")
     subprocess.run(["adb", "pull", "/sdcard/qi-offline.mp4", video], capture_output=True)
-    subprocess.run(["swift", os.path.join(HERE, "video_frames.swift"), video, folder, "30"], capture_output=True)
+    if shutil.which("ffmpeg"):
+        subprocess.run(["ffmpeg", "-i", video, "-vf", "fps=30", os.path.join(folder, "frame_%04d.png")], capture_output=True)
+    else:
+        subprocess.run(["swift", os.path.join(HERE, "video_frames.swift"), video, folder, "30"], capture_output=True)
     finishing = results = None
-    for name in sorted(f for f in os.listdir(folder) if f.endswith(".png")):
-        colour = subprocess.run(["magick", os.path.join(folder, name), "-crop", "360x60+0+90", "-scale", "1x1!",
-                                 "-format", "%[fx:int(255*r)] %[fx:int(255*g)] %[fx:int(255*b)]", "info:"],
+    for index, name in enumerate(sorted(f for f in os.listdir(folder) if f.endswith(".png"))):
+        colour = subprocess.run(["magick", os.path.join(folder, name), "-gravity", "north", "-crop", "20%x2%+0+%[fx:h*0.72]",
+                                 "-scale", "1x1!", "-format", "%[fx:int(255*r)] %[fx:int(255*g)] %[fx:int(255*b)]", "info:"],
                                 capture_output=True, text=True).stdout.split()
         r, g, b = (int(v) for v in colour)
-        at = int(re.search(r"_(\d+)ms", name)[1]) / 1000
-        if finishing is None and b - r > 35 and r < 50:
+        stamp = re.search(r"_(\d+)ms", name)
+        at = int(stamp[1]) / 1000 if stamp else index / 30
+        violet = b > 180 and b - g > 90
+        if finishing is None and violet:
             finishing = at
-        if results is None and b > 200 and r > 80:
+        elif finishing is not None and results is None and not violet:
             results = at
     return finishing, results
 

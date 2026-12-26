@@ -5,89 +5,57 @@ feito e do que mudou de rumo: não há passo aberto lá embaixo.
 
 ## Falta fazer
 
-Revisto em 12/12/2026 lendo o repositório, sem abrir o Play Console.
+Revisto em 26/12/2026. O app está público com a 1.1.0, atualizada em 25/12/2026
+(página lida no dia seguinte, com a política de privacidade no lugar). A próxima
+é a **1.2.0**: nome Astuto, ícone, visual e página novos.
 
-### 1. Conferir no Play Console
+### 1. Antes de publicar a 1.2.0
 
-O Play já recebeu as versões 8 e 9 (commits `2c906ea` e `3f2c4a0`), então parte
-disto pode já estar feita. Marque o que estiver.
+- [x] Política de privacidade e termos com o nome novo, no ar no site desde
+      26/12/2026. Citam também o nome antigo. A Play confere se a política cita
+      o app
+- [ ] No celular, com o build `preview`, o que o emulador não prova:
+  - `release_gate.py` (comandos no `CLAUDE.md`, "Releasing"): no emulador, em
+    26/12/2026, só o `reveal` não passou, e ele também não passa lá com a 1.0.0
+    e a 1.1.0
+  - o pedido de avaliação aparece uma vez, depois do primeiro resultado
+  - **TalkBack:** a lista da revisão fala "Questão 1, Ver resposta"; a questão
+    fala a sua resposta, a certa e a explicação ao abrir. Os rótulos já foram
+    conferidos no emulador; falta ouvir
 
-- [ ] URL da política de privacidade colada em Política do app → Política de
-      privacidade: `https://lucashdo.com/teste-de-qi/privacy`
-- [ ] Capturas de tela nos 3 idiomas — os arquivos estão em `store/screenshots/`
-- [ ] Faixa "Teste fechado - Alpha" com uma versão enviada para revisão
+### 2. No dia: a página e a versão juntas
 
-### 2. Versão nova, com "Revisar respostas"
+A Play revisa as mudanças juntas. Com a **publicação gerenciada** ligada (Visão
+geral da publicação), nada vai ao ar antes de você mandar, e o nome novo não
+aparece com o app antigo.
 
-- [ ] Build `preview`, instalado no celular, e `release_gate.py` com todos os
-      itens em `PASS` (comandos no `CLAUDE.md`, "Releasing")
-- [ ] As conferências no celular, logo abaixo
-- [ ] Build `production` e AAB na faixa de teste fechado. O `eas submit` não
-      serve para isso: no `eas.json` ele manda um rascunho para a faixa de
-      **produção**. Suba o arquivo pelo Play Console
-- [ ] Instalar pela Play no seu celular antes de avisar os testadores: abre e
-      termina um teste. O `preview` prova o código, não o arquivo que a Play
-      entrega, e esse teste nunca foi marcado como feito
+- [ ] Build `production` e `eas submit`, que deixa um rascunho em Produção
+- [ ] Na Visão geral da publicação, conferir que não há outra mudança parada: o
+      comando abaixo manda para revisão tudo o que estiver esperando ali
+- [ ] `node scripts/store/publish.mjs --send --release <código da versão>`: manda
+      para revisão, de uma vez, a versão com as notas e a página inteira (textos,
+      ícone, capa, capturas e o idioma padrão em inglês, `ASO.md` §3). **Nunca
+      rodou de verdade:** se a chave não tiver permissão para mudar a página, ele
+      para sem mudar nada, e o caminho é o de baixo
+- [ ] Se for à mão: as notas de `release-notes-1.2.0.md` no rascunho; em Presença
+      na loja → Detalhes do app, para cada idioma, os três textos do
+      `listing-*.md`, o `play-icon-512.png`, o `feature-graphic-*.png` e as oito
+      capturas de `screenshots/`, na ordem; em Gerenciar traduções → Alterar
+      idioma padrão, **inglês (Estados Unidos)**; e enviar tudo para revisão
 
-**No celular.** Em 25/12/2026 os itens marcados foram vistos num emulador
-(Android 16, 384×832 dp e 360×640), com um APK do workflow `Test APK`. O que
-sobra pede um aparelho de verdade. No `release_gate.py`, 16 KB, contraste e
-questões na tela passaram; o `banner` só compara a mesma questão, então precisa
-de um teste já começado; o `offline` não leu o vídeo do emulador, e a troca de
-tela foi medida em fotos (2,3 s); a fluidez (`reveal`) reprovou nesta versão e
-também na 1.0.0, com o Mac carregado, e só vale medir num aparelho físico.
+### 3. Depois
 
-- [x] **Atualizar sem perder nada.** Na versão antiga, termine um teste e pare
-      outro no meio. Instale a nova por cima, sem desinstalar: o histórico
-      continua lá e o teste parado abre na mesma questão. Se o Android recusar
-      a instalação por cima do app da Play, teste pelo teste interno da Play
-- [x] **Revisar.** Termine um teste de 20 errando algumas de propósito e toque
-      em "Revisar respostas": o que você marcou e a resposta certa conferem,
-      numa questão de figura e numa de texto
-- [x] **Teste longo.** Termine um de 40 com a tarefa de velocidade e abra a
-      revisão
-- [x] **Letra grande** (a meta do app é 130% do padrão): início, lista, questão
-      de figura e resultado sem texto cortado
-- [ ] **TalkBack:** a lista fala "Questão 1, Ver resposta"; a questão fala qual
-      foi a sua resposta e qual é a certa
-- [x] **Limpar o histórico** em Ajustes: some tudo e o app abre normal
-- [x] **Modo avião:** dá para terminar um teste e ver o resultado
-- [ ] **Anúncios depois do modo avião:** com o app recém-instalado e aberto pela
-      primeira vez sem internet, não aparece anúncio. Feche, ligue a internet e
-      abra de novo: o banner volta
-
-### 2b. Explicações com anúncio premiado
-
-O bloco existe e o ID está no EAS desde 13/12/2026: a partir da 1.1.0, a versão
-da loja pede o anúncio premiado.
-
-- [x] No AdMob, criar o bloco **premiado** `testeqi-rewarded` (`ADMOB.md` §3)
-- [x] Pôr o ID do bloco no ambiente `production` do EAS, como os outros dois
-- [ ] Pôr o ID no `.env.local`, para os exports locais
-- [ ] Gerar o build `production` com os dois PRs, já no master. Pode ser o
-      mesmo build do item 2
-- [x] **No celular, num build `development`** (anúncio de teste): abra a
-      revisão, toque em "Ver explicação": aparece o anúncio de teste e, depois
-      da recompensa, a explicação. As outras questões do mesmo teste já abrem
-      com a explicação. Num outro teste, o botão pede o anúncio de novo
-- [x] Fechar o anúncio antes da recompensa: a explicação continua fechada
-- [x] Em modo avião, "Ver explicação" abre a explicação daquela questão sem
-      anúncio; a questão seguinte ainda mostra o botão
-- [ ] Letra grande e TalkBack na explicação: o texto não corta e é lido ao abrir
-
-### 3. Teste fechado
-
-- [ ] 12 testadores que **aceitaram** participar (e-mails Google de amigos,
-      família, grupos de dev). Na última anotação a lista tinha 1, o do dono
-- [ ] 14 dias seguidos — se um testador sair, o contador pode voltar
-- [ ] Solicitar acesso à produção
-
-### 4. Depois de publicar
-
-- [ ] Vincular o app do AdMob à ficha da Play Store — o status é "Requer
-      revisão", e a revisão só começa com o app vinculado
-- [ ] Monitorar Android vitals (ANR e crash rate) na primeira semana
-- [ ] Deixar título e descrição parados por 30 dias antes de avaliar ASO
+- [ ] No seu celular, atualizar pela Play: abre como Astuto, o histórico continua
+      lá e dá para terminar um teste. O `preview` prova o código, não o arquivo
+      que a Play entrega
+- [ ] Abrir a página em português, inglês, espanhol e num idioma sem ficha, como
+      alemão, que deve mostrar o inglês
+- [ ] Mandar o link para 30 a 50 pessoas de verdade, com um desafio
+- [ ] **30 dias sem mexer em nome, ícone e textos** (`ASO.md` §8)
+- [ ] Vincular o app do AdMob à ficha da Play: na última conferência o status era
+      "Requer revisão", que só começa com o app vinculado
+- [ ] Olhar falhas e travamentos (Android vitals) na primeira semana
+- [ ] Pôr o ID do bloco premiado no `.env.local`, para os exports locais
 
 ---
 
@@ -151,7 +119,7 @@ Detalhe completo em `ADMOB.md` e no cabeçalho de
 
 - [x] Roteamento funcionando (`app/_layout.tsx` e `app/index.tsx` existem)
 - [x] `package` definitivo: `com.lhdiniz.testeqi` — **imutável após o 1º upload**
-- [x] Nome do app: "Teste de QI"
+- [x] Nome do app: "Teste de QI" (desde a 1.2.0, "Astuto": decisão D11)
 - [x] `version: 1.0.0` — o `versionCode` é do EAS (`appVersionSource: "remote"`, §5)
 - [x] Nenhuma compra no app (removidas loja e tela de desbloqueio)
 - [x] Aviso de "apenas entretenimento" visível na home, no resultado e em Sobre
@@ -167,6 +135,10 @@ Detalhe completo em `ADMOB.md` e no cabeçalho de
       `IABTCF_gdprApplies=0` no Brasil
 
 ## 2. Arte — pronta
+
+> **Superado em 25/12/2026** pela decisão D11: ícone, capa e capturas são outros,
+> todos desenhados por código (`ICON-BRIEF.md`, `scripts/store/README.md`). O
+> texto abaixo descreve a arte da 1.0.0.
 
 O ícone é a grade 3×3 com a célula faltando, do prompt principal de
 `ICON-BRIEF.md`. Todos os derivados saem do mesmo arquivo de origem.
@@ -313,6 +285,7 @@ painel do Play confirma a regra: 12 que **aceitaram** participar, por 14 dias.
 
 - [x] Faixa "Teste fechado - Alpha": Brasil, lista "Testadores Teste de QI",
       feedback em `lucas.diniz.hdo@gmail.com`
+- [x] Teste cumprido: em 25/12/2026 o app já estava público, na 1.0.0
 
 É o item de maior prazo do projeto e não depende de código.
 

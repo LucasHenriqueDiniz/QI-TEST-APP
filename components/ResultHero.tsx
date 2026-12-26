@@ -1,8 +1,18 @@
 import { LinearGradient } from "expo-linear-gradient";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { LayoutChangeEvent, Pressable, StyleSheet } from "react-native";
-import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
+import Animated, {
+  SharedValue,
+  cancelAnimation,
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Fox } from "@/components/Fox";
 import { ThemedText } from "@/components/ThemedText";
 import { ScoreCountUp } from "@/components/ui/ScoreCountUp";
 import { TopBar } from "@/components/ui/TopBar";
@@ -10,6 +20,12 @@ import { useAppTheme } from "@/context/ThemeContext";
 
 /** Quanto o cartão seguinte sobe por cima do herói, em dp. */
 export const HERO_OVERLAP = 24;
+/**
+ * A raposa, no centro da barra de cima: quase toda na altura que a barra já
+ * ocupa, para o botão de compartilhar continuar na primeira tela.
+ */
+const FOX_SIZE = 70;
+const FOX_RISE = 50;
 
 export interface ResultHeroTimeline {
   /** Quando a contagem começa, em ms. */
@@ -52,7 +68,8 @@ interface ResultHeroProps {
  * Herói do resultado: gradiente da marca de borda a borda, sob a barra de
  * status, só com texto branco sólido. A hierarquia vem do tamanho, não da
  * opacidade — branco a 80% sobre o ponto claro do gradiente não passa no
- * contraste.
+ * contraste. A raposa pensa durante a contagem e pisca quando o número pousa,
+ * igual para qualquer pontuação.
  *
  * Toda animação aqui é `opacity` e `transform`; o número é um rolo de dígitos.
  */
@@ -79,6 +96,14 @@ export function ResultHero({
   const fade = useSharedValue(animate ? 0 : 1);
   const chip = useSharedValue(animate ? 0 : 1);
   const line = useSharedValue(animate ? 0 : 1);
+  const [counting, setCounting] = useState(animate);
+
+  useEffect(() => {
+    setCounting(animate);
+    if (!animate) return;
+    const timer = setTimeout(() => setCounting(false), timeline.chipAtMs);
+    return () => clearTimeout(timer);
+  }, [animate, timeline.chipAtMs]);
 
   useEffect(() => {
     if (!animate) {
@@ -127,6 +152,11 @@ export function ResultHero({
         />
 
         <Animated.View style={[styles.body, { paddingHorizontal: spacing.xl }, fadeStyle]}>
+          <Fox
+            size={FOX_SIZE}
+            mood={counting ? "thinking" : "wink"}
+            style={styles.fox}
+          />
           <ThemedText
             variant="overline"
             color={white}
@@ -144,15 +174,19 @@ export function ResultHero({
             color={white}
           />
 
+          {/* Só depois da contagem: a faixa ao lado do número ainda subindo
+              entregava o resultado antes da hora. */}
           {bandLabel !== undefined && (
-            <ThemedText
-              variant="bodyStrong"
-              color={white}
-              center
-              style={styles.band}
-            >
-              {bandLabel}
-            </ThemedText>
+            <Animated.View style={lineStyle}>
+              <ThemedText
+                variant="bodyStrong"
+                color={white}
+                center
+                style={styles.band}
+              >
+                {bandLabel}
+              </ThemedText>
+            </Animated.View>
           )}
 
           <Animated.View style={[styles.chip, { backgroundColor: colors.gradientChip, borderRadius: radius.pill }, chipStyle]}>
@@ -190,9 +224,50 @@ export function ResultHero({
   );
 }
 
+interface HeroStatusBarProps {
+  /** Quanto a tela rolou, em dp. */
+  scrolled: SharedValue<number>;
+  heroHeight: number;
+}
+
+/**
+ * Cobre a barra de status, para nada passar por trás do relógio quando o
+ * resultado rola. Sobre o herói leva a cor que o gradiente tem naquela altura,
+ * e a emenda não aparece; depois dele, a do fundo da tela.
+ */
+export function HeroStatusBar({ scrolled, heroHeight }: HeroStatusBarProps) {
+  const { colors } = useAppTheme();
+  const { top } = useSafeAreaInsets();
+  const { gradientBrand, background } = colors;
+
+  const style = useAnimatedStyle(() => ({
+    backgroundColor:
+      scrolled.value > heroHeight - top
+        ? background
+        : interpolateColor(scrolled.value, [0, heroHeight], [gradientBrand[0], gradientBrand[1]]),
+  }));
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.statusBar, { height: top }, style]}
+    />
+  );
+}
+
 const styles = StyleSheet.create({
+  statusBar: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+  },
   body: {
     alignItems: "center",
+  },
+  fox: {
+    marginTop: -FOX_RISE,
+    marginBottom: 4,
   },
   overline: {
     letterSpacing: 1.2,

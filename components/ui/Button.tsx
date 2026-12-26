@@ -33,10 +33,11 @@ interface ButtonProps {
 }
 
 /**
- * Botão do app. O primário é o gradiente da marca (DS-5); desabilitado vira
- * `surfaceAlt` com rótulo `textMuted` em vez de meia opacidade, que no escuro
- * deixava o violeta lavado sobre o fundo (`textFaint`, o que o DS-5 pedia, dá
- * 4,31:1 sobre `surfaceAlt` no claro e não passa). Pressionar assenta de mola.
+ * Botão do app. O primário é o laranja da raposa com rótulo escuro, um por
+ * tela (D11): violeta já é fundo, seleção e progresso, e um botão violeta
+ * sumia no meio deles. Desabilitado vira `surfaceAlt` com rótulo `textMuted`
+ * em vez de meia opacidade (`textFaint` dá 4,31:1 ali e não passa).
+ * Pressionar assenta de mola.
  */
 export function Button({
   title,
@@ -62,14 +63,14 @@ export function Button({
 
   const surfaces: Record<Variant, ViewStyle> = {
     // A cor lisa fica por baixo do gradiente: é o que aparece se ele falhar.
-    primary: { backgroundColor: colors.primary, ...shadow(2) },
+    primary: { backgroundColor: colors.action, ...shadow(2) },
     secondary: { backgroundColor: colors.surfaceAlt },
     outline: { backgroundColor: "transparent", borderWidth: 1.5, borderColor: colors.outline },
     ghost: { backgroundColor: "transparent" },
   };
 
   const contentColors: Record<Variant, string> = {
-    primary: colors.onPrimary,
+    primary: colors.onAction,
     secondary: colors.text,
     outline: colors.text,
     ghost: colors.primaryText,
@@ -112,7 +113,7 @@ export function Button({
     >
       {gradient && (
         <LinearGradient
-          colors={colors.gradientBrand}
+          colors={colors.gradientAction}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           pointerEvents="none"
@@ -130,10 +131,13 @@ export function Button({
               color={contentColor}
             />
           )}
+          {/* Duas linhas: com a letra em 2,0× "Hacer un test nuevo" perdia o fim. */}
           <ThemedText
             variant={size === "large" ? "subheading" : "bodyStrong"}
             color={contentColor}
-            numberOfLines={1}
+            numberOfLines={2}
+            center
+            style={styles.label}
           >
             {title}
           </ThemedText>
@@ -166,6 +170,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
+  },
+  label: {
+    flexShrink: 1,
   },
   faded: {
     opacity: 0.45,

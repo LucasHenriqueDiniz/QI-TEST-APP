@@ -1,152 +1,100 @@
-# Estratégia de ASO — Teste de QI
+# Estratégia da página na Play
 
-ASO (*App Store Optimization*) é o "SEO da Play Store". Este documento registra
-o raciocínio por trás dos textos em `listing-*.md` — leia antes de mudá-los.
+Por que os textos de `listing-*.md` são como são. Leia antes de mudá-los.
 
----
+Os números daqui foram medidos em 25/12/2026, na busca da Play pela web, sem
+conta. A Play muda a ordem todo dia: servem para comparar, não como verdade fixa.
 
-## 1. Como a Play Store indexa (e o que isso muda)
+## 1. O que decide a posição
 
-A Play Store **não tem campo de keywords** (isso é da App Store da Apple). Ela
-indexa texto de três lugares, em ordem de peso:
+A Play não tem campo de palavras-chave (isso é da App Store). Ela lê o título, a
+descrição curta e a completa, e o Google diz que também usa notas, resenhas e
+downloads, sem contar o peso de cada um. De 224 apps de QI, estes aparecem entre
+os 250 primeiros de "teste de qi":
 
-| Campo | Limite | Peso | Observação |
-|---|---|---|---|
-| Título | 30 caracteres | **Altíssimo** | Match exato aqui vale mais que qualquer outra coisa |
-| Descrição curta | 80 caracteres | **Alto** | Também é o texto que aparece antes do "Ler mais" |
-| Descrição completa | 4.000 caracteres | Médio | Densidade importa, mas *stuffing* é punido |
-| Nome do desenvolvedor | 50 caracteres | Baixo | Indexado — vale ter uma palavra-chave |
+| Instalações | Apps | Aparecem |
+|---|---:|---:|
+| até 50 | 53 | 11% |
+| 51 a 200 | 26 | 31% |
+| 201 a 1 mil | 34 | 47% |
+| 1 mil a 5 mil | 28 | 71% |
+| 5 mil a 50 mil | 37 | 89% |
 
-Fora de texto, os fatores que mais pesam são **comportamentais**: velocidade de
-instalação, retenção D1/D7/D30, taxa de desinstalação e nota média. Nenhum texto
-compensa um app que as pessoas desinstalam no primeiro dia — por isso o
-redesign veio antes da listing.
+O texto só abre a porta. Nenhuma descrição compensa um app que quase ninguém tem.
 
-### A alavanca que você já tem
+## 2. O nome: uma palavra própria e a busca exata
 
-**Cada idioma é um índice separado.** Uma listing em pt-BR não compete com uma
-em en-US; são rankings independentes. O app já tem pt/en/es completos, então
-são **3 mercados indexados** pelo preço de um. A maioria dos apps pequenos
-publica só em inglês e perde isso.
-
-Ordem de prioridade sugerida:
-
-1. **pt-BR** — competição muito menor, você escreve nativamente, eCPM baixo mas volume acessível
-2. **es-419 / es-ES** — mercado grande, competição média, tradução já pronta
-3. **en-US** — maior volume e maior eCPM, mas competição brutal; entre por último
-
----
-
-## 2. Palavras-chave escolhidas
-
-### pt-BR (mercado principal)
-
-| Termo | Volume | Competição | Onde entra |
-|---|---|---|---|
-| `teste de qi` | Alto | Média | **Título** (match exato) |
-| `quiz de lógica` | Médio | Baixa | **Título** (match exato) |
-| `teste de inteligência` | Médio | Média | Descrição curta + completa |
-| `raciocínio lógico` | Médio | Baixa | Descrição completa (repetido) |
-| `teste de qi grátis` | Médio | Baixa | Descrição curta (cauda longa) |
-| `desafio mental` | Baixo | Muito baixa | Descrição completa |
-| `treinar o cérebro` | Médio | Alta | Descrição completa (1x) |
-
-O par `teste de qi` + `quiz de lógica` no título cobre os dois grandes grupos de
-intenção: quem quer *medir* (QI, inteligência) e quem quer *jogar* (quiz,
-lógica, desafio). Cauda longa como "teste de qi grátis" tem conversão muito
-melhor do que o termo genérico e quase ninguém disputa.
-
-### Termos deliberadamente evitados
-
-- **"teste de QI oficial", "certificado", "profissional", "Mensa"** — atraem
-  busca, mas são alegação enganosa. Reprovação na revisão e risco de suspensão.
-- **"WAIS", "Wechsler", "Raven"** — marcas registradas de instrumentos
-  psicométricos reais. Não use, nem no corpo do texto.
-- **"melhor teste de QI", "nº 1"** — a política proíbe superlativos de
-  ranqueamento e referências a posição na loja.
-
----
-
-## 3. Título — regras de composição
-
-Formato: `<palavra-chave principal> - <palavra-chave secundária>`
+Formato: `Astuto: <o que as pessoas digitam naquele idioma>`.
 
 ```
-pt-BR   Teste de QI - Quiz de Lógica      (28 / 30)
-es-419  Test de CI - Quiz de Lógica       (27 / 30)
-en-US   IQ Test - Logic & Pattern Quiz    (29 / 30)
+pt-BR   Astuto: Teste de QI      (19 / 30)
+en-US   Astuto: IQ Test          (15 / 30)
+es-419  Astuto: Test de IQ       (18 / 30)
 ```
 
-Sem nome de marca inventado na frente: para um app sem verba de mídia, gastar
-caracteres do título com uma marca que ninguém busca é jogar fora o ativo de
-ASO mais valioso que existe. Marca se constrói depois, quando há tráfego.
+- **Palavra própria:** de 78 apps de QI pequenos, os que têm uma ficam entre os 10
+  primeiros da busca pelo próprio nome 80% das vezes; os feitos só de palavras
+  comuns, 48%. O nome antigo, "Teste de QI - Quiz de Lógica", era do segundo tipo.
+- **Busca exata:** os mesmos apps, em 20 idiomas, aparecem 46% das vezes quando o
+  nome contém a busca exata e 31% quando não contém.
+- **"Quiz de Lógica" saiu:** quase ninguém digita isso, e entre os 20 primeiros
+  dessa busca não há app com menos de 10 mil instalações.
+- **"Astuto":** palavra que todo mundo conhece, igual em espanhol e italiano, que o
+  ditado por voz acerta e que nenhum app de QI usa. A raposa vem daí.
 
----
+## 3. O idioma padrão é o inglês
 
-## 4. Ícone e capturas de tela
+Quem abre a Play num idioma sem ficha própria vê a ficha padrão. Com o português
+como padrão, a página aparecia em português em 15 idiomas testados (francês,
+alemão, italiano, turco…), enquanto o app abre em inglês. No Brasil nada muda: a
+ficha pt-BR continua existindo.
 
-Ícone e as **duas primeiras capturas** aparecem direto no resultado de busca.
-Elas não são indexadas por texto, mas determinam a taxa de clique — e CTR
-alimenta o ranqueamento. Na prática, capturas ruins derrubam mais um app do que
-uma descrição ruim.
+Se o app for traduzido um dia: `Astuto: Test QI Italiano`, `Astuto: IQ Test` (alemão),
+`Astuto : Test de QI` (francês), `Astuto: IQ Testi` (turco). Das 188 questões, 90 são
+só figuras e números e servem em qualquer idioma.
 
-Especificações obrigatórias:
+## 4. As palavras de cada ficha
 
-- **Ícone**: 512×512 PNG, 32 bits, sem transparência, sem cantos arredondados
-  (a loja arredonda), sem texto pequeno
-- **Feature graphic**: 1024×500 PNG/JPG — obrigatório, aparece no topo da ficha
-- **Capturas de celular**: mínimo 2, máximo 8. 16:9 ou 9:16, lado menor ≥ 320px
-  e maior ≤ 3840px
+| | Título | Descrição curta | Só na completa |
+|---|---|---|---|
+| pt-BR | teste de qi | descubra seu qi, teste de inteligência, em português, offline | raciocínio lógico, qual é o meu qi |
+| en-US | iq test | logic, patterns, offline | intelligence test, logical reasoning, what is my iq |
+| es-419 | test de iq | test de inteligencia, en español, descubre tu ci | coeficiente intelectual, cómo saber mi iq |
 
-### Roteiro sugerido das 6 capturas
+O espanhol usa "IQ" no nome e "CI" no resto: a Play do México sugere os dois.
 
-Cada uma com uma legenda curta sobreposta (a loja não traduz imagem — gere um
-jogo por idioma):
+## 5. O que não escrever
 
-| # | Tela | Legenda pt-BR |
-|---|---|---|
-| 1 | Resultado com a curva | "Descubra seu QI em 10 minutos" |
-| 2 | Questão de padrão visual | "30 questões de raciocínio" |
-| 3 | Desempenho por área | "Veja seus pontos fortes" |
-| 4 | Histórico com evolução | "Acompanhe sua evolução" |
-| 5 | Home | "Grátis, sem cadastro" |
-| 6 | Ajustes (tema escuro) | "Modo escuro e 3 idiomas" |
+- **"oficial", "certificado", "profissional", "Mensa":** alegação enganosa.
+- **"WAIS", "Wechsler", "Raven":** marcas de testes reais.
+- **"melhor", "nº 1", "grátis":** a Play proíbe no título, no ícone e nas imagens, e a
+  decisão D5 tira o preço também da descrição curta.
+- **A mesma palavra muitas vezes:** a política de metadados pune.
 
-Ordem proposital: a captura 1 mostra a **recompensa**, não a tela inicial. O
-usuário decide instalar pelo que vai ganhar.
+`scripts/store/check_listings.py` confere os limites e estas palavras, e roda no CI.
 
-> As capturas finais estão em `store/screenshots/` (2026-10-29), tiradas do
-> build preview no Galaxy A15 e montadas por `scripts/store/marketing.py`. A
-> ordem e as legendas mudaram em relação ao roteiro acima: sem "Grátis" (a
-> Play pede nada de promoção na imagem, decisão D5), sem "em 10 minutos" (não
-> prometemos duração antes de medir) e sem "30 questões" (são três modos: 20,
-> 40 e 90). Títulos e selos de cada uma estão em `scripts/store/README.md`.
+## 6. Ícone e imagens
 
----
+- **Ícone:** dos 30 primeiros em "teste de qi", 20 têm cérebro ou cabeça, dois usavam
+  a mesma grade 3×3 do ícone antigo e nenhum tem bicho.
+- **As três primeiras capturas** são as que aparecem sem rolar: o resultado (o que a
+  pessoa ganha), uma questão que dá para resolver ali mesmo e a explicação das
+  respostas, o que mais se pede nas avaliações dos concorrentes
+  (`docs/research/ui-redesign/README.md` §5.7).
+- Como refazer: `scripts/store/README.md`.
 
-## 5. Sinais que valem mais que texto
+## 7. O que vale mais que texto
 
-Em ordem de impacto:
+1. **Notas.** O app pede avaliação a todo mundo que termina um teste, sem olhar a
+   pontuação (D11). Não ofereça nada em troca: as regras da Play proíbem.
+2. **Compartilhamento.** A imagem do resultado desafia quem recebe, e o link leva um
+   código de origem (`utm_source=app`, `utm_medium=share`): no Play Console dá para
+   separar quem veio de amigos.
+3. **Voltar.** O histórico com gráfico é o único motivo de hoje.
 
-1. **Nota média e volume de avaliações.** Peça avaliação *depois* de um bom
-   resultado, nunca antes do teste. O gancho natural é a tela de resultado.
-2. **Retenção.** O histórico com gráfico de evolução existe para dar motivo de
-   voltar. É o recurso com maior efeito indireto em ASO no app.
-3. **Compartilhamento.** Cada resultado compartilhado é uma instalação orgânica
-   potencial. O botão está em destaque na tela de resultado de propósito.
-4. **Velocidade de instalação nos primeiros dias.** Um pico inicial ensina o
-   algoritmo. Vale concentrar a divulgação em vez de espalhar.
+## 8. Depois de publicar
 
----
-
-## 6. Erros que custam caro
-
-- **Trocar o título toda semana.** Cada mudança reseta o aprendizado do
-  algoritmo. Defina e deixe rodar 30 dias antes de avaliar.
-- **Traduzir a listing com tradução automática.** Idioma ruim derruba conversão
-  e o Google detecta texto de baixa qualidade.
-- **Repetir a palavra-chave 20 vezes na descrição.** *Keyword stuffing* é
-  violação explícita da política de metadados.
-- **Mudar o `package name`.** Impossível. Ele já está travado em
-  `com.lhdiniz.testeqi` — confira antes do primeiro upload, porque não há
-  segunda chance.
+- **30 dias sem mexer em nome, ícone e textos.** Senão não dá para saber o que
+  funcionou.
+- **O nome do pacote** (`com.lhdiniz.testeqi`) não muda nunca. Trocar o nome do app não
+  cria um app novo: instalações, notas e histórico continuam.

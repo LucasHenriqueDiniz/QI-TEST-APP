@@ -4,8 +4,8 @@ usage: check_fit_round.py [--only patterns | --longest-text] [--seed N] [--max N
 
   --only patterns   open the dev-only round of every pattern item, in order
                     (testeqi://test?only=patterns; the branch exists only in a
-                    dev bundle and saves nothing). Without it a normal round
-                    starts from Home, resuming a saved one when asked.
+                    dev bundle and saves nothing). Without it a Normal round
+                    opens by link, or the saved one if there is one.
   --longest-text    instead of a round, open the longest text question of each
                     language (pt, en, es: most characters in question + options,
                     read from assets/i18n/translations/*.ts) one at a time with
@@ -54,7 +54,7 @@ def open_round(only):
     if only == "patterns":
         ui.open_dev_round()
     else:
-        ui.tap(start)
+        ui.open_route("testeqi://test?mode=normal")
     found, _ = ui.wait_for(radios, timeout=20)
     if not found:
         sys.exit("no question appeared")

@@ -1,6 +1,6 @@
 ---
 name: question-bank
-description: How to add, replace or fix items in the Teste de QI question bank (texts in pt/en/es, answer keys, generated pattern SVGs) and prove the keys are right. Use before editing data/questions.ts, questions.items in the translation files, assets/questions/patterns/ or scripts/patterns/generate.mjs.
+description: How to add, replace or fix items in Astuto's question bank (texts in pt/en/es, answer keys, generated pattern SVGs) and prove the keys are right. Use before editing data/questions.ts, questions.items in the translation files, assets/questions/patterns/ or scripts/patterns/generate.mjs.
 ---
 
 # Question bank

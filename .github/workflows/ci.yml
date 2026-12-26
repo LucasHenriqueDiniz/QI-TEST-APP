@@ -1,0 +1,51 @@
+# Every check that needs no phone, on each pull request and on master. A step
+# runs even when an earlier check failed, so one run shows everything broken.
+# Native breakage is out of reach here: that takes an APK (test-apk.yml).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+      - id: install
+        run: yarn install --frozen-lockfile
+      - name: Types
+        run: npx tsc --noEmit
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: yarn test
+      - name: Pattern generator tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node --test scripts/patterns/generate.test.mjs
+      - name: Colour contrast
+        if: ${{ !cancelled() }}
+        run: python3 -I scripts/device/check_contrast.py
+      - name: Store texts
+        if: ${{ !cancelled() }}
+        run: python3 -I scripts/store/check_listings.py
+      - name: Store page
+        if: ${{ !cancelled() }}
+        run: node --test scripts/store/publish.test.mjs
+      - name: Android bundle
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx expo export --platform android

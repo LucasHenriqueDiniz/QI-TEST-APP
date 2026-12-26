@@ -1,11 +1,25 @@
-# Teste de QI
+<p align="center">
+  <img src="store/feature-graphic-pt-BR.png" alt="Astuto, a raposa de óculos: descubra seu QI" width="100%">
+</p>
+
+# Astuto: Teste de QI
 
 Aplicativo de teste de QI em React Native (Expo Router), com três modos (20, 40
 ou 90 questões) sorteados de um banco de 188, resultado com faixa, percentil e
 desempenho por área, revisão das respostas, histórico de evolução e três idiomas.
+Quem recebe a pessoa é o Astuto, uma raposa de óculos.
 
 Gratuito e sem compras. O teste funciona offline e as respostas ficam no
 aparelho; só os anúncios usam a internet.
+
+**[Baixar na Google Play](https://play.google.com/store/apps/details?id=com.lhdiniz.testeqi)**
+
+<p align="center">
+  <img src="store/screenshots/pt-BR/1-result.png" alt="Resultado: pontuação, faixa provável e lugar na curva" width="24%">
+  <img src="store/screenshots/pt-BR/2-question.png" alt="Questão de figuras com quatro alternativas" width="24%">
+  <img src="store/screenshots/pt-BR/3-answer.png" alt="Revisão de uma resposta com a explicação" width="24%">
+  <img src="store/screenshots/pt-BR/6-progress.png" alt="Histórico com a evolução dos testes" width="24%">
+</p>
 
 | | |
 |---|---|
@@ -32,6 +46,8 @@ npx tsc --noEmit                          # tipos
 npx expo export --platform android        # confirma que o bundle fecha
 ```
 
+O CI (`.github/workflows/ci.yml`) roda isto em todo pull request.
+
 ## Estrutura
 
 ```
@@ -55,8 +71,9 @@ assets/i18n/         Textos das questões e da interface, por idioma
 assets/questions/    270 SVGs das matrizes de padrão
 utils/               Lógica sem React: pontuação, sorteio, armazenamento, revisão
 tests/               Testes em Node puro
-scripts/device/      Conferências num aparelho por USB
-docs/architecture/   Decisões de produto (D1–D9) e por que foram tomadas
+scripts/device/      Conferências num celular ou emulador
+scripts/store/       Ícones e imagens da loja, desenhados por código
+docs/architecture/   Decisões de produto (D1–D11) e por que foram tomadas
 store/               Material de publicação (ASO, fichas, privacidade)
 ```
 
@@ -86,13 +103,13 @@ dia houver dados reais.
 
 Todo o material está em `store/`:
 
-- `ASO.md` — estratégia de palavras-chave e por que os textos são o que são
+- `ASO.md` — por que o nome, os textos e o ícone são o que são
 - `listing-pt-BR.md`, `listing-es-419.md`, `listing-en-US.md` — prontos para colar
 - `privacy-page/` — política de privacidade em HTML, pronta para hospedar
 - `ADMOB.md` — integração de anúncios e passo a passo do console
-- `ICON-BRIEF.md` — prompts para gerar ícone e feature graphic
+- `ICON-BRIEF.md` — o ícone: arquivos, regras e como refazer
 - `CHECKLIST.md` — o que falta até a produção, no topo, e o registro do que já foi feito
-- `screenshots/` — as 6 capturas por idioma (como refazer: `scripts/store/README.md`)
+- `screenshots/` — as 8 capturas por idioma (como refazer: `scripts/store/README.md`)
 
 ## Anúncios
 

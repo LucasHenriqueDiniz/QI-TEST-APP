@@ -1,11 +1,13 @@
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useRef, useState } from "react";
 import { BackHandler, StyleSheet, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Fox } from "@/components/Fox";
 import { ThemedText } from "@/components/ThemedText";
-import { GridLoader } from "@/components/ui/GridLoader";
-import { Screen } from "@/components/ui/Screen";
 import { useAppTheme } from "@/context/ThemeContext";
 import { useGatedInterstitial } from "@/hooks/useGatedInterstitial";
 import type { QuestionCategory } from "@/types";
@@ -21,21 +23,23 @@ const LEAVE_AFTER_MS = 2000;
  * Momento de conclusão, entre a última resposta e o resultado.
  *
  * O resultado já está salvo quando esta tela abre (o teste salva antes de
- * navegar); aqui nada é gravado. Mostra "Teste concluído!", o 3×3 da marca
- * como espera e as cinco áreas sendo marcadas, sem banner e sem voltar. Aos
- * ~2 s mostra o intersticial pré-carregado, se estiver pronto e liberado, e
- * vai para o resultado quando ele fecha; sem anúncio, vai direto. Nunca
- * depois de o resultado aparecer.
+ * navegar); aqui nada é gravado. Mostra "Teste concluído!", a raposa pensando
+ * e as cinco áreas sendo marcadas, sem banner e sem voltar, no mesmo violeta
+ * do herói do resultado, que vem em seguida. Aos ~2 s mostra o intersticial
+ * pré-carregado, se estiver pronto e liberado, e vai para o resultado quando
+ * ele fecha; sem anúncio, vai direto. Nunca depois de o resultado aparecer.
  */
 export default function FinishingScreen() {
   const { t } = useTranslation();
   const { colors, spacing } = useAppTheme();
+  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ entry?: string; completed?: string }>();
   const { run, willShow } = useGatedInterstitial({ completedTests: Number(params.completed) || 0 });
   const [checked, setChecked] = useState(0);
   // Decidido uma vez, na abertura: a linha não pode aparecer e sumir.
   const [adNotice] = useState(willShow);
   const entry = useRef(params.entry);
+  const white = colors.onPrimary;
 
   useEffect(() => {
     if (__DEV__) console.log("[finishing] shown");
@@ -56,15 +60,20 @@ export default function FinishingScreen() {
   }, []);
 
   return (
-    <Screen
-      glow
-      insetTop
-      contentStyle={styles.center}
+    <LinearGradient
+      colors={colors.gradientBrand}
+      style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom, paddingHorizontal: spacing.xl }]}
     >
-      <GridLoader size={72} />
+      <StatusBar style="light" />
+
+      <Fox
+        size={148}
+        mood={checked < AREAS.length ? "thinking" : "happy"}
+      />
 
       <ThemedText
-        variant="heading"
+        variant="title"
+        color={white}
         center
         accessibilityRole="header"
         accessibilityLiveRegion="polite"
@@ -73,7 +82,7 @@ export default function FinishingScreen() {
         {t("finishing.title")}
       </ThemedText>
 
-      <View style={[styles.areas, { marginTop: spacing.lg, gap: spacing.sm }]}>
+      <View style={{ marginTop: spacing.lg, gap: spacing.sm }}>
         {AREAS.map((area, index) => {
           const done = index < checked;
           return (
@@ -83,10 +92,10 @@ export default function FinishingScreen() {
             >
               <Ionicons
                 name={done ? "checkmark-circle" : "ellipse-outline"}
-                size={18}
-                color={done ? colors.success : colors.textFaint}
+                size={20}
+                color={done ? colors.action : white}
               />
-              <ThemedText tone={done ? "default" : "muted"}>{t(`categories.${area}`)}</ThemedText>
+              <ThemedText color={white}>{t(`categories.${area}`)}</ThemedText>
             </View>
           );
         })}
@@ -95,24 +104,22 @@ export default function FinishingScreen() {
       {adNotice && (
         <ThemedText
           variant="caption"
-          tone="muted"
+          color={white}
           center
           style={{ marginTop: spacing.xl }}
         >
           {t("finishing.adNotice")}
         </ThemedText>
       )}
-    </Screen>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  center: {
+  screen: {
+    flex: 1,
     justifyContent: "center",
     alignItems: "center",
-  },
-  areas: {
-    alignSelf: "center",
   },
   area: {
     flexDirection: "row",

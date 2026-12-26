@@ -23,7 +23,7 @@ export const es = {
       veryLow: "Muy por debajo de la media",
     },
     home: {
-      title: "Test de CI",
+      title: "Astuto",
       subtitle: "{{count}} preguntas de lógica, patrones visuales y vocabulario.",
       start: "Empezar test",
       resume: {
@@ -31,7 +31,9 @@ export const es = {
       },
       tagline: "Descubre tu CI",
       newTest: "Hacer un test nuevo",
-      newQuestions: "Preguntas nuevas en cada ronda",
+      newQuestions: "Preguntas nuevas en cada ronda.",
+      hello: "¡Hola, soy Astuto! ¿Aceptas el reto?",
+      challenge: "Preguntas nuevas en cada ronda. ¿Superamos tus {{best}}?",
       howItWorks: "Cómo funciona",
       trust: {
         complete: "Resultado completo, sin bloqueos",
@@ -44,6 +46,7 @@ export const es = {
       },
       progress: {
         label: "Test en curso: sigue donde lo dejaste",
+        cheer: "¡Qué bueno que volviste! ¿Terminamos?",
         a11y: "{{done}} de {{total}} preguntas respondidas",
         restart: "Empezar de nuevo",
         confirm: {
@@ -54,20 +57,19 @@ export const es = {
         },
       },
       modes: {
-        count: "{{count}} preguntas",
         rapido: {
           label: "Rápido",
-          description: "Una estimación rápida, con el rango más amplio.",
+          description: "{{count}} preguntas. Una primera idea de tu CI.",
           a11y: "Rápido, {{count}} preguntas",
         },
         normal: {
           label: "Normal",
-          description: "Equilibrio entre tiempo y precisión. Incluye un test de velocidad opcional.",
+          description: "{{count}} preguntas. Más preciso, con test de velocidad opcional.",
           a11y: "Normal, {{count}} preguntas",
         },
         detalhado: {
           label: "Detallado",
-          description: "El rango más estrecho y los índices Verbal y Razonamiento. Incluye un test de velocidad opcional.",
+          description: "{{count}} preguntas. El más preciso, con notas de Razonamiento y Verbal.",
           a11y: "Detallado, {{count}} preguntas",
         },
       },
@@ -122,7 +124,7 @@ export const es = {
       overline: "Mi CI estimado",
       betterThan: "Mejor que el {{percentile}}% de las personas",
       strength: "Punto fuerte: {{area}}",
-      cta: "Haz el tuyo gratis en Google Play",
+      cta: "Busca Astuto en Google Play",
     },
     finishing: {
       title: "¡Test completado!",
@@ -147,7 +149,10 @@ export const es = {
       profile: "Tu perfil",
       strength: "Punto fuerte",
       skipReveal: "Saltar la animación",
-      shareMessage: "Saqué {{score}} en el test de CI — por encima del {{percentile}}% de las personas. ¡A ver si me superas!",
+      shareScore: "Saqué {{score}} en Astuto, el test de CI.",
+      shareScoreBand: "Saqué {{score}} (rango {{lower}}–{{upper}}) en Astuto, el test de CI.",
+      sharePercentile: "Mejor que el {{percentile}}% de las personas.",
+      shareDare: "¿Me superas?",
       band: "Rango probable: {{lower}}–{{upper}}",
       indices: {
         title: "Índices",
@@ -160,7 +165,6 @@ export const es = {
         counts: "{{correct}} aciertos y {{wrong}} errores en {{seconds}} s",
         note: "Queda fuera de tu CI: todavía no hay una referencia de población para ella.",
       },
-      shareMessageBand: "Saqué {{score}} en el test de CI (rango {{lower}}–{{upper}}): por encima del {{percentile}}% de las personas. ¿Me superas?",
       missing: "No encontramos este resultado.",
     },
     review: {
@@ -232,7 +236,7 @@ export const es = {
     },
     about: {
       title: "Sobre el test",
-      intro: "Un test de razonamiento inspirado en pruebas clásicas de inteligencia, con preguntas de patrones visuales, lógica numérica, vocabulario y comprensión.",
+      intro: "Astuto es un test de razonamiento inspirado en pruebas clásicas de inteligencia, con preguntas de patrones visuales, lógica numérica, vocabulario y comprensión.",
       bullets: [
         "Las preguntas se sortean en cada test, así que ninguna ronda es igual.",
         "Tu puntuación se compara con una curva normal de media 100 y desviación 15.",

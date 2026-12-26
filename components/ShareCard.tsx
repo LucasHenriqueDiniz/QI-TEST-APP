@@ -1,12 +1,14 @@
 import { LinearGradient } from "expo-linear-gradient";
 import React, { forwardRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Line, Path } from "react-native-svg";
+import { Fox } from "@/components/Fox";
 import { fonts } from "@/constants/theme";
 import { useAppTheme } from "@/context/ThemeContext";
 import type { HistoryItem } from "@/types/storage";
 import { getIQClassification } from "@/utils/iqCalculator";
+import { PERCENTILE_LINE_MIN } from "@/utils/shareMessage";
 
 /** O cartão em dp; capturado a 3× vira 1080×1920 (9:16, o mínimo do Instagram é 720×1280). */
 export const SHARE_CARD_WIDTH = 360;
@@ -16,8 +18,8 @@ const WHITE = "#FFFFFF";
 /** Marcador da curva: 3,06:1 sobre o ponto claro do gradiente. */
 const MARKER = "#FFC857";
 
-const CURVE_WIDTH = 260;
-const CURVE_HEIGHT = 64;
+const CURVE_WIDTH = 250;
+const CURVE_HEIGHT = 48;
 const CURVE_MIN = 55;
 const CURVE_MAX = 145;
 
@@ -27,15 +29,13 @@ interface ShareCardProps {
   strongestArea?: string;
 }
 
-/** Abaixo deste percentil o cartão não fala em "melhor que", como o herói. */
-const PERCENTILE_LINE_MIN = 30;
-
 /**
  * Cartão de compartilhamento: fica fora da tela e só existe para ser
  * capturado em PNG (`react-native-view-shot`). Gradiente da marca de borda a
  * borda e texto todo branco sólido, que passa 4,71:1 no ponto claro — é uma
- * imagem de texto e vai ser vista em miniatura numa conversa. Leva o nome do
- * app e a loja, para quem recebe chegar até ele.
+ * imagem de texto e vai ser vista em miniatura numa conversa. A raposa e o
+ * nome em cima dizem de que app é; a faixa laranja embaixo desafia e diz como
+ * achar, porque a imagem costuma circular sem o link.
  */
 export const ShareCard = forwardRef<View, ShareCardProps>(function ShareCard({ entry, strongestArea }, ref) {
   const { t } = useTranslation();
@@ -53,9 +53,9 @@ export const ShareCard = forwardRef<View, ShareCardProps>(function ShareCard({ e
       />
 
       <View style={styles.brand}>
-        <Image
-          source={require("@/assets/images/brand-mark.png")}
-          style={[styles.mark, { borderRadius: radius.md }]}
+        <Fox
+          size={100}
+          animated={false}
         />
         <Text style={[styles.text, styles.appName]}>{t("home.title")}</Text>
       </View>
@@ -77,7 +77,10 @@ export const ShareCard = forwardRef<View, ShareCardProps>(function ShareCard({ e
       </View>
 
       <View style={styles.footer}>
-        <Text style={[styles.text, styles.cta]}>{t("share.cta")}</Text>
+        <View style={[styles.dare, { backgroundColor: colors.action, borderRadius: radius.xl }]}>
+          <Text style={[styles.text, styles.dareTitle, { color: colors.onAction }]}>{t("results.shareDare")}</Text>
+          <Text style={[styles.text, styles.cta, { color: colors.onAction }]}>{t("share.cta")}</Text>
+        </View>
         <Text style={[styles.text, styles.disclaimer]}>{t("about.disclaimerShort")}</Text>
       </View>
     </View>
@@ -129,8 +132,9 @@ const styles = StyleSheet.create({
   card: {
     width: SHARE_CARD_WIDTH,
     height: SHARE_CARD_HEIGHT,
-    paddingHorizontal: 28,
-    paddingVertical: 32,
+    paddingHorizontal: 24,
+    paddingTop: 24,
+    paddingBottom: 14,
     justifyContent: "space-between",
     overflow: "hidden",
   },
@@ -139,33 +143,28 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   brand: {
-    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    gap: 10,
-  },
-  mark: {
-    width: 40,
-    height: 40,
+    gap: 2,
   },
   appName: {
-    fontFamily: fonts.heading,
-    fontSize: 20,
-    lineHeight: 26,
+    fontFamily: fonts.display,
+    fontSize: 24,
+    lineHeight: 30,
+    letterSpacing: -0.6,
   },
   middle: {
     alignItems: "center",
   },
   overline: {
     fontFamily: fonts.heading,
-    fontSize: 22,
-    lineHeight: 28,
+    fontSize: 18,
+    lineHeight: 24,
   },
   score: {
     fontFamily: fonts.display,
-    fontSize: 140,
-    lineHeight: 150,
-    fontVariant: ["tabular-nums"],
+    fontSize: 128,
+    lineHeight: 134,
+    letterSpacing: -4,
     includeFontPadding: false,
   },
   band: {
@@ -184,22 +183,32 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   line: {
-    marginTop: 12,
+    marginTop: 10,
     fontFamily: fonts.body,
     fontSize: 16,
     lineHeight: 22,
   },
   curve: {
-    marginTop: 14,
+    marginTop: 10,
   },
   footer: {
     alignItems: "center",
-    gap: 6,
+    gap: 8,
+  },
+  dare: {
+    alignSelf: "stretch",
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+  },
+  dareTitle: {
+    fontFamily: fonts.display,
+    fontSize: 22,
+    lineHeight: 28,
   },
   cta: {
-    fontFamily: fonts.heading,
-    fontSize: 16,
-    lineHeight: 22,
+    fontFamily: fonts.strong,
+    fontSize: 15,
+    lineHeight: 20,
   },
   // Pequeno de propósito (pedido do dono): está lá, mas não disputa com o
   // resultado. Branco a 85% ainda passa 4,5:1 no ponto escuro do gradiente.

@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { HomeHero } from "@/components/HomeHero";
+import { FoxBadge } from "@/components/FoxBadge";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -13,6 +13,7 @@ import { useAppTheme } from "@/context/ThemeContext";
 import { useStorage } from "@/hooks/useStorage";
 import { HistoryItem } from "@/types/storage";
 import { getIQClassification } from "@/utils/iqCalculator";
+import { DEFAULT_MODE } from "@/utils/scoring/blueprints";
 
 /** Quantos testes a linha de evolução mostra. */
 const TREND_LENGTH = 10;
@@ -23,7 +24,7 @@ const BADGE = 44;
  * Histórico: o recorde com a evolução dos últimos testes, a média, a contagem
  * e o tempo médio, e uma linha por teste que abre o resultado dele (sem
  * revelação, anúncio nem confete). "Fazer novo teste" fica preso acima do
- * banner. Sem testes, o 3×3 da marca e o mesmo botão.
+ * banner. Sem testes, a raposa e o mesmo botão.
  */
 export default function History() {
   const { t, i18n } = useTranslation();
@@ -45,8 +46,8 @@ export default function History() {
 
   if (history === null) return <Screen />;
 
-  // Um teste novo no modo do último, ou no Normal.
-  const newTest = () => router.replace({ pathname: "/test", params: { mode: history[0]?.mode ?? "normal" } });
+  // Um teste novo no modo do último, ou no que já vem escolhido na Home.
+  const newTest = () => router.replace({ pathname: "/test", params: { mode: history[0]?.mode ?? DEFAULT_MODE } });
 
   const startButton = (
     <Button
@@ -65,7 +66,11 @@ export default function History() {
         contentStyle={{ ...styles.empty, gap: spacing.md }}
       >
         <View style={styles.emptyBody}>
-          <HomeHero size={96} />
+          <FoxBadge
+            size={148}
+            mood="open"
+            animated
+          />
           <ThemedText
             variant="subheading"
             center

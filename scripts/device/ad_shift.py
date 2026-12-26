@@ -96,8 +96,13 @@ def main():
     # Options only compare when both opens show the same question; a fresh
     # round draws different questions and their boxes would differ anyway.
     off_opts, on_opts = options(offline_nodes), options(online_nodes)
-    if off_opts and [l for l, _ in off_opts] == [l for l, _ in on_opts]:
+    if [l for l, _ in off_opts] == [l for l, _ in on_opts]:
         offline["options"], online["options"] = [b for _, b in off_opts], [b for _, b in on_opts]
+    else:
+        # The line above the viewport has one or two rows depending on the question, so its top
+        # moves without any ad. A banner pushes from below.
+        for side in (offline, online):
+            side["scroll"] = [bottom for _, _, _, bottom in side["scroll"]]
     changed = [k for k in offline if offline[k] != online[k]]
     for k in offline:
         mark = "CHANGED" if k in changed else "same   "

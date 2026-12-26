@@ -19,12 +19,14 @@ interface ScreenProps {
    * cabeçalho: sem isso o conteúdo rolado passa por baixo dos ícones do sistema.
    */
   insetTop?: boolean;
+  /** Por cima do corpo, sem rolar com ele. */
+  cover?: React.ReactNode;
   contentStyle?: ViewStyle;
   /** Quanto a tela rolou, em dp. Só com `scroll`. */
   onScroll?: (y: number) => void;
 }
 
-export function Screen({ children, scroll = false, glow = false, adPlacement, insetTop = false, contentStyle, onScroll }: ScreenProps) {
+export function Screen({ children, scroll = false, glow = false, adPlacement, insetTop = false, cover, contentStyle, onScroll }: ScreenProps) {
   const { colors, spacing } = useAppTheme();
   const insets = useSafeAreaInsets();
 
@@ -58,6 +60,8 @@ export function Screen({ children, scroll = false, glow = false, adPlacement, in
       )}
 
       {body}
+
+      {cover}
 
       {/* Fora do corpo (que pode rolar), na borda inferior; o slot cuida do
           inset do sistema e da faixa de 24 dp acima do banner. */}

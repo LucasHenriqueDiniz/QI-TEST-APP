@@ -1,73 +1,66 @@
-# Ficha da Play Store — es-419 (Espanhol · América Latina)
+# Ficha da Play Store: espanhol (América Latina)
 
-> Use também para es-ES. Cole cada bloco no campo correspondente do Play Console.
+> Ficha em espanhol. A Play mostra a mesma na Espanha (conferido em 26/12/2026),
+> então não é preciso criar es-ES.
 
 ## Título (máx. 30)
 
 ```
-Test de CI - Quiz de Lógica
+Astuto: Test de IQ
 ```
 
 ## Descrição curta (máx. 80)
 
 ```
-Test de CI en 3 modos: 20, 40 o 90 preguntas. Resultado completo, sin registro.
+Test de inteligencia en español: descubre tu CI, sin registro y sin internet.
 ```
 
 ## Descrição completa (máx. 4000)
 
 ```
-Descubre tu puntuación en un test de CI completo, sin registro y sin resultados bloqueados.
+Haz un test de IQ en español y mira el resultado completo al final, sin registro y sin pagar para ver tu puntuación.
 
-Elige el modo: Rápido (20 preguntas), Normal (40) o Detallado (90). Las preguntas se sortean en cada ronda entre un banco de 188, así que ningún test es igual al anterior. Al final recibes tu CI estimado, el rango probable en el que está, tu posición en la población y un detalle de dónde te fue bien — y dónde no.
+Astuto es un test de inteligencia con 188 preguntas de razonamiento lógico, patrones visuales, números y palabras. Cada ronda sortea preguntas distintas y tú eliges la duración:
 
-QUÉ MIDE EL TEST
-
-• Razonamiento visual — matrices de patrones, al estilo de las pruebas clásicas de inteligencia no verbal
-• Lógica numérica — secuencias y progresiones
-• Semejanzas — qué tienen en común dos conceptos
-• Vocabulario — significado de palabras poco comunes
-• Comprensión — juicio sobre situaciones cotidianas
-
-CÓMO FUNCIONA LA PUNTUACIÓN
-
-La puntuación tiene en cuenta la dificultad de cada pregunta y se expresa en la escala de los tests de inteligencia tradicionales, con media 100 y desviación estándar 15. Como todo test tiene margen de error, el resultado viene con un rango probable, más estrecho cuanto más largo es el modo. El percentil muestra cuántas personas, aproximadamente, quedarían por debajo de ti.
+• Rápido: 20 preguntas
+• Normal: 40 preguntas
+• Detallado: 90 preguntas
 
 QUÉ RECIBES AL FINAL
 
-• CI estimado, rango probable y clasificación
-• Curva de la población con tu posición marcada
-• Resultados por área y, en el modo Detallado, los índices Verbal y Razonamiento
-• Un test de velocidad opcional de 90 segundos (Normal y Detallado), aparte del CI
-• Historial de todos los tests, con gráfico de evolución y tu récord personal
-• Una imagen del resultado lista para compartir
+• Tu coeficiente intelectual (CI) estimado y el rango probable
+• Tu posición en la curva de la población
+• Tus puntos fuertes y débiles en cada área
+• Revisión de respuestas: la que marcaste y la correcta. Las explicaciones se abren después de un anuncio
+• Una imagen del resultado para retar a tus amigos
 
-POR QUÉ ESTE Y NO OTRO
+LAS CINCO ÁREAS
 
-• El resultado completo, nada bloqueado tras un pago
-• Sin registro, sin inicio de sesión, sin correo
-• Funciona sin internet
-• Tu historial se queda en tu dispositivo
-• Tema claro y oscuro
-• Español, portugués e inglés
+• Razonamiento visual: descubre la figura que completa la matriz
+• Lógica numérica: secuencias y progresiones
+• Semejanzas: qué tienen en común dos ideas
+• Vocabulario: el significado de palabras menos usadas
+• Comprensión: situaciones de la vida diaria
 
-SIN CRONÓMETRO EN LAS PREGUNTAS
+SIN PRISA Y SIN INTERNET
 
-Las preguntas no tienen límite de tiempo: la idea es medir razonamiento, no prisa. Puedes pausar y retomar exactamente donde lo dejaste. La velocidad se mide aparte, en un test opcional.
+Las preguntas no tienen cronómetro. Puedes parar a la mitad y seguir después donde lo dejaste, también sin internet. Si quieres medir tu rapidez, hay una prueba aparte de 90 segundos que no cambia tu CI.
 
-PARA QUIÉN ES
+SIGUE TU EVOLUCIÓN
 
-Para quien disfruta de un desafío mental y quiere ejercitar el razonamiento lógico: quiz de lógica, juegos de patrones, entrenamiento de la atención. Sirve como pasatiempo y para seguir tu evolución, repitiendo el test de vez en cuando y comparando en el historial.
+El historial guarda tus tests en el dispositivo, con gráfico y récord personal. Repite el test cuando quieras y compara.
 
-AVISO IMPORTANTE
+¿CÓMO SABER MI IQ?
 
-Esta aplicación es entretenimiento. No es un instrumento psicométrico validado, no produce diagnósticos y no sustituye una evaluación profesional. Las puntuaciones son estimaciones calculadas sobre un banco propio de preguntas, sin muestra normativa. Para una evaluación real de inteligencia, consulta a un psicólogo calificado.
+La puntuación considera la dificultad de cada pregunta y usa la escala conocida de los tests de inteligencia, con media 100. Cuanto más largo es el test, más estrecho es el rango.
 
-DUDAS Y SUGERENCIAS
+IMPORTANTE
 
-Escribe a lucas.diniz.hdo@gmail.com. Los comentarios sobre preguntas confusas o traducciones incorrectas son muy bienvenidos.
+Astuto es entretenimiento. La puntuación es una estimación hecha con preguntas propias, no es un diagnóstico y no sustituye la evaluación de un psicólogo.
+
+¿Encontraste una pregunta confusa? Escribe al correo de contacto de esta página.
 ```
 
-## Capturas de tela
+## Imagens
 
-As seis capturas e o feature graphic estão em `store/screenshots/es-419/` e `store/feature-graphic-es-419.png`; títulos e selos em `scripts/store/README.md`.
+`play-icon-512.png`, `feature-graphic-es-419.png` e as oito de `screenshots/es-419/`, na ordem dos números.

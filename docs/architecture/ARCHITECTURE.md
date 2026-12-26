@@ -4,7 +4,7 @@ tags:
   - status/active
 ---
 
-# Architecture — Teste de QI
+# Architecture — Astuto (Teste de QI)
 
 ## The shape
 
@@ -14,7 +14,7 @@ AsyncStorage on the device.
 
 ```
 app/             screens, one file per route (expo-router)
-components/      pieces of one screen (HomeHero, ResultHero, RecordCard, PauseSheet, ShareCard…) and ThemedText
+components/      pieces of one screen (Fox, FoxSheet, ResultHero, RecordPanel, PauseSheet, ShareCard…) and ThemedText
 components/ui/   design-system primitives (Button, Screen, AdSlot, TopBar, BellCurve, ScoreCountUp…)
 constants/       theme tokens, ad unit resolution, app constants
 context/         ThemeContext (light/dark/system), AdsContext (UMP consent + SDK init)
@@ -23,7 +23,7 @@ hooks/           React wrappers: question selection, storage, answer review, gat
 utils/           plain logic: storage, answer review, speed task, timer, progress, ad consent
 utils/scoring/   item selection, blueprints, EAP scoring
 tests/           unit tests on plain Node (bank, selection, scoring, storage, consent)
-scripts/         device/ checks on a phone over USB, patterns/ SVG generator, bank/ counts, store/ artwork
+scripts/         device/ checks on a phone or an emulator, patterns/ SVG generator, bank/ counts, store/ icons and artwork
 assets/i18n/     pt, en, es strings and question texts
 plugins/         withKotlinMetadataCheck (required for the AdMob native build)
 store/           Play Store material: listings, graphics, privacy page, CHECKLIST
@@ -35,6 +35,28 @@ None. A single-device app with no backend has one external system (AdMob),
 reached through `react-native-google-mobile-ads` directly; see Divergences.
 
 ## Decisions
+
+### D11 — The app is called Astuto and a fox speaks for it
+
+**Context.** The listing's name, "Teste de QI - Quiz de Lógica", is made of
+common words only, and the app did not show up for them; the 3×3 grid icon is
+shared with two of the first 30 results (`store/ASO.md`, measured 2026-12-25).
+The rating request went out only to someone who matched or beat their record,
+so a person who took one test never saw it, and Home preselected 40 questions.
+
+**Decision.** The name is "Astuto: Teste de QI" ("IQ Test", "Test de IQ"), and
+the icon and the app's character are a fox with glasses, one drawing in
+`components/Fox.tsx` and `scripts/store/fox.py`. Orange (`action`) is only for
+the screen's main action; violet stays selection, progress and links. Home
+preselects the last mode used, or Rápido (20). Every new result asks for a
+Play rating, whatever the score, at most once every 30 days. The shared link
+carries an origin code (`SHARE_URL`). English is the listing's default
+language. The package name does not change. Approved by the owner 2026-12-25.
+
+**Rules out.** Brains, light bulbs and the grid as the app's face; a fox that
+reacts to a low or a high score (its moods never comment on the result);
+asking for a rating only after a good one, and a second orange button on a
+screen.
 
 ### D10 — One rewarded ad unlocks a test's explanations, and never blocks them
 
@@ -189,5 +211,5 @@ ads for those users.
 
 - [ ] The unit tests cover the plain modules only. Screens, hooks and ads are
       checked by `tsc`, `expo export` and the scripts in `scripts/device/`,
-      which need a phone; there is no CI.
+      which need a phone or an emulator, so CI runs only what needs neither.
 - [ ] D2 is a mitigation, not a removal: Google gives no minimum distance.

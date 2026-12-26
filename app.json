@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Teste de QI",
+    "name": "Astuto",
     "slug": "teste-de-qi",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "testeqi",
@@ -15,6 +15,7 @@
       "package": "com.lhdiniz.testeqi",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
+        "monochromeImage": "./assets/images/adaptive-icon-mono.png",
         "backgroundColor": "#5B4FE9"
       },
       "permissions": [],
@@ -71,10 +72,7 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain",
-          "backgroundColor": "#FFFFFF",
-          "dark": {
-            "backgroundColor": "#0D0D18"
-          }
+          "backgroundColor": "#5B4FE9"
         }
       ],
       "expo-font"

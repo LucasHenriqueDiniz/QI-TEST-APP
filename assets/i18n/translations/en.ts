@@ -23,7 +23,7 @@ export const en = {
       veryLow: "Well below average",
     },
     home: {
-      title: "IQ Test",
+      title: "Astuto",
       subtitle: "{{count}} questions on logic, visual patterns and vocabulary.",
       start: "Start test",
       resume: {
@@ -31,7 +31,9 @@ export const en = {
       },
       tagline: "Discover your IQ",
       newTest: "Take a new test",
-      newQuestions: "New questions every round",
+      newQuestions: "New questions every round.",
+      hello: "Hi, I'm Astuto! Up for the challenge?",
+      challenge: "New questions every round. Shall we beat your {{best}}?",
       howItWorks: "How it works",
       trust: {
         complete: "Full result, nothing locked",
@@ -44,6 +46,7 @@ export const en = {
       },
       progress: {
         label: "Test in progress — pick up where you left off",
+        cheer: "Good to see you again! Shall we finish?",
         a11y: "{{done}} of {{total}} questions answered",
         restart: "Start over",
         confirm: {
@@ -54,20 +57,19 @@ export const en = {
         },
       },
       modes: {
-        count: "{{count}} questions",
         rapido: {
           label: "Quick",
-          description: "A quick estimate, with the widest range.",
+          description: "{{count}} questions. A first idea of your IQ.",
           a11y: "Quick, {{count}} questions",
         },
         normal: {
           label: "Normal",
-          description: "A balance of time and precision. Includes an optional speed test.",
+          description: "{{count}} questions. More precise, with an optional speed test.",
           a11y: "Normal, {{count}} questions",
         },
         detalhado: {
           label: "Detailed",
-          description: "The narrowest range and the Verbal and Reasoning indices. Includes an optional speed test.",
+          description: "{{count}} questions. The most precise, with Reasoning and Verbal scores.",
           a11y: "Detailed, {{count}} questions",
         },
       },
@@ -122,7 +124,7 @@ export const en = {
       overline: "My estimated IQ",
       betterThan: "Better than {{percentile}}% of people",
       strength: "Strongest area: {{area}}",
-      cta: "Take yours free on Google Play",
+      cta: "Search Astuto on Google Play",
     },
     finishing: {
       title: "Test complete!",
@@ -147,7 +149,10 @@ export const en = {
       profile: "Your profile",
       strength: "Strength",
       skipReveal: "Skip the animation",
-      shareMessage: "I scored {{score}} on the IQ test — above {{percentile}}% of people. Try to beat it!",
+      shareScore: "I scored {{score}} on Astuto, the IQ test.",
+      shareScoreBand: "I scored {{score}} (range {{lower}}–{{upper}}) on Astuto, the IQ test.",
+      sharePercentile: "Better than {{percentile}}% of people.",
+      shareDare: "Can you beat it?",
       band: "Likely range: {{lower}}–{{upper}}",
       indices: {
         title: "Indices",
@@ -160,7 +165,6 @@ export const en = {
         counts: "{{correct}} right and {{wrong}} wrong in {{seconds}} s",
         note: "Not part of your IQ: there is no population reference for it yet.",
       },
-      shareMessageBand: "I scored {{score}} on the IQ test (range {{lower}}–{{upper}}), above {{percentile}}% of people. Can you beat it?",
       missing: "We couldn't find this result.",
     },
     review: {
@@ -232,7 +236,7 @@ export const en = {
     },
     about: {
       title: "About the test",
-      intro: "A reasoning test inspired by classic intelligence assessments, covering visual patterns, number logic, vocabulary and comprehension.",
+      intro: "Astuto is a reasoning test inspired by classic intelligence assessments, covering visual patterns, number logic, vocabulary and comprehension.",
       bullets: [
         "Questions are drawn at random each time, so no two runs are alike.",
         "Your score is mapped onto a normal curve with mean 100 and standard deviation 15.",

@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, BackHandler, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
+import { FoxBadge } from "@/components/FoxBadge";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
 import { Screen } from "@/components/ui/Screen";
@@ -180,8 +181,17 @@ export default function SpeedScreen() {
       <Screen
         glow
         insetTop
-        contentStyle={styles.center}
+        // Em tela baixa com letra grande não cabe tudo, e sem rolar os botões
+        // ficavam fora da tela.
+        scroll
+        contentStyle={{ ...styles.center, paddingBottom: spacing.xl + insets.bottom }}
       >
+        <FoxBadge
+          size={120}
+          mood="open"
+          animated
+          style={{ marginBottom: spacing.xl }}
+        />
         <ThemedText
           variant="overline"
           tone="primary"
@@ -364,10 +374,15 @@ const styles = StyleSheet.create({
   feedback: {
     minHeight: 24,
   },
+  // Lado a lado enquanto as palavras cabem; com letra maior, uma embaixo da
+  // outra, em vez de partir "Diferentes" no meio.
   answers: {
     flexDirection: "row",
+    flexWrap: "wrap",
   },
   answer: {
-    flex: 1,
+    flexGrow: 1,
+    minWidth: "45%",
+    paddingHorizontal: 12,
   },
 });

@@ -41,7 +41,7 @@ jobs:
         working-directory: android
       - uses: actions/upload-artifact@v4
         with:
-          name: teste-de-qi-${{ inputs.rewarded && 'rewarded-test' || 'preview' }}
+          name: astuto-${{ inputs.rewarded && 'rewarded-test' || 'preview' }}
           path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 5
           if-no-files-found: error

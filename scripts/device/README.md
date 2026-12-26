@@ -31,6 +31,33 @@ npx eas-cli build:run --platform android --id <build id>   # downloads; fails at
 adb install -r "$TMPDIR/eas-cli-nodejs/eas-build-run-cache/<project>_<build id>.apk"
 ```
 
+### On an emulator
+
+An emulator image without the Play Store (`google_apis`) lets adb be root, and
+then the scripts that write the app's storage work on a release build too, with
+no Metro and no dev build:
+
+```bash
+export ANDROID_SERIAL=emulator-5594   # when more than one device is connected
+adb root
+adb install -r app-release.apk        # from the free `Test APK` workflow
+export QI_RELEASE=1                   # opens the app without the dev client
+```
+
+The ones that read `__DEV__` log lines or open dev-only routes still need the
+dev build: `check_finish.py`, `check_haptics_off.py`, `check_review_prompt.py`,
+`check_share_image.py`, `check_option_scale.py`, `speed_task.py` and
+`check_fit_round.py` with `--only patterns` or `--longest-text`. The rating
+sheet needs the Play Store, so it never shows there. Set the size of the A15
+with `adb shell wm size 1080x2340` and `adb shell wm density 450`.
+
+- **`screenrecord` is useless there**: 2 to 16 frames in 6 s (2026-12-25). The
+  `offline` and `reveal` gates of `release_gate.py` need a phone.
+- **No banner** usually means the network blocks ads: if `adb shell ping -c 1
+  googleads.g.doubleclick.net` answers 127.0.0.1, give the emulator another
+  DNS: `adb shell settings put global private_dns_mode hostname` and `adb shell
+  settings put global private_dns_specifier dns.google`.
+
 ## Scripts
 
 All Python scripts run with `python3 -I` and need nothing beyond the standard
@@ -47,12 +74,12 @@ library. Exit 0 means pass.
 | `speed_task.py [--restart]` | a Normal round, then the speed task: practice from the dev `testID`, the 90 s block from the dev `[speed] pair` logcat lines (the clock keeps uiautomator from dumping); every fifth answer wrong; `speed stored: c-w` vs what it tapped. `--restart`: HOME mid-block and back → `restarted` | `464-116` stored, `465-116` tapped (last tap after 90 s) → `PASS`; `restarted`; with the AppState listener off: not restarted (2026-10-29) |
 | `check_results_band.py` | Results opened by link with four entries written in the script (Rápido, Normal + speed, Detalhado + indices + speed, legacy); band on screen vs stored, indices and speed shown (over three scroll positions), share button on the first screen; `N/4 match` | `4/4 match`; on the Results before slice 03b `1/4` (2026-10-29) |
 | `check_share_image.py` | Results by link (Detalhado entry), tap share; the PNG path from the dev `[share] image` logcat line, copied out with `run-as`; its size from the PNG header; the Sharesheet shows an image preview, not "Compartilhando texto"; `<w>x<h> <size> KB OK` | `1080x1920 275 KB OK`; with react-native-share also the store link in the message: `1080x1920 266 KB OK` (2026-10-29) |
-| `check_home_variants.py` | writes the app's storage for each Home variant (first run, returning, in progress, first run in progress; the owner's storage copied out first and put back), cold-starts and runs `check_fit` with the variant's button; both first runs also need the subtitle and the three promises above the footer (mode chooser or progress card); prints the font scale it ran at (read only) | `3/3` at 1.0 (2026-10-29); `4/4` at 1.15, and `3/4` without the hero fit (promises cut above the progress card) (2026-11-23) |
+| `check_home_variants.py` | writes the app's storage for each Home variant (first run, returning, in progress, first run in progress; the owner's storage copied out first and put back), cold-starts and runs `check_fit` with the variant's button; both first runs also need the subtitle and the three promises above the sheet (mode chooser or progress card); prints the font scale it ran at (read only) | 1.2.0 on the emulator (2026-12-26): 384×832 dp `4/4` at 1.0 and 1.3; 360×640 dp `4/4` at 1.0 and `2/4` at 1.3, where the last promise of a first run needs a scroll |
 | `check_history.py [--seed 10]` | writes N history entries (owner's storage copied out and put back), screenshots History with 0/1/2/N, then opens each row: Results in history mode shows its score, back returns to History; `N/N rows open` | `10/10 rows open` (2026-10-29) |
 | `check_haptics_off.py [--on]` | writes `hapticsEnabled` (owner's storage put back), plays a Rápido round to Results and counts the `[haptics]` logcat lines; `<n> haptic calls over 20/20` | `0` with Vibração off, `41` with `--on` (2026-10-29) |
-| `check_review_prompt.py` | one history entry (100), then Results by link: a 120 revealed, the same in history mode, a 100 revealed right after; reads the `[review]` logcat lines; `N/3` | `3/3` (2026-10-29) |
+| `check_review_prompt.py` | one history entry (100), then Results by link: an 80 revealed, the same in history mode, a 120 revealed right after; reads the `[review]` logcat lines; `N/3` | `3/3` with the old rule (2026-10-29); not run since every new result asks (D11) |
 | `release_gate.py <preview.apk> [--only=…]` | on a preview build (`QI_RELEASE=1`): reveal jank from `gfxinfo`, 16 KB alignment, contrast, a Normal round that fits, the offline finish timed on a screen recording, the banner shift | 6/6 PASS on preview e729f494 (2026-10-29) |
-| `store_shots.py <out>` | on a preview build, the six raw store shots per language (see `scripts/store/README.md`) | 18 shots (2026-10-29) |
+| `store_shots.py <out>` | on a release build and an emulator, the eight raw store shots per language (see `scripts/store/README.md`) | 8 shots in 67 s per language (2026-12-25) |
 | `check_option_scale.py [--tolerance 2]` | dev pattern round; in a screenshot of each item, the matrix hole's width and option A's frame width, in dp (hole positions from `scripts/patterns/measure-holes.py --json`); `N/N same scale` | `54/54` (delta −1.1 to +0.4 dp); before slice 05.1 `0/54`, p25–p54 +16 to +18 dp (2026-10-29) |
 | `check_pause.py [--answers N]` | answers N (5), system back → pause sheet, "Continuar o teste" keeps the question, back again → "Sair e continuar depois" → Home "Continuar teste" → counter N+1/total (no resume prompt since slice 08) | `PASS` (8 steps) → exit 0 (2026-10-20); `PASS` (7 steps) on the new Home (2026-10-29) |
 | `check_double_finish.py [--mode rapido] [--gap 0.08]` | two taps on the last question's "Ver meu resultado", `--gap` s apart; reads `testHistory` from the app's AsyncStorage: grew by 1 and that entry has as many answers as the round | `PASS`, history +1 with 20 answers → exit 0; without the guard: +2 (20 and 21 answers) (2026-10-20) |
