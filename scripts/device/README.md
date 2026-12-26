@@ -122,8 +122,16 @@ the longest text question of each language (`ui.open_single_question`).
 - **`ui.airplane` takes the phone offline** and every script that calls it
   brings it back; if a run is killed, check `adb shell settings get global
   airplane_mode_on`. Before Android 11 adb has no airplane mode, so it turns
-  Wi-Fi and mobile data off instead, and the Galaxy J6 (Android 10) may need a
-  tap on its saved network to join it again.
+  Wi-Fi and mobile data off instead; the Galaxy J6 (Android 10) joined its
+  network again by itself (2026-12-26).
+- **Check that the app is in front before every blind tap.** Someone picked the
+  phone up during a run on 2026-12-26, and 28 taps of a script that taps
+  without reading the screen landed on the notification shade and on system
+  screens. `adb shell dumpsys window | grep mCurrentFocus` right before the
+  tap, in the same `adb shell`, costs about 30 ms.
+- **A node scrolled out of view has an upside-down box** (bottom above top) in
+  the dump, and its centre lies on whatever covers it: a History row under
+  "Fazer novo teste" started a test instead. Require `top < bottom`.
 - **Tapping too fast after a cold start** starts a new test even when one is
   in progress, because Home reads saved progress asynchronously. Scripts that
   need the same question twice compare only what does not depend on it.
