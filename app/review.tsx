@@ -37,7 +37,7 @@ export default function Review() {
         <Button
           title={t("common.home")}
           variant="outline"
-          onPress={() => router.replace("/")}
+          onPress={() => router.dismissTo("/")}
         />
       </Screen>
     );
