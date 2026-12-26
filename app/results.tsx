@@ -5,9 +5,9 @@ import { useTranslation } from "react-i18next";
 import { LayoutRectangle, Share, StyleSheet, useWindowDimensions, View } from "react-native";
 import RNShare from "react-native-share";
 import { captureRef } from "react-native-view-shot";
-import { useReducedMotion } from "react-native-reanimated";
+import { useReducedMotion, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ResultHero, HERO_OVERLAP, ResultHeroTimeline } from "@/components/ResultHero";
+import { HeroStatusBar, HERO_OVERLAP, ResultHero, ResultHeroTimeline } from "@/components/ResultHero";
 import { SHARE_CARD_HEIGHT, SHARE_CARD_WIDTH, ShareCard } from "@/components/ShareCard";
 import { ThemedText } from "@/components/ThemedText";
 import { BellCurve } from "@/components/ui/BellCurve";
@@ -59,6 +59,7 @@ export default function Results() {
   const focused = useIsFocused();
   const insets = useSafeAreaInsets();
   const [pastHero, setPastHero] = useState(false);
+  const scrolled = useSharedValue(0);
   const storage = useStorage();
   const reducedMotion = useReducedMotion();
 
@@ -249,8 +250,18 @@ export default function Results() {
       scroll
       adPlacement="results-bottom"
       contentStyle={styles.content}
-      onScroll={(y) => setPastHero(!!heroLayout && y > heroLayout.height - insets.top)}
-      coverTop={pastHero}
+      onScroll={(y) => {
+        scrolled.value = y;
+        setPastHero(!!heroLayout && y > heroLayout.height - insets.top);
+      }}
+      cover={
+        heroLayout && (
+          <HeroStatusBar
+            scrolled={scrolled}
+            heroHeight={heroLayout.height}
+          />
+        )
+      }
     >
       {/* O herói é violeta nos dois temas, e sobre ele os ícones do sistema
           ficam claros. Com o herói rolado para fora, ou com a revisão aberta

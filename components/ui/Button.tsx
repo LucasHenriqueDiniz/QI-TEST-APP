@@ -131,10 +131,13 @@ export function Button({
               color={contentColor}
             />
           )}
+          {/* Duas linhas: com a letra em 2,0× "Hacer un test nuevo" perdia o fim. */}
           <ThemedText
             variant={size === "large" ? "subheading" : "bodyStrong"}
             color={contentColor}
-            numberOfLines={1}
+            numberOfLines={2}
+            center
+            style={styles.label}
           >
             {title}
           </ThemedText>
@@ -167,6 +170,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
+  },
+  label: {
+    flexShrink: 1,
   },
   faded: {
     opacity: 0.45,

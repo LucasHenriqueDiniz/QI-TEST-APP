@@ -1,7 +1,16 @@
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useState } from "react";
 import { LayoutChangeEvent, Pressable, StyleSheet } from "react-native";
-import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
+import Animated, {
+  SharedValue,
+  cancelAnimation,
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Fox } from "@/components/Fox";
 import { ThemedText } from "@/components/ThemedText";
@@ -215,7 +224,44 @@ export function ResultHero({
   );
 }
 
+interface HeroStatusBarProps {
+  /** Quanto a tela rolou, em dp. */
+  scrolled: SharedValue<number>;
+  heroHeight: number;
+}
+
+/**
+ * Cobre a barra de status, para nada passar por trás do relógio quando o
+ * resultado rola. Sobre o herói leva a cor que o gradiente tem naquela altura,
+ * e a emenda não aparece; depois dele, a do fundo da tela.
+ */
+export function HeroStatusBar({ scrolled, heroHeight }: HeroStatusBarProps) {
+  const { colors } = useAppTheme();
+  const { top } = useSafeAreaInsets();
+  const { gradientBrand, background } = colors;
+
+  const style = useAnimatedStyle(() => ({
+    backgroundColor:
+      scrolled.value > heroHeight - top
+        ? background
+        : interpolateColor(scrolled.value, [0, heroHeight], [gradientBrand[0], gradientBrand[1]]),
+  }));
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.statusBar, { height: top }, style]}
+    />
+  );
+}
+
 const styles = StyleSheet.create({
+  statusBar: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+  },
   body: {
     alignItems: "center",
   },
