@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, BackHandler, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
+import { FoxBadge } from "@/components/FoxBadge";
 import { ThemedText } from "@/components/ThemedText";
 import { Button } from "@/components/ui/Button";
 import { Screen } from "@/components/ui/Screen";
@@ -182,6 +183,12 @@ export default function SpeedScreen() {
         insetTop
         contentStyle={styles.center}
       >
+        <FoxBadge
+          size={120}
+          mood="open"
+          animated
+          style={{ marginBottom: spacing.xl }}
+        />
         <ThemedText
           variant="overline"
           tone="primary"

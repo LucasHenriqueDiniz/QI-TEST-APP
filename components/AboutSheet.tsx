@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { FoxBadge } from "@/components/FoxBadge";
 import { ThemedText } from "@/components/ThemedText";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
@@ -39,12 +40,16 @@ export function AboutSheet({ visible, onClose }: AboutSheetProps) {
         contentContainerStyle={[styles.body, { paddingHorizontal: spacing.xl, gap: spacing.md }]}
         showsVerticalScrollIndicator={false}
       >
-        <ThemedText
-          variant="heading"
-          accessibilityRole="header"
-        >
-          {t("about.title")}
-        </ThemedText>
+        <View style={[styles.area, { gap: spacing.md }]}>
+          <FoxBadge size={52} />
+          <ThemedText
+            variant="heading"
+            accessibilityRole="header"
+            style={styles.flex}
+          >
+            {t("about.title")}
+          </ThemedText>
+        </View>
         <ThemedText tone="muted">{t("about.intro")}</ThemedText>
 
         <ThemedText

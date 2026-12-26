@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -8,25 +7,25 @@ import { useAppTheme } from "@/context/ThemeContext";
 import type { HistoryItem } from "@/types/storage";
 import { getIQClassification } from "@/utils/iqCalculator";
 
-const WHITE = "#FFFFFF";
 /** Testes mais recentes na linha de evolução. */
 const SPARK_POINTS = 10;
 
-interface RecordCardProps {
+interface RecordPanelProps {
   /** Histórico, do mais recente para o mais antigo (como é gravado). */
   history: HistoryItem[];
 }
 
 /**
- * "Seu recorde": o melhor resultado em destaque sobre o gradiente da marca,
- * a faixa, a evolução dos últimos testes e o último resultado. É o motivo
- * para quem volta tentar de novo. Texto todo branco sólido, como no herói do
- * resultado.
+ * "Seu recorde", direto sobre o palco violeta da Home: o melhor resultado em
+ * número grande, a faixa, a evolução dos últimos testes e o último resultado.
+ * É o motivo para quem volta tentar de novo. Texto todo branco sólido, como no
+ * herói do resultado.
  */
-export function RecordCard({ history }: RecordCardProps) {
+export function RecordPanel({ history }: RecordPanelProps) {
   const { t } = useTranslation();
   const { colors, radius, spacing } = useAppTheme();
   const [width, setWidth] = useState(0);
+  const white = colors.onPrimary;
 
   const best = history.reduce((max, item) => Math.max(max, item.iqScore), 0);
   const latest = history[0];
@@ -36,70 +35,67 @@ export function RecordCard({ history }: RecordCardProps) {
     .reverse();
 
   return (
-    <LinearGradient
-      colors={colors.gradientBrand}
-      style={[styles.card, { borderRadius: radius.xl, padding: spacing.lg }]}
-      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
-    >
+    <View onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+      <ThemedText
+        variant="overline"
+        color={white}
+      >
+        {t("home.record.overline").toUpperCase()}
+      </ThemedText>
       <View style={styles.row}>
-        <View style={styles.left}>
-          <ThemedText
-            variant="overline"
-            color={WHITE}
-          >
-            {t("home.record.overline").toUpperCase()}
-          </ThemedText>
-          <ThemedText
-            variant="display"
-            color={WHITE}
-            style={styles.best}
-            maxFontSizeMultiplier={1.2}
-          >
-            {best}
-          </ThemedText>
-          <View style={[styles.chip, { backgroundColor: colors.gradientChip, borderRadius: radius.pill }]}>
-            <ThemedText
-              variant="captionStrong"
-              color={WHITE}
-            >
-              {t(getIQClassification(best))}
-            </ThemedText>
-          </View>
-        </View>
+        <ThemedText
+          variant="display"
+          color={white}
+          style={styles.best}
+          maxFontSizeMultiplier={1.2}
+        >
+          {best}
+        </ThemedText>
         {series.length > 1 && width > 0 && (
           <Sparkline
             values={series}
-            width={Math.min(140, width * 0.42)}
-            height={64}
-            color={WHITE}
-            dotStroke={colors.gradientBrand[1]}
+            width={Math.min(170, width * 0.42)}
+            height={72}
+            color={colors.action}
+            dotStroke={white}
           />
         )}
       </View>
-      <ThemedText
-        variant="caption"
-        color={WHITE}
-        style={{ marginTop: spacing.sm }}
-      >
-        {t("home.record.summary", { last: latest.iqScore, count: history.length })}
-      </ThemedText>
-    </LinearGradient>
+      <View style={[styles.line, { gap: spacing.sm }]}>
+        <View style={[styles.chip, { backgroundColor: colors.gradientChip, borderRadius: radius.pill }]}>
+          <ThemedText
+            variant="captionStrong"
+            color={white}
+          >
+            {t(getIQClassification(best))}
+          </ThemedText>
+        </View>
+        <ThemedText
+          variant="caption"
+          color={white}
+        >
+          {t("home.record.summary", { last: latest.iqScore, count: history.length })}
+        </ThemedText>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {},
   row: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
-  left: {
-    alignItems: "flex-start",
-  },
   best: {
-    fontSize: 56,
-    lineHeight: 62,
+    fontSize: 88,
+    lineHeight: 96,
+    letterSpacing: -2,
+  },
+  line: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
   },
   chip: {
     paddingHorizontal: 10,

@@ -23,7 +23,7 @@ export const pt = {
       veryLow: "Bem abaixo da média",
     },
     home: {
-      title: "Teste de QI",
+      title: "Astuto",
       subtitle: "{{count}} questões de lógica, padrões visuais e vocabulário.",
       start: "Começar teste",
       resume: {
@@ -31,7 +31,9 @@ export const pt = {
       },
       tagline: "Descubra seu QI",
       newTest: "Fazer novo teste",
-      newQuestions: "Questões novas a cada rodada",
+      newQuestions: "Questões novas a cada rodada.",
+      hello: "Oi, eu sou o Astuto! Topa o desafio?",
+      challenge: "Questões novas a cada rodada. Vamos passar dos {{best}}?",
       howItWorks: "Como funciona",
       trust: {
         complete: "Resultado completo, sem bloqueio",
@@ -44,6 +46,7 @@ export const pt = {
       },
       progress: {
         label: "Teste em andamento — continue de onde parou",
+        cheer: "Que bom que voltou! Vamos terminar?",
         a11y: "{{done}} de {{total}} questões respondidas",
         restart: "Recomeçar",
         confirm: {
@@ -54,20 +57,19 @@ export const pt = {
         },
       },
       modes: {
-        count: "{{count}} questões",
         rapido: {
           label: "Rápido",
-          description: "Uma estimativa rápida, com a faixa mais larga.",
+          description: "{{count}} questões. Uma primeira ideia do seu QI.",
           a11y: "Rápido, {{count}} questões",
         },
         normal: {
           label: "Normal",
-          description: "Equilíbrio entre tempo e precisão. Inclui um teste de velocidade opcional.",
+          description: "{{count}} questões. Mais preciso, com teste de velocidade opcional.",
           a11y: "Normal, {{count}} questões",
         },
         detalhado: {
           label: "Detalhado",
-          description: "A faixa mais estreita e os índices Verbal e Raciocínio. Inclui um teste de velocidade opcional.",
+          description: "{{count}} questões. O mais preciso, com notas de Raciocínio e Verbal.",
           a11y: "Detalhado, {{count}} questões",
         },
       },
@@ -122,7 +124,7 @@ export const pt = {
       overline: "Meu QI estimado",
       betterThan: "Melhor que {{percentile}}% das pessoas",
       strength: "Ponto forte: {{area}}",
-      cta: "Faça o seu grátis no Google Play",
+      cta: "Busque Astuto no Google Play",
     },
     finishing: {
       title: "Teste concluído!",
@@ -147,7 +149,10 @@ export const pt = {
       profile: "Seu perfil",
       strength: "Ponto forte",
       skipReveal: "Pular a animação",
-      shareMessage: "Fiz {{score}} no teste de QI — acima de {{percentile}}% das pessoas. Tenta bater!",
+      shareScore: "Fiz {{score}} no Astuto, o teste de QI.",
+      shareScoreBand: "Fiz {{score}} (faixa {{lower}}–{{upper}}) no Astuto, o teste de QI.",
+      sharePercentile: "Melhor que {{percentile}}% das pessoas.",
+      shareDare: "Consegue mais?",
       band: "Faixa provável: {{lower}}–{{upper}}",
       indices: {
         title: "Índices",
@@ -160,7 +165,6 @@ export const pt = {
         counts: "{{correct}} acertos e {{wrong}} erros em {{seconds}} s",
         note: "Fica fora do QI: ainda não há uma referência de população para ela.",
       },
-      shareMessageBand: "Fiz {{score}} no teste de QI (faixa {{lower}}–{{upper}}) — acima de {{percentile}}% das pessoas. Tenta bater!",
       missing: "Não encontramos este resultado.",
     },
     review: {
@@ -232,7 +236,7 @@ export const pt = {
     },
     about: {
       title: "Sobre o teste",
-      intro: "Um teste de raciocínio inspirado em provas clássicas de inteligência, com questões de padrões visuais, lógica numérica, vocabulário e compreensão.",
+      intro: "O Astuto é um teste de raciocínio inspirado em provas clássicas de inteligência, com questões de padrões visuais, lógica numérica, vocabulário e compreensão.",
       bullets: [
         "As questões são sorteadas a cada teste, então nenhuma rodada é igual.",
         "Sua pontuação é comparada a uma curva normal com média 100 e desvio 15.",

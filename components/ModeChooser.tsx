@@ -14,94 +14,83 @@ interface ModeChooserProps {
 }
 
 /**
- * Fica no rodapé fixo da Home: o texto cresce com a fonte do sistema só até
+ * Fica na folha fixa da Home: o texto cresce com a fonte do sistema só até
  * 1,3×. A 2,0× o rodapé inteiro tomava ~80% da tela do A15 e cortava
  * "Detalh…", "40 ques…".
  */
 const FOOTER_TEXT_MAX = 1.3;
 
 /**
- * Rápido 20 · Normal 40 · Detalhado 90, como um controle segmentado, com uma
- * linha sobre o modo escolhido embaixo. Um modo que o banco não comporta
- * aparece desligado.
+ * Rápido 20 · Normal 40 · Detalhado 90, um cartão cada, com o número de
+ * questões em destaque. O escolhido é violeta cheio. A linha sobre o modo é de
+ * quem usa. Um modo que o banco não comporta aparece desligado.
  */
 export function ModeChooser({ value, onChange }: ModeChooserProps) {
   const { t } = useTranslation();
   const { colors, radius, spacing } = useAppTheme();
 
   return (
-    <View style={{ gap: spacing.sm }}>
-      <View
-        accessibilityRole="radiogroup"
-        style={[styles.track, { backgroundColor: colors.surfaceAlt, borderRadius: radius.lg, padding: 4, gap: 4 }]}
-      >
-        {MODES.map((mode) => {
-          const selected = mode === value;
-          const available = isModeAvailable(mode);
-          return (
-            <Pressable
-              key={mode}
-              accessibilityRole="radio"
-              aria-checked={selected}
-              accessibilityLabel={t(`home.modes.${mode}.a11y`, { count: roundLength(mode) })}
-              disabled={!available}
-              onPress={() => {
-                if (selected) return;
-                haptics.tick();
-                onChange(mode);
-              }}
-              style={[
-                styles.segment,
-                { borderRadius: radius.md, paddingVertical: spacing.sm },
-                selected && { backgroundColor: colors.surface },
-                !available && styles.disabled,
-              ]}
+    <View
+      accessibilityRole="radiogroup"
+      style={[styles.row, { gap: spacing.sm }]}
+    >
+      {MODES.map((mode) => {
+        const selected = mode === value;
+        const available = isModeAvailable(mode);
+        return (
+          <Pressable
+            key={mode}
+            accessibilityRole="radio"
+            aria-checked={selected}
+            accessibilityLabel={t(`home.modes.${mode}.a11y`, { count: roundLength(mode) })}
+            disabled={!available}
+            onPress={() => {
+              if (selected) return;
+              haptics.tick();
+              onChange(mode);
+            }}
+            style={[
+              styles.card,
+              { borderRadius: radius.lg, paddingVertical: spacing.sm, backgroundColor: selected ? colors.primary : colors.surfaceAlt },
+              !available && styles.disabled,
+            ]}
+          >
+            <ThemedText
+              variant="heading"
+              color={selected ? colors.onPrimary : colors.text}
+              center
+              numberOfLines={1}
+              maxFontSizeMultiplier={FOOTER_TEXT_MAX}
+              style={styles.count}
             >
-              <ThemedText
-                variant="captionStrong"
-                tone={selected ? "default" : "muted"}
-                center
-                numberOfLines={1}
-                maxFontSizeMultiplier={FOOTER_TEXT_MAX}
-              >
-                {t(`home.modes.${mode}.label`)}
-              </ThemedText>
-              <ThemedText
-                variant="overline"
-                tone={selected ? "primary" : "faint"}
-                center
-                numberOfLines={1}
-                maxFontSizeMultiplier={FOOTER_TEXT_MAX}
-                style={styles.count}
-              >
-                {t("home.modes.count", { count: roundLength(mode) })}
-              </ThemedText>
-            </Pressable>
-          );
-        })}
-      </View>
-      <ThemedText
-        variant="caption"
-        tone="muted"
-        center
-        maxFontSizeMultiplier={FOOTER_TEXT_MAX}
-      >
-        {t(`home.modes.${value}.description`)}
-      </ThemedText>
+              {roundLength(mode)}
+            </ThemedText>
+            <ThemedText
+              variant="captionStrong"
+              color={selected ? colors.onPrimary : colors.textMuted}
+              center
+              numberOfLines={1}
+              maxFontSizeMultiplier={FOOTER_TEXT_MAX}
+            >
+              {t(`home.modes.${mode}.label`)}
+            </ThemedText>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  track: {
+  row: {
     flexDirection: "row",
   },
-  segment: {
+  card: {
     flex: 1,
     alignItems: "center",
   },
   count: {
-    letterSpacing: 0.4,
+    fontVariant: ["tabular-nums"],
   },
   disabled: {
     opacity: 0.4,

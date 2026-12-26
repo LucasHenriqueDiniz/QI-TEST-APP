@@ -36,10 +36,8 @@ import { createActiveTimer } from "@/utils/activeTimer";
 import { answeredRound } from "@/utils/answerReview";
 import { evaluateTest } from "@/utils/iqCalculator";
 import { inCountdown, Milestone, milestoneAt, remainingAfter } from "@/utils/progress";
+import { DEFAULT_MODE } from "@/utils/scoring/blueprints";
 import { saveFinishedRound } from "@/utils/storage";
-
-/** Modo quando a rota não pede nenhum (o seletor da Home é a fatia 08). */
-const DEFAULT_MODE: TestMode = "normal";
 
 /**
  * Troca de questão: a atual sai deslizando para a esquerda enquanto a próxima

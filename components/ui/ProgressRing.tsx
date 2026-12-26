@@ -35,7 +35,7 @@ export function ProgressRing({ done, total, size = 48, accessibilityLabel }: Pro
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke={colors.surfaceAlt}
+          stroke={colors.border}
           strokeWidth={stroke}
           fill="none"
         />

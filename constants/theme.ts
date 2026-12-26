@@ -67,10 +67,25 @@ export interface Palette {
   onPrimary: string;
   /** Extremo escuro da marca. Âncora de gradiente e estado pressionado. */
   primaryDeep: string;
-  /** Gradiente da marca: CTA primário, herói do resultado, cartão de compartilhar. */
+  /** Gradiente da marca: palco da Home, herói do resultado, cartão de compartilhar. */
   gradientBrand: GradientStops;
   /** Lavagem de cor no topo da tela, uma por tela. */
   gradientGlow: GradientStops;
+
+  /**
+   * A ação principal da tela: o laranja da raposa. Só o botão primário e o que
+   * leva a ele; violeta continua sendo seleção, progresso e link.
+   */
+  action: string;
+  /** Texto e ícone sobre `action`, `gradientAction` e o balão da raposa. */
+  onAction: string;
+  /** Preenchimento do botão primário, do canto claro ao escuro. */
+  gradientAction: GradientStops;
+  /**
+   * Fundo translúcido de botão e peça sobre `gradientBrand`. Já vem com alfa;
+   * ícone branco por cima passa de 3:1 no ponto claro.
+   */
+  onBrandSoft: string;
 
   /** Halo de foco e seleção. Já vem com alfa. */
   ring: string;
@@ -84,7 +99,7 @@ export interface Palette {
   onAccentSoft: string;
   /**
    * Texto sobre `accent` cheio (balão "Você · 112" no marcador da curva).
-   * Branco no claro; no escuro o acento é um âmbar claro, então a tinta é
+   * Branco no claro; no escuro o acento é um laranja claro, então a tinta é
    * escura.
    */
   onAccent: string;
@@ -134,12 +149,18 @@ const light: Palette = {
   gradientBrand: ["#6A5CF5", "#4A3FD6"],
   gradientGlow: ["#EDEBFE", "#FFFFFF"],
 
+  action: "#FF9A3C",
+  onAction: "#231B57",
+  gradientAction: ["#FFAE5C", "#FF8F2B"],
+  onBrandSoft: "rgba(255, 255, 255, 0.14)",
+
   ring: "rgba(91, 79, 233, 0.22)",
   overlay: "rgba(20, 20, 43, 0.45)",
 
-  accent: "#A35F00",
-  accentSoft: "#FDF0DC",
-  onAccentSoft: "#8F5600",
+  // O laranja da raposa, escurecido até virar texto sobre o branco.
+  accent: "#B84E00",
+  accentSoft: "#FFF1E2",
+  onAccentSoft: "#A34500",
   onAccent: "#FFFFFF",
   gradientChip: "rgba(0, 0, 0, 0.20)",
 
@@ -186,13 +207,18 @@ const dark: Palette = {
   gradientBrand: ["#6A5CF5", "#4A3FD6"],
   gradientGlow: ["#2A1F6B", "#0D0D18"],
 
+  action: "#FF9A3C",
+  onAction: "#231B57",
+  gradientAction: ["#FFAE5C", "#FF8F2B"],
+  onBrandSoft: "rgba(255, 255, 255, 0.14)",
+
   ring: "rgba(106, 92, 245, 0.30)",
   overlay: "rgba(0, 0, 0, 0.60)",
 
-  accent: "#F0A93C",
-  accentSoft: "#33260F",
-  onAccentSoft: "#F0A93C",
-  onAccent: "#14142B",
+  accent: "#FFA24A",
+  accentSoft: "#3A2412",
+  onAccentSoft: "#FFB266",
+  onAccent: "#231B57",
   gradientChip: "rgba(0, 0, 0, 0.20)",
 
   category: {
@@ -212,6 +238,19 @@ const dark: Palette = {
 };
 
 export const palettes: Record<ColorMode, Palette> = { light, dark };
+
+/**
+ * As cores da raposa (`components/Fox.tsx`). É um desenho, o mesmo do ícone da
+ * loja, então não muda com o tema.
+ */
+export const foxColors = {
+  furLight: "#FF9A3C",
+  furDark: "#F57C1F",
+  ink: "#231B57",
+  cheekLight: "#FFFFFF",
+  cheekDark: "#EFEAFF",
+  lens: "#FFF6EE",
+} as const;
 
 /** Escala de espaçamento em passos de 4. */
 export const spacing = {

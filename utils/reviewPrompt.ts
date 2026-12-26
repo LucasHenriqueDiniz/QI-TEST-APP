@@ -13,8 +13,9 @@ interface Storage {
  * Pede uma avaliação na própria Play Store (a folha do Google, sem sair do
  * app), se o último pedido tiver mais de 30 dias e o aparelho oferecer o
  * recurso. Quem chama decide o momento: depois da revelação de um resultado
- * que empata ou bate o recorde, nunca a partir do histórico. O Google ainda
- * pode não mostrar nada; o pedido conta do mesmo jeito.
+ * novo, nunca a partir do histórico. Pede a todo mundo, não só a quem foi bem:
+ * a política do Google proíbe escolher quem avalia. O Google ainda pode não
+ * mostrar nada; o pedido conta do mesmo jeito.
  */
 export async function maybeAskForReview(storage: Storage, now = Date.now()): Promise<void> {
   try {

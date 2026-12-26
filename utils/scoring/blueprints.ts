@@ -3,6 +3,11 @@ import type { Difficulty, Question, QuestionCategory, TestMode } from "../../typ
 export const CATEGORIES: readonly QuestionCategory[] = ["patterns", "matrix", "similarities", "vocabulary", "comprehension"];
 export const DIFFICULTIES: readonly Difficulty[] = ["easy", "medium", "hard"];
 export const MODES: readonly TestMode[] = ["rapido", "normal", "detalhado"];
+/**
+ * O modo que já vem escolhido para quem nunca fez um teste. O curto: quem
+ * termina vê o resultado, volta e compartilha; quem desiste no meio de 40 não.
+ */
+export const DEFAULT_MODE: TestMode = "rapido";
 
 /** Quantas questões de cada categoria × dificuldade uma rodada tem. */
 export type Blueprint = Record<QuestionCategory, Record<Difficulty, number>>;

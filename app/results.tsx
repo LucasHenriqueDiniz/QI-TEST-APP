@@ -16,7 +16,7 @@ import { Card } from "@/components/ui/Card";
 import { CategoryBars, CategoryBarRow } from "@/components/ui/CategoryBars";
 import { Confetti } from "@/components/ui/Confetti";
 import { Screen } from "@/components/ui/Screen";
-import { STORE_URL } from "@/constants/app";
+import { SHARE_URL } from "@/constants/app";
 import { CATEGORY_ICONS } from "@/constants/categories";
 import { useAppTheme } from "@/context/ThemeContext";
 import { useAnswerReview } from "@/hooks/useAnswerReview";
@@ -26,6 +26,8 @@ import { HistoryItem } from "@/types/storage";
 import * as haptics from "@/utils/haptics";
 import { maybeAskForReview } from "@/utils/reviewPrompt";
 import { getIQClassification } from "@/utils/iqCalculator";
+import { DEFAULT_MODE } from "@/utils/scoring/blueprints";
+import { PERCENTILE_LINE_MIN, shareMessage } from "@/utils/shareMessage";
 
 /**
  * Linha do tempo da revelação, em ms a partir da montagem. Os números são os
@@ -36,13 +38,11 @@ const TIMELINE: ResultHeroTimeline = { countDelayMs: 150, countMs: 1200, chipAtM
 const CURVE_AT_MS = 1400;
 const BARS_AT_MS = 2200;
 
-/** A partir deste percentil a linha de leitura fala em "melhor que N%"; abaixo, no ponto forte. */
-const PERCENTILE_LINE_MIN = 30;
 /** Primeiro resultado que já merece confete. */
 const FIRST_SCORE_CELEBRATION = 110;
 
 /** Altura da curva, em dp. */
-const CURVE_HEIGHT = 128;
+const CURVE_HEIGHT = 116;
 
 /** O pedido de avaliação espera a revelação inteira (barras incluídas) assentar. */
 const REVIEW_AFTER_MS = BARS_AT_MS + 1500;
@@ -125,30 +125,17 @@ export default function Results() {
     };
   }, [entry, revealing, storage]);
 
-  // Pedido de avaliação: depois de um resultado que empata ou bate o melhor
-  // anterior (com ao menos um teste antes), nunca vindo do histórico, no
-  // máximo a cada 30 dias (`maybeAskForReview`).
+  // Pedido de avaliação: depois de todo resultado novo, já no primeiro teste e
+  // qualquer que seja a pontuação, nunca vindo do histórico, no máximo a cada
+  // 30 dias (`maybeAskForReview`). Antes esperava um segundo teste, que quase
+  // ninguém faz.
   useEffect(() => {
     if (!entry || historyMode) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let active = true;
-    storage
-      .getItem("testHistory")
-      .then((history) => {
-        if (!active) return;
-        const others = (history ?? []).filter((item) => item.date !== entry.date);
-        const previousBest = others.reduce((best, item) => Math.max(best, item.iqScore), 0);
-        if (others.length === 0 || entry.iqScore < previousBest) return;
-        // Quem já foi revisar as respostas não é interrompido pelo pedido.
-        timer = setTimeout(() => {
-          if (navigation.isFocused()) maybeAskForReview(storage);
-        }, REVIEW_AFTER_MS);
-      })
-      .catch((error) => console.error("Error reading history for the review prompt:", error));
-    return () => {
-      active = false;
-      if (timer) clearTimeout(timer);
-    };
+    // Quem já foi revisar as respostas não é interrompido pelo pedido.
+    const timer = setTimeout(() => {
+      if (navigation.isFocused()) maybeAskForReview(storage);
+    }, REVIEW_AFTER_MS);
+    return () => clearTimeout(timer);
   }, [entry, historyMode, navigation, storage]);
 
   // O confete entra junto com o chip; pular antes disso cancela a festa.
@@ -214,17 +201,10 @@ export default function Results() {
 
   const goHome = () => router.replace("/");
 
-  // O link vai numa linha própria para os apps de mensagem gerarem a prévia
-  // da loja — quem recebe o desafio instala dali mesmo.
-  const shareMessage = () => {
-    const message = entry.band
-      ? t("results.shareMessageBand", { score: entry.iqScore, percentile: entry.percentile, ...entry.band })
-      : t("results.shareMessage", { score: entry.iqScore, percentile: entry.percentile });
-    return `${message}\n${STORE_URL}`;
-  };
+  const message = shareMessage(entry, t, SHARE_URL);
 
   const shareText = () => {
-    Share.share({ message: shareMessage() }).catch((error) => console.error("Error sharing:", error));
+    Share.share({ message }).catch((error) => console.error("Error sharing:", error));
   };
 
   // A imagem do cartão e a mensagem com o link da loja juntas, pela folha de
@@ -241,13 +221,13 @@ export default function Results() {
           width: SHARE_CARD_WIDTH * 3,
           height: SHARE_CARD_HEIGHT * 3,
           result: "tmpfile",
-          fileName: "teste-de-qi",
+          fileName: "astuto",
         });
         if (__DEV__) console.log(`[share] image ${uri}`);
         await RNShare.open({
           url: uri.startsWith("file://") ? uri : `file://${uri}`,
           type: "image/png",
-          message: shareMessage(),
+          message,
           title: t("results.share"),
           failOnCancel: false,
         });
@@ -354,7 +334,7 @@ export default function Results() {
             variant="outline"
             icon="refresh-outline"
             title={t("results.retake")}
-            onPress={() => router.replace({ pathname: "/test", params: { mode: entry.mode ?? "normal" } })}
+            onPress={() => router.replace({ pathname: "/test", params: { mode: entry.mode ?? DEFAULT_MODE } })}
           />
         </View>
 

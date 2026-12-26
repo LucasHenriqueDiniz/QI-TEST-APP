@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, ViewStyle } from "react-native";
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import { FoxBadge } from "@/components/FoxBadge";
 import { ThemedText } from "@/components/ThemedText";
 import { useAppTheme } from "@/context/ThemeContext";
 
@@ -8,6 +9,8 @@ import { useAppTheme } from "@/context/ThemeContext";
 const HOLD_MS = 1800;
 /** Altura da pílula, em dp. */
 const HEIGHT = 28;
+/** A raposa ao lado do texto, em dp. */
+const FOX = 24;
 
 interface MilestoneChipProps {
   /** Texto a mostrar; `null` não mostra nada. Um texto novo reinicia a entrada. */
@@ -23,7 +26,7 @@ interface MilestoneChipProps {
 }
 
 /**
- * Pílula de incentivo (P2): "Bom começo!", "1 de 4 blocos concluído". Entra
+ * Pílula de incentivo da raposa (P2): "Bom começo!", "1 de 4 blocos concluído". Entra
  * de mola, fica 1,8 s e sai sozinha. Vive numa camada por cima da linha da
  * categoria, sem ocupar altura própria — o layout não pula quando aparece. A
  * camada tem o fundo da tela e aparece junto com a pílula: o texto de baixo
@@ -68,6 +71,10 @@ export function MilestoneChip({ label, onHidden, style }: MilestoneChipProps) {
         accessibilityLiveRegion="polite"
         style={[styles.pill, { backgroundColor: colors.primarySoft, borderRadius: radius.pill }, pillStyle]}
       >
+        <FoxBadge
+          size={FOX}
+          mood="happy"
+        />
         <ThemedText
           variant="captionStrong"
           tone="primary"
@@ -91,8 +98,11 @@ const styles = StyleSheet.create({
   },
   pill: {
     alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
     minHeight: HEIGHT,
-    justifyContent: "center",
-    paddingHorizontal: 12,
+    paddingLeft: 2,
+    paddingRight: 12,
   },
 });
