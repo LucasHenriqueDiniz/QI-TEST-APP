@@ -41,7 +41,8 @@ def require_device():
 
 
 def screen_size():
-    match = re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size"))
+    # With `wm size <override>` the first line still carries the physical size.
+    match = re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size").splitlines()[-1])
     return int(match[1]), int(match[2])
 
 
