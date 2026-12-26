@@ -332,7 +332,7 @@ export const es = {
           },
           q15: {
             question: "¿Qué tienen en común un virus y un rumor?",
-            options: ["Ambos pueden pasar de persona a persona", "Ambos se pueden ver a simple vista por cualquiera", "Ambos se curan con antibióticos", "Ambos circulan solo por internet"],
+            options: ["Ambos pueden pasar de persona a persona", "Ambos pueden ser vistos a simple vista por cualquiera", "Ambos se curan con antibióticos", "Ambos circulan solo por internet"],
             explanation: "Los dos pueden pasar de persona a persona. Un virus no se ve a simple vista, los antibióticos no curan ni virus ni rumores, y los rumores también circulan fuera de internet.",
           },
           q16: {
@@ -853,7 +853,7 @@ export const es = {
           },
           q14: {
             question: "¿Por qué es importante el sueño?",
-            options: ["Porque el cuerpo se repara y la memoria se fija al dormir", "Porque la noche es muy oscura para hacer cualquier cosa", "Para que los días no se nos hagan tan largos", "Porque pasamos cerca de un tercio de nuestra vida durmiendo"],
+            options: ["Porque el cuerpo se repara y la memoria se fija al dormir", "Porque la noche es demasiado oscura para hacer cualquier cosa", "Para que los días no se nos hagan tan largos", "Porque pasamos cerca de un tercio de nuestra vida durmiendo"],
             explanation: "Mientras dormimos, el cuerpo se repara y el cerebro fija lo que aprendimos. Pasar un tercio de la vida durmiendo es un hecho, pero no explica por qué el sueño importa.",
           },
           q15: {

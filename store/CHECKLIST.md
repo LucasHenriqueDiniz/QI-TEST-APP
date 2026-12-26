@@ -29,46 +29,49 @@ disto pode já estar feita. Marque o que estiver.
       termina um teste. O `preview` prova o código, não o arquivo que a Play
       entrega, e esse teste nunca foi marcado como feito
 
-**No celular.** Nada disto foi visto num aparelho; os testes foram no navegador,
-em 12/12/2026.
+**No celular.** Em 25/12/2026 os itens marcados foram vistos num emulador
+(Android 16, 384×832 dp e 360×640), com um APK do workflow `Test APK`. O que
+sobra pede um aparelho de verdade. No `release_gate.py`, 16 KB, contraste e
+questões na tela passaram; o `banner` só compara a mesma questão, então precisa
+de um teste já começado; o `offline` não leu o vídeo do emulador, e a troca de
+tela foi medida em fotos (2,3 s); a fluidez (`reveal`) reprovou nesta versão e
+também na 1.0.0, com o Mac carregado, e só vale medir num aparelho físico.
 
-- [ ] **Atualizar sem perder nada.** Na versão antiga, termine um teste e pare
+- [x] **Atualizar sem perder nada.** Na versão antiga, termine um teste e pare
       outro no meio. Instale a nova por cima, sem desinstalar: o histórico
       continua lá e o teste parado abre na mesma questão. Se o Android recusar
       a instalação por cima do app da Play, teste pelo teste interno da Play
-- [ ] **Revisar.** Termine um teste de 20 errando algumas de propósito e toque
+- [x] **Revisar.** Termine um teste de 20 errando algumas de propósito e toque
       em "Revisar respostas": o que você marcou e a resposta certa conferem,
       numa questão de figura e numa de texto
-- [ ] **Teste longo.** Termine um de 40 com a tarefa de velocidade e abra a
+- [x] **Teste longo.** Termine um de 40 com a tarefa de velocidade e abra a
       revisão
-- [ ] **Letra grande** (a meta do app é 130% do padrão): início, lista, questão
+- [x] **Letra grande** (a meta do app é 130% do padrão): início, lista, questão
       de figura e resultado sem texto cortado
 - [ ] **TalkBack:** a lista fala "Questão 1, Ver resposta"; a questão fala qual
       foi a sua resposta e qual é a certa
-- [ ] **Limpar o histórico** em Ajustes: some tudo e o app abre normal
-- [ ] **Modo avião:** dá para terminar um teste e ver o resultado
+- [x] **Limpar o histórico** em Ajustes: some tudo e o app abre normal
+- [x] **Modo avião:** dá para terminar um teste e ver o resultado
 - [ ] **Anúncios depois do modo avião:** com o app recém-instalado e aberto pela
       primeira vez sem internet, não aparece anúncio. Feche, ligue a internet e
       abra de novo: o banner volta
 
 ### 2b. Explicações com anúncio premiado
 
-O código está nos PRs das explicações e do botão. Sem os passos abaixo, o app
-mostra a explicação sem anúncio, então dá para publicar antes deles; só não
-rende nada.
+O bloco existe e o ID está no EAS desde 13/12/2026: a partir da 1.1.0, a versão
+da loja pede o anúncio premiado.
 
-- [ ] No AdMob, criar o bloco **premiado** `testeqi-rewarded` (`ADMOB.md` §3)
-- [ ] Pôr o ID do bloco no ambiente `production` do EAS, como os outros dois
-      (comando em §5, "Antes do primeiro build de produção"), e no seu
-      `.env.local`, para os exports locais
-- [ ] Gerar o build `production` depois de juntar os dois PRs. Pode ser o
+- [x] No AdMob, criar o bloco **premiado** `testeqi-rewarded` (`ADMOB.md` §3)
+- [x] Pôr o ID do bloco no ambiente `production` do EAS, como os outros dois
+- [ ] Pôr o ID no `.env.local`, para os exports locais
+- [ ] Gerar o build `production` com os dois PRs, já no master. Pode ser o
       mesmo build do item 2
-- [ ] **No celular, num build `development`** (anúncio de teste): abra a
+- [x] **No celular, num build `development`** (anúncio de teste): abra a
       revisão, toque em "Ver explicação": aparece o anúncio de teste e, depois
       da recompensa, a explicação. As outras questões do mesmo teste já abrem
       com a explicação. Num outro teste, o botão pede o anúncio de novo
-- [ ] Fechar o anúncio antes da recompensa: a explicação continua fechada
-- [ ] Em modo avião, "Ver explicação" abre a explicação daquela questão sem
+- [x] Fechar o anúncio antes da recompensa: a explicação continua fechada
+- [x] Em modo avião, "Ver explicação" abre a explicação daquela questão sem
       anúncio; a questão seguinte ainda mostra o botão
 - [ ] Letra grande e TalkBack na explicação: o texto não corta e é lido ao abrir
 
@@ -263,13 +266,13 @@ eas env:set --name EXPO_PUBLIC_ADMOB_REWARDED_ANDROID --value <ID do bloco teste
 vai para o aparelho de todo mundo, então não são segredo — tratá-los como
 segredo só esconde o problema.
 
-- [ ] Registrar `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID` no EAS, `production` (item 2b)
+- [x] Registrar `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID` no EAS, `production` (13/12/2026)
 - [x] Registrar as duas variáveis no EAS — feitas no ambiente `production`.
       Ficaram **de fora** de `preview` de propósito: se o APK dos testadores
       servisse anúncio real, 12 pessoas clicando vira tráfego inválido
 - [x] Deixar o EAS gerar e guardar a keystore — gerada na nuvem no 1º build.
-      **Perder a keystore = perder o app**, não há como assinar atualização
-      com outra chave
+      É só a chave de upload (§4): se ela se perder ou vazar, dá para pedir a
+      troca no Play Console
 - [x] **Primeiro build nativo concluído** — EAS `e32118c6`, perfil
       `development`, APK gerado. Foi a primeira vez que o AdMob compilou.
       Esse build é do SDK 52 e não vale mais como prova

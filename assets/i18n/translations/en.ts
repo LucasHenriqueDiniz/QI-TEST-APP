@@ -500,7 +500,7 @@ export const en = {
           q18: {
             question: 'What does "resigned" mean?',
             options: ["Accepts things without a fight", "Stays calm no matter what happens", "Was appointed to a position", "Writes with the left hand"],
-            explanation: "Resigned describes someone who accepts a bad situation without fighting it. Staying calm no matter what is serenity, and being appointed to a position is the opposite of resigning from one.",
+            explanation: "Resigned describes someone who accepts a bad situation without fighting it. Staying calm no matter what is serenity, and being appointed to a position is being designated.",
           },
           q19: {
             question: 'What does "indocile" mean?',
@@ -600,7 +600,7 @@ export const en = {
           q38: {
             question: 'What does "noxious" mean?',
             options: ["Harmful", "Noisy", "Bitter", "Useless"],
-            explanation: "Noxious means harmful, like smoke to your health. It has nothing to do with noise, taste or usefulness.",
+            explanation: "Noxious means harmful, like smoking for your health. It has nothing to do with noise, taste or usefulness.",
           },
         },
         matrix: {

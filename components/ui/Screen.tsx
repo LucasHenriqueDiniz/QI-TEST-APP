@@ -20,9 +20,11 @@ interface ScreenProps {
    */
   insetTop?: boolean;
   contentStyle?: ViewStyle;
+  /** Quanto a tela rolou, em dp. Só com `scroll`. */
+  onScroll?: (y: number) => void;
 }
 
-export function Screen({ children, scroll = false, glow = false, adPlacement, insetTop = false, contentStyle }: ScreenProps) {
+export function Screen({ children, scroll = false, glow = false, adPlacement, insetTop = false, contentStyle, onScroll }: ScreenProps) {
   const { colors, spacing } = useAppTheme();
   const insets = useSafeAreaInsets();
 
@@ -36,6 +38,8 @@ export function Screen({ children, scroll = false, glow = false, adPlacement, in
       style={styles.flex}
       contentContainerStyle={[styles.grow, padding, contentStyle]}
       showsVerticalScrollIndicator={false}
+      onScroll={onScroll && ((event) => onScroll(event.nativeEvent.contentOffset.y))}
+      scrollEventThrottle={16}
     >
       {children}
     </ScrollView>
