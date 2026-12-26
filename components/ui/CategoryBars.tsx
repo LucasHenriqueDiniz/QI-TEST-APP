@@ -122,6 +122,12 @@ function BarRow({ row, strengthLabel, animate, delayMs }: BarRowProps) {
               tone="accent"
             />
           )}
+        </View>
+
+        <View style={styles.barRow}>
+          <View style={[styles.track, { backgroundColor: colors.surfaceAlt, borderRadius: radius.pill }]}>
+            <Animated.View style={[styles.fill, { backgroundColor: row.colour, borderRadius: radius.pill }, fill]} />
+          </View>
           <ThemedText
             variant="caption"
             tone="muted"
@@ -129,10 +135,6 @@ function BarRow({ row, strengthLabel, animate, delayMs }: BarRowProps) {
           >
             {row.correct}/{row.total}
           </ThemedText>
-        </View>
-
-        <View style={[styles.track, { backgroundColor: colors.surfaceAlt, borderRadius: radius.pill }]}>
-          <Animated.View style={[styles.fill, { backgroundColor: row.colour, borderRadius: radius.pill }, fill]} />
         </View>
       </View>
     </View>
@@ -157,11 +159,11 @@ const styles = StyleSheet.create({
   },
   body: {
     flex: 1,
-    gap: 6,
+    gap: 2,
   },
   // O nome da área nunca é cortado: quando ele e o chip "Ponto forte" não
-  // cabem numa linha (pt e es a 384 dp: "Compreens…"), o chip e a contagem
-  // descem para a linha de baixo.
+  // cabem numa linha, o chip desce. A contagem fica ao lado da barra porque,
+  // na linha do nome, "13/15" descia sozinho em pt e es a 384 dp.
   labelRow: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -172,11 +174,19 @@ const styles = StyleSheet.create({
   label: {
     flexShrink: 0,
   },
+  barRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  // Largura de "22/27", para as barras terminarem no mesmo ponto.
   count: {
-    marginLeft: "auto",
+    minWidth: 38,
+    textAlign: "right",
     fontVariant: ["tabular-nums"],
   },
   track: {
+    flex: 1,
     height: BAR,
     overflow: "hidden",
   },
