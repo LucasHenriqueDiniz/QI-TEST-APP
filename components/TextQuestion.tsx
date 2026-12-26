@@ -1,15 +1,11 @@
-import { Ionicons } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { LayoutChangeEvent, Pressable, ScrollView, StyleSheet, View } from "react-native";
-import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
+import { LayoutChangeEvent, StyleSheet, View } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
+import { CuedScroll } from "@/components/ui/CuedScroll";
 import { OptionCard } from "@/components/ui/OptionCard";
 import { useAppTheme } from "@/context/ThemeContext";
 
 const LETTERS = ["A", "B", "C", "D"];
-/** Sobra em dp a partir da qual vale avisar que há mais embaixo. */
-const HIDDEN_MIN = 4;
 
 interface TextQuestionProps {
   question: string;
@@ -26,30 +22,25 @@ interface TextQuestionProps {
  * Num celular baixo (360×740 dp) uma em cada oito perguntas passava da tela, e
  * a D podia sumir inteira atrás do botão. Quando não cabe, a pergunta e os
  * cartões entram no tamanho compacto; o que ainda sobrar (letra grande, tela de
- * 640 dp) rola, e a borda de baixo esmaece com uma seta enquanto houver
- * alternativa escondida.
+ * 640 dp) rola, com a seta de `CuedScroll`.
  */
 export function TextQuestion({ question, options, selected, onSelect, onLayout }: TextQuestionProps) {
-  const { colors, spacing, radius, motion } = useAppTheme();
-  const scroll = useRef<ScrollView>(null);
+  const { spacing } = useAppTheme();
   const frame = useRef<View>(null);
   const content = useRef<View>(null);
-  const offset = useRef(0);
   const [compact, setCompact] = useState(false);
-  const [more, setMore] = useState(false);
 
   const measure = () => {
     frame.current?.measure((_x, _y, _width, available) => {
       content.current?.measure((_cx, _cy, _cwidth, needed) => {
-        if (needed > available && !compact) setCompact(true);
-        else setMore(needed - offset.current - available > HIDDEN_MIN);
+        if (needed > available) setCompact(true);
       });
     });
   };
 
   // No layout effect a medida é síncrona: a pergunta já entra no tamanho certo,
   // sem encolher depois de pintada.
-  useLayoutEffect(measure, [compact, question]);
+  useLayoutEffect(measure, [question]);
 
   return (
     <View
@@ -61,17 +52,7 @@ export function TextQuestion({ question, options, selected, onSelect, onLayout }
         onLayout(event);
       }}
     >
-      <ScrollView
-        ref={scroll}
-        style={styles.flex}
-        contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl }}
-        showsVerticalScrollIndicator={false}
-        onScroll={(event) => {
-          offset.current = event.nativeEvent.contentOffset.y;
-          measure();
-        }}
-        scrollEventThrottle={32}
-      >
+      <CuedScroll paddingBottom={spacing.xxl}>
         <View ref={content}>
           <ThemedText
             variant={compact ? "subheading" : "heading"}
@@ -93,38 +74,7 @@ export function TextQuestion({ question, options, selected, onSelect, onLayout }
             ))}
           </View>
         </View>
-      </ScrollView>
-
-      {/* Só para quem vê: o leitor de tela já percorre as quatro. */}
-      {more && (
-        <Animated.View
-          entering={FadeIn.duration(motion.durations.enter)}
-          exiting={FadeOut.duration(motion.durations.exit)}
-          pointerEvents="box-none"
-          importantForAccessibility="no-hide-descendants"
-          accessibilityElementsHidden
-          style={styles.more}
-        >
-          <LinearGradient
-            colors={[`${colors.background}00`, colors.background]}
-            pointerEvents="none"
-            style={StyleSheet.absoluteFill}
-          />
-          <Pressable
-            onPress={() => scroll.current?.scrollToEnd({ animated: true })}
-            style={styles.moreTarget}
-          >
-            {/* No círculo, a seta não se mistura com o texto do cartão cortado. */}
-            <View style={[styles.moreCircle, { backgroundColor: colors.primarySoft, borderRadius: radius.pill }]}>
-              <Ionicons
-                name="chevron-down"
-                size={20}
-                color={colors.primaryText}
-              />
-            </View>
-          </Pressable>
-        </Animated.View>
-      )}
+      </CuedScroll>
     </View>
   );
 }
@@ -144,26 +94,5 @@ const styles = StyleSheet.create({
   },
   optionsCompact: {
     gap: 8,
-  },
-  more: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: 72,
-    alignItems: "center",
-    justifyContent: "flex-end",
-  },
-  moreTarget: {
-    width: 64,
-    height: 48,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  moreCircle: {
-    width: 32,
-    height: 32,
-    alignItems: "center",
-    justifyContent: "center",
   },
 });
