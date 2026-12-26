@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="store/feature-graphic-pt-BR.png" alt="Astuto, a raposa de óculos: descubra seu QI" width="100%">
+</p>
+
 # Astuto: Teste de QI
 
 Aplicativo de teste de QI em React Native (Expo Router), com três modos (20, 40
@@ -7,6 +11,15 @@ Quem recebe a pessoa é o Astuto, uma raposa de óculos.
 
 Gratuito e sem compras. O teste funciona offline e as respostas ficam no
 aparelho; só os anúncios usam a internet.
+
+**[Baixar na Google Play](https://play.google.com/store/apps/details?id=com.lhdiniz.testeqi)**
+
+<p align="center">
+  <img src="store/screenshots/pt-BR/1-result.png" alt="Resultado: pontuação, faixa provável e lugar na curva" width="24%">
+  <img src="store/screenshots/pt-BR/2-question.png" alt="Questão de figuras com quatro alternativas" width="24%">
+  <img src="store/screenshots/pt-BR/3-answer.png" alt="Revisão de uma resposta com a explicação" width="24%">
+  <img src="store/screenshots/pt-BR/6-progress.png" alt="Histórico com a evolução dos testes" width="24%">
+</p>
 
 | | |
 |---|---|
