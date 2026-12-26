@@ -40,6 +40,9 @@ jobs:
       - name: Colour contrast
         if: ${{ !cancelled() }}
         run: python3 -I scripts/device/check_contrast.py
+      - name: Store texts
+        if: ${{ !cancelled() }}
+        run: python3 -I scripts/store/check_listings.py
       - name: Android bundle
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npx expo export --platform android

@@ -1,81 +1,73 @@
-# Ficha da Play Store — pt-BR
+# Ficha da Play Store: português (Brasil)
 
-> Mercado principal. Cole cada bloco no campo correspondente do Play Console.
+> Ficha em português do Brasil. Cole cada bloco no campo de mesmo nome do Play Console.
 
 ## Título (máx. 30)
 
 ```
-Teste de QI - Quiz de Lógica
+Astuto: Teste de QI
 ```
 
 ## Descrição curta (máx. 80)
 
 ```
-Teste de QI em 3 modos: 20, 40 ou 90 questões. Resultado completo, sem cadastro.
+Descubra seu QI: teste de inteligência em português, offline e sem cadastro.
 ```
 
 ## Descrição completa (máx. 4000)
 
 ```
-Descubra sua pontuação em um teste de QI completo, sem cadastro e sem resultado bloqueado.
+Faça um teste de QI em português e veja o resultado completo no fim, sem cadastro e sem pagar para liberar a nota.
 
-Escolha o modo: Rápido (20 questões), Normal (40) ou Detalhado (90). As questões são sorteadas a cada rodada entre um banco de 188, então nenhum teste é igual ao anterior. Ao final você recebe seu QI estimado, a faixa provável em que ele está, sua posição na população e um detalhamento de onde você foi bem — e onde não foi.
+O Astuto é um teste de inteligência com 188 questões de raciocínio lógico, padrões visuais, números e palavras. Cada rodada sorteia questões diferentes, e você escolhe o tamanho:
 
-O QUE O TESTE MEDE
+• Rápido: 20 questões
+• Normal: 40 questões
+• Detalhado: 90 questões
 
-• Raciocínio visual — matrizes de padrões, no estilo das provas clássicas de inteligência não verbal
-• Lógica numérica — sequências e progressões
-• Semelhanças — o que dois conceitos têm em comum
-• Vocabulário — significado de palavras pouco usuais
-• Compreensão — julgamento sobre situações do dia a dia
+O QUE VOCÊ RECEBE NO FIM
 
-COMO FUNCIONA A PONTUAÇÃO
+• QI estimado e a faixa provável em que ele está
+• Sua posição na curva da população
+• Seus pontos fortes e fracos em cada área
+• Revisão das respostas: a que você marcou e a certa. As explicações abrem depois de um anúncio
+• Uma imagem do resultado para desafiar os amigos
 
-A pontuação leva em conta a dificuldade de cada questão e é expressa na escala dos testes de inteligência tradicionais, com média 100 e desvio padrão 15. Como todo teste tem margem de erro, o resultado vem com uma faixa provável, mais estreita quanto mais longo o modo. O percentil mostra quantas pessoas, em estimativa, ficariam abaixo de você.
+AS CINCO ÁREAS
 
-O QUE VOCÊ RECEBE NO FINAL
+• Raciocínio visual: descubra a figura que completa a matriz
+• Lógica numérica: sequências e progressões
+• Semelhanças: o que duas ideias têm em comum
+• Vocabulário: o significado de palavras menos usadas
+• Compreensão: situações do dia a dia
 
-• QI estimado, faixa provável e classificação
-• Curva da população com a sua posição marcada
-• Desempenho por área e, no modo Detalhado, os índices Verbal e Raciocínio
-• Teste de velocidade opcional de 90 segundos (Normal e Detalhado), à parte do QI
-• Histórico de todos os testes, com gráfico de evolução e recorde pessoal
-• Imagem do resultado pronta para compartilhar
+SEM PRESSA E OFFLINE
 
-POR QUE ESTE E NÃO OUTRO
+As questões não têm cronômetro. Você pode parar no meio e continuar depois de onde estava. O teste também funciona offline, sem internet. Quem quiser medir a rapidez tem uma prova separada, de 90 segundos, que não muda o QI.
 
-• Resultado completo, nada bloqueado atrás de pagamento
-• Sem cadastro, sem login, sem e-mail
-• Funciona sem internet
-• Seu histórico fica só no seu aparelho
-• Tema claro e escuro
-• Português, inglês e espanhol
+ACOMPANHE SUA EVOLUÇÃO
 
-SEM CRONÔMETRO NAS QUESTÕES
+O histórico guarda seus testes no aparelho, com gráfico e recorde pessoal. Refaça quando quiser e compare.
 
-As questões não têm tempo limite: a ideia é medir raciocínio, não pressa. Você pode pausar e retomar exatamente de onde parou. A velocidade é medida à parte, num teste opcional.
+QUAL É O MEU QI?
 
-PARA QUEM É
+A conta considera a dificuldade de cada questão e usa a escala conhecida dos testes de inteligência, com média 100. Quanto mais longo o teste, mais estreita fica a faixa do resultado.
 
-Para quem gosta de desafio mental e quer exercitar o raciocínio lógico: quiz de lógica, jogos de padrões, treino de atenção. Serve como passatempo e como forma de acompanhar sua evolução, refazendo o teste de tempos em tempos e comparando no histórico.
+IMPORTANTE
 
-AVISO IMPORTANTE
+O Astuto é entretenimento. A nota é uma estimativa feita com questões próprias, não é um diagnóstico e não substitui a avaliação de um psicólogo.
 
-Este aplicativo é entretenimento. Não é um instrumento psicométrico validado, não produz diagnóstico e não substitui avaliação profissional. As pontuações são estimativas calculadas sobre um banco próprio de questões, sem amostra normativa. Para uma avaliação real de inteligência, procure um psicólogo qualificado.
-
-DÚVIDAS E SUGESTÕES
-
-Escreva para lucas.diniz.hdo@gmail.com. Feedback sobre questões confusas ou traduções erradas é muito bem-vindo.
+Achou uma questão confusa? Escreva para o e-mail de contato desta página.
 ```
+
+## Imagens
+
+`play-icon-512.png`, `feature-graphic-pt-BR.png` e as oito de `screenshots/pt-BR/`, na ordem dos números.
 
 ## Outros campos
 
-- **Categoria:** Educação (alternativa: Quebra-cabeças, se quiser competir em jogos)
+- **Categoria:** Educação
 - **Tags:** teste, quiz, lógica, raciocínio, educação
-- **Classificação indicativa:** Livre (não há conteúdo sensível, violência ou compras)
 - **E-mail de contato:** lucas.diniz.hdo@gmail.com
-- **Política de privacidade:** `https://lucashdo.com/teste-de-qi/privacy` (cópia de `store/privacy-page/index.html`)
-
-## Capturas de tela
-
-As seis capturas e o feature graphic estão em `store/screenshots/pt-BR/` e `store/feature-graphic-pt-BR.png`; títulos e selos em `scripts/store/README.md`.
+- **Site:** https://lucashdo.com
+- **Política de privacidade:** https://lucashdo.com/teste-de-qi/privacy (cópia de `privacy-page/index.html`)

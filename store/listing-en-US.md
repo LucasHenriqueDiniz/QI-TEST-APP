@@ -1,73 +1,66 @@
-# Ficha da Play Store — en-US
+# Ficha da Play Store: inglês (Estados Unidos)
 
-> Mercado mais competitivo. Publique por último, depois que pt-BR e es tiverem tração.
+> Ficha em inglês, o **idioma padrão** da página: é ela que aparece em todo país sem tradução própria
+> ([motivo](ASO.md#3-o-idioma-padrão-é-o-inglês)). Cole cada bloco no campo de mesmo nome do Play Console.
 
 ## Título (máx. 30)
 
 ```
-IQ Test - Logic & Pattern Quiz
+Astuto: IQ Test
 ```
 
 ## Descrição curta (máx. 80)
 
 ```
-IQ test in 3 modes: 20, 40 or 90 questions. Full result, no sign-up.
+IQ test with logic, patterns and numbers. Estimated score, no sign-up, offline.
 ```
 
 ## Descrição completa (máx. 4000)
 
 ```
-Find out your score on a complete IQ test, with no sign-up and nothing locked.
+Take an IQ test and see the full result at the end, with no sign-up and no paywall on your score.
 
-Pick a mode: Quick (20 questions), Normal (40) or Detailed (90). Questions are drawn each round from a bank of 188, so no two tests are the same. At the end you get your estimated IQ, the likely range it falls in, your place in the population and a breakdown of where you did well — and where you didn't.
+Astuto is an intelligence test with 188 questions covering logical reasoning, visual patterns, numbers and words. Every round draws different questions, and you choose the length:
 
-WHAT THE TEST MEASURES
+• Quick: 20 questions
+• Normal: 40 questions
+• Detailed: 90 questions
 
-• Visual reasoning — pattern matrices, in the style of classic non-verbal intelligence tests
-• Number logic — sequences and progressions
-• Similarities — what two concepts have in common
-• Vocabulary — the meaning of less common words
-• Comprehension — judgment about everyday situations
+WHAT YOU GET
 
-HOW SCORING WORKS
+• Your estimated IQ and the likely range around it
+• Your place on the population curve
+• Your strong and weak areas
+• Answer review: your choice and the right one. Explanations open after an ad
+• A result image to challenge your friends
 
-The score takes each question's difficulty into account and is expressed on the scale of traditional intelligence tests, with a mean of 100 and a standard deviation of 15. Since every test has a margin of error, the result comes with a likely range, narrower the longer the mode. The percentile shows roughly how many people would score below you.
+FIVE AREAS
 
-WHAT YOU GET AT THE END
+• Visual reasoning: find the shape that completes the matrix
+• Number logic: sequences and progressions
+• Similarities: what two ideas have in common
+• Vocabulary: the meaning of less common words
+• Comprehension: everyday situations
 
-• Estimated IQ, likely range and classification
-• Population curve with your position marked
-• Results by area and, in Detailed mode, the Verbal and Reasoning indices
-• An optional 90-second speed test (Normal and Detailed), kept apart from the IQ
-• History of every test, with a progress chart and your personal record
-• A result image ready to share
+NO RUSH, WORKS OFFLINE
 
-WHY THIS ONE
+Questions are not timed. Stop halfway and pick up where you left off, even offline. If you want to measure speed, there is a separate 90-second task that does not change your IQ score.
 
-• The full result, nothing locked behind a payment
-• No sign-up, no login, no email
-• Works offline
-• Your history stays on your device
-• Light and dark theme
-• English, Portuguese and Spanish
+TRACK YOUR PROGRESS
 
-NO TIMER ON THE QUESTIONS
+Your history stays on your device, with a chart and your personal record. Retake the test whenever you like and compare.
 
-Questions have no time limit: the point is to measure reasoning, not haste. You can pause and pick up exactly where you left off. Speed is measured separately, in an optional test.
+WHAT IS MY IQ?
 
-WHO IT'S FOR
+The score takes the difficulty of each question into account and uses the familiar intelligence test scale, with an average of 100. The longer the test, the narrower the range.
 
-For anyone who enjoys a mental challenge and wants to exercise logical reasoning: logic quizzes, pattern puzzles, attention training. Use it as a pastime and as a way to track your progress, retaking the test from time to time and comparing in your history.
+PLEASE NOTE
 
-IMPORTANT NOTICE
+Astuto is entertainment. The score is an estimate based on our own questions. It is not a diagnosis and does not replace an assessment by a psychologist.
 
-This app is entertainment. It is not a validated psychometric instrument, it does not produce a diagnosis and it does not replace a professional assessment. Scores are estimates calculated on our own question bank, without a normative sample. For a real intelligence assessment, see a qualified psychologist.
-
-QUESTIONS AND SUGGESTIONS
-
-Write to lucas.diniz.hdo@gmail.com. Feedback on confusing questions or wrong translations is very welcome.
+Found a confusing question? Write to the contact email on this page.
 ```
 
-## Capturas de tela
+## Imagens
 
-As seis capturas e o feature graphic estão em `store/screenshots/en-US/` e `store/feature-graphic-en-US.png`; títulos e selos em `scripts/store/README.md`.
+`play-icon-512.png`, `feature-graphic-en-US.png` e as oito de `screenshots/en-US/`, na ordem dos números.
