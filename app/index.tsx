@@ -30,15 +30,19 @@ import { MAX_IQ } from "@/utils/scoring/eap";
 /** A raposa ocupa até esta fração da largura da tela, e nunca mais que o teto em dp. */
 const FOX_WIDTH = 0.44;
 const FOX_MAX = 220;
-/** Com menos que isto acima da folha ela vira ruído: melhor sumir e deixar o texto inteiro. */
-const FOX_MIN_ABOVE = 72;
+/**
+ * Com menos que isto acima da folha, vezes o tamanho da letra, o balão ao lado
+ * dela encosta no texto de cima: melhor sumir e deixar o texto inteiro.
+ */
+const FOX_MIN_ABOVE = 80;
 /** Distância da raposa à borda direita, em dp. */
 const FOX_RIGHT = 14;
 
 /**
  * Até quanto da altura da tela a folha fixa pode tomar. Passando disso (fonte
  * grande, tela baixa), o que é só leitura (a linha sobre o modo e o aviso) vai
- * para a área que rola, para o recorde não sair cortado.
+ * para a área que rola, e "Recomeçar" divide a linha com "Como funciona", para
+ * o recorde não sair cortado.
  */
 const SHEET_MAX = 0.44;
 
@@ -135,7 +139,7 @@ export default function Home() {
   const measured = viewportHeight > 0 && textHeight > 0;
   const room = measured ? viewportHeight - textHeight - spacing.sm - spacing.md : 0;
   const fitted = Math.floor(Math.min(FOX_MAX, width * FOX_WIDTH, foxSizeFor(room)));
-  const foxSize = foxAbove(fitted) >= FOX_MIN_ABOVE ? fitted : 0;
+  const foxSize = foxAbove(fitted) >= FOX_MIN_ABOVE * Math.max(1, fontScale) ? fitted : 0;
 
   const newQuestions = best > 0 && best < MAX_IQ ? t("home.challenge", { best }) : t("home.newQuestions");
   const speech = progress ? t("home.progress.cheer") : returning ? newQuestions : t("home.hello");
@@ -162,6 +166,15 @@ export default function Home() {
     >
       {t("about.disclaimerShort")}
     </ThemedText>
+  );
+
+  const restartButton = (
+    <Button
+      block={!tight}
+      variant="ghost"
+      title={t("home.progress.restart")}
+      onPress={() => setConfirmRestart(true)}
+    />
   );
 
   return (
@@ -223,7 +236,7 @@ export default function Home() {
                     <RecordPanel history={history} />
                   ) : (
                     <FirstVisit
-                      count={roundLength(mode)}
+                      count={progress ? progress.questionIds.length : roundLength(mode)}
                       short={short || !!progress}
                     />
                   )}
@@ -292,12 +305,7 @@ export default function Home() {
                 title={t("home.resume.button")}
                 onPress={resume}
               />
-              <Button
-                block
-                variant="ghost"
-                title={t("home.progress.restart")}
-                onPress={() => setConfirmRestart(true)}
-              />
+              {!tight && restartButton}
             </>
           ) : (
             <>
@@ -317,7 +325,7 @@ export default function Home() {
           )}
 
           <View style={[styles.footerLine, tight && styles.footerTight]}>
-            {!tight && disclaimer}
+            {tight ? progress && restartButton : disclaimer}
             <Pressable
               accessibilityRole="button"
               onPress={() => setAboutVisible(true)}
@@ -386,6 +394,7 @@ function FirstVisit({ count, short }: { count: number; short: boolean }) {
             <ThemedText
               variant="caption"
               color={white}
+              style={styles.shrink}
             >
               {t(item.key)}
             </ThemedText>
@@ -490,9 +499,13 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
   },
   trustItem: {
+    maxWidth: "100%",
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
+  },
+  shrink: {
+    flexShrink: 1,
   },
   progressCard: {
     flexDirection: "row",
@@ -510,5 +523,7 @@ const styles = StyleSheet.create({
   },
   footerTight: {
     justifyContent: "center",
+    flexWrap: "wrap",
+    rowGap: 0,
   },
 });

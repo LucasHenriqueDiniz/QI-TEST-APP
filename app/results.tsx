@@ -250,6 +250,7 @@ export default function Results() {
       adPlacement="results-bottom"
       contentStyle={styles.content}
       onScroll={(y) => setPastHero(!!heroLayout && y > heroLayout.height - insets.top)}
+      coverTop={pastHero}
     >
       {/* O herói é violeta nos dois temas, e sobre ele os ícones do sistema
           ficam claros. Com o herói rolado para fora, ou com a revisão aberta
@@ -463,12 +464,17 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   indices: {},
+  // Com a letra grande, "Razonamiento" e a faixa não cabem lado a lado: a
+  // faixa desce.
   indexRow: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "space-between",
+    columnGap: 12,
   },
   indexValue: {
+    marginLeft: "auto",
     alignItems: "flex-end",
   },
   tabular: {
