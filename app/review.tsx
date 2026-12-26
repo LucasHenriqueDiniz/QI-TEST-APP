@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -37,7 +38,7 @@ export default function Review() {
         <Button
           title={t("common.home")}
           variant="outline"
-          onPress={() => router.replace("/")}
+          onPress={() => router.dismissTo("/")}
         />
       </Screen>
     );
@@ -80,6 +81,13 @@ export default function Review() {
             onPress={() => router.push({ pathname: "/answer", params: { date, number: item.number } })}
           />
         )}
+      />
+      {/* A lista vai até a borda da tela: sem isto, na barra de três botões os ícones do sistema caíam em cima do texto. */}
+      <LinearGradient
+        colors={[`${colors.background}00`, colors.background]}
+        locations={[0, 0.4]}
+        pointerEvents="none"
+        style={[styles.edge, { height: insets.bottom + spacing.xl }]}
       />
     </View>
   );
@@ -136,6 +144,12 @@ function QuestionRow({ row, onPress }: { row: ReviewRow; onPress: () => void }) 
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
+  },
+  edge: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
   missing: {
     justifyContent: "center",

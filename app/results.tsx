@@ -158,7 +158,7 @@ export default function Results() {
         <Button
           title={t("common.home")}
           variant="outline"
-          onPress={() => router.replace("/")}
+          onPress={() => router.dismissTo("/")}
         />
       </Screen>
     );
@@ -200,7 +200,9 @@ export default function Results() {
     }
   };
 
-  const goHome = () => router.replace("/");
+  // Volta à Home que já está embaixo. Trocar o resultado por outra Home empilhava uma a cada teste: o voltar do Android
+  // passava por todas antes de sair, e cada uma guardava o próprio banner.
+  const goHome = () => router.dismissTo("/");
 
   const message = shareMessage(entry, t, SHARE_URL);
 

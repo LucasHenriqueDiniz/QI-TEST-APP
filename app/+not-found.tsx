@@ -28,7 +28,7 @@ export default function NotFound() {
         </ThemedText>
         <Button
           title={t("common.home")}
-          onPress={() => router.replace("/")}
+          onPress={() => router.dismissTo("/")}
         />
       </Screen>
     </>

@@ -5,45 +5,33 @@ feito e do que mudou de rumo: não há passo aberto lá embaixo.
 
 ## Falta fazer
 
-Revisto em 26/12/2026. O app está público com a 1.1.0, atualizada em 25/12/2026
-(página lida no dia seguinte, com a política de privacidade no lugar). A próxima
-é a **1.2.0**: nome Astuto, ícone, visual e página novos.
+Revisto em 26/12/2026. O app está público com a 1.1.0, atualizada em 25/12/2026.
+A **1.2.0** (nome Astuto, ícone, visual e página novos) foi enviada para a
+revisão do Google em 26/12/2026, às 17h38: arquivo de código 14, com a página
+inteira nos três idiomas. A publicação gerenciada está desligada: aprovada, ela
+entra no ar sozinha. **Enquanto a revisão não acabar, não envie mais nada.**
 
-### 1. Antes de publicar a 1.2.0
+### 1. O que a 1.2.0 levou sem prova
 
-- [x] Política de privacidade e termos com o nome novo, no ar no site desde
-      26/12/2026. Citam também o nome antigo. A Play confere se a política cita
-      o app
-- [ ] No celular, com o build `preview`, o que o emulador não prova:
-  - `release_gate.py` (comandos no `CLAUDE.md`, "Releasing"): no emulador, em
-    26/12/2026, só o `reveal` não passou, e ele também não passa lá com a 1.0.0
-    e a 1.1.0
-  - o pedido de avaliação aparece uma vez, depois do primeiro resultado
-  - **TalkBack:** a lista da revisão fala "Questão 1, Ver resposta"; a questão
-    fala a sua resposta, a certa e a explicação ao abrir. Os rótulos já foram
-    conferidos no emulador; falta ouvir
+O resto foi conferido antes do envio, num Galaxy J6 (Android 10, 720×1480) e no
+emulador: §8 do registro.
 
-### 2. No dia: a página e a versão juntas
+- [ ] **TalkBack**, com alguém ouvindo: a lista da revisão fala "Questão 1, Ver
+      resposta"; a questão fala a sua resposta, a certa e a explicação ao abrir.
+      Os rótulos estão certos no emulador
+- [ ] O pedido de avaliação do Google aparecendo uma vez, depois do primeiro
+      resultado. Só existe no app instalado pela Play
+- [ ] Os anúncios reais. Nunca toque neles
 
-A Play revisa as mudanças juntas. A **publicação gerenciada** está desligada
-(visto em 26/12/2026): o que for aprovado entra no ar sozinho. Para escolher a
-hora, ligue-a antes, na Visão geral da publicação.
+### 2. Na próxima versão
 
-- [ ] Build `production` e `eas submit`, que deixa um rascunho em Produção
-- [ ] Na Visão geral da publicação, conferir que não há outra mudança parada: o
-      comando abaixo manda para revisão tudo o que estiver esperando ali. Em
-      26/12/2026 não havia nenhuma
-- [ ] `node scripts/store/publish.mjs --rehearse --release <código da versão>`:
-      pergunta ao Google se ele aceitaria tudo e não muda nada. A página inteira
-      já passou, em 26/12/2026
-- [ ] `node scripts/store/publish.mjs --send --release <código da versão>`: manda
-      para revisão, de uma vez, a versão com as notas e a página inteira (textos,
-      ícone, capa, capturas e o idioma padrão em inglês, `ASO.md` §3)
-- [ ] Se for à mão: as notas de `release-notes-1.2.0.md` no rascunho; em Presença
-      na loja → Detalhes do app, para cada idioma, os três textos do
-      `listing-*.md`, o `play-icon-512.png`, o `feature-graphic-*.png` e as oito
-      capturas de `screenshots/`, na ordem; em Gerenciar traduções → Alterar
-      idioma padrão, **inglês (Estados Unidos)**; e enviar tudo para revisão
+Já no código, fora da 1.2.0:
+
+- O voltar do Android sai do app no primeiro toque. Cada resultado fechado
+  empilhava mais uma tela inicial, com o banner dela
+- Os botões do Android continuam visíveis depois de mudar o tamanho da letra do
+  sistema, e não caem mais em cima da lista de respostas
+- As letras A a D inteiras com a maior letra do sistema, e "(3 de 8)" sem quebrar
 
 ### 3. Depois
 
@@ -336,3 +324,26 @@ Dia 4-18  14 dias de teste fechado  ← roda sozinho
 Dia 5-15  Integrar AdMob e subir novas versões na faixa de teste
 Dia 18    Solicitar produção
 ```
+
+## 8. A 1.2.0 num celular de verdade, antes do envio
+
+Galaxy J6 (Android 10, 720×1480, processador de 32 bits), em 26/12/2026, com o
+mesmo código do arquivo enviado e anúncios de teste. Nenhuma falha em nenhum
+teste.
+
+| O que | Resultado |
+|---|---|
+| Atualizar da 1.1.0 | recorde, histórico e o teste pausado (6 de 40) continuam |
+| Abrir | 3,1 a 3,3 s, contra 3,1 a 3,5 s da 1.1.0; sem piscar |
+| Rápido, Normal e Detalhado até o fim | 20/20, 40/40 e 90/90; toda questão do Normal cabe na tela |
+| Fechar no meio e voltar | 5 de 5 maneiras |
+| Sem internet | resultado em 2,7 s |
+| Letra do sistema a 1,3× e 2,0× | dá para usar; a 2,0× as letras A a D saíam cortadas (corrigido depois) |
+| Escuro, inglês, espanhol, tarefa de velocidade, compartilhar, anúncio opcional das explicações | funcionam |
+
+O arquivo de produção tem os anúncios reais, então ele mesmo só foi aberto num
+emulador sem internet: terminou um Rápido e guardou o histórico.
+
+- [x] Página e versão enviadas juntas com `scripts/store/publish.mjs --send
+      --release 14`, depois de um `--rehearse` aceito. A Visão geral da
+      publicação mostrou as duas em análise

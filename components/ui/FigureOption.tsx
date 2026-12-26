@@ -236,8 +236,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  // A altura de linha segue a fonte do sistema além do teto de 1,3× da letra: no Android 10, a 2,0×, metade dela
+  // saía do círculo.
   letter: {
     letterSpacing: 0,
+    lineHeight: undefined,
+    includeFontPadding: false,
   },
   figure: {
     flex: 1,
