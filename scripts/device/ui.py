@@ -1,8 +1,10 @@
 """Shared adb + uiautomator helpers for the device scripts.
 
 Every script in this folder drives the dev build on a phone connected over
-USB. Nothing here knows about a specific screen beyond the labels passed in.
+USB, or any build on an emulator (README, "On an emulator"). Nothing here
+knows about a specific screen beyond the labels passed in.
 """
+import contextlib
 import json
 import os
 import re
@@ -24,7 +26,8 @@ PROGRESS_DESC = re.compile(r"^\D*(\d+)\s*(?:de|/|of)\s*(\d+)\D*$")
 
 
 def adb(*args, check=False):
-    result = subprocess.run(["adb", *args], capture_output=True, text=True)
+    # Windows would decode the screen's text as cp1252 and no label with an accent would match.
+    result = subprocess.run(["adb", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check and result.returncode != 0:
         raise RuntimeError(f"adb {' '.join(args)} failed: {result.stderr.strip()}")
     return result.stdout
@@ -96,22 +99,33 @@ def back():
 RESULTS_TITLE = r"(?i)^(Seu resultado|Your result|Tu resultado|Seu QI estimado|Your estimated IQ|Tu CI estimado)$"
 
 
+# The speed test offered after a Normal or Detalhado round.
+SPEED_SKIP = r"^(Pular|Skip|Omitir)$"
+
+
 def reach_results(timeout=45):
-    """Waits for Results after the last answer, closing the interstitial on the way.
+    """Waits for Results after the last answer, skipping the speed test and closing the interstitial on the way.
 
     Recognises Results by its title, not the share button, which can be below
     the fold. The interstitial runs in the app's own package (AdActivity), so
     it cannot be told apart by package; its close button appears top-right
-    after a few seconds, so that spot is tapped between polls.
+    after a few seconds, so it, or its spot when it has no label, is tapped
+    between polls.
     """
     deadline = time.time() + timeout
     while time.time() < deadline:
-        nodes = dump()
-        if find(ours(nodes), pattern=RESULTS_TITLE):
+        nodes = ours(dump())
+        if find(nodes, pattern=RESULTS_TITLE):
             return True
+        skip = find(nodes, pattern=SPEED_SKIP)
+        if skip:
+            tap(skip[0])
+            time.sleep(1)
+            continue
         time.sleep(6)
         width, _ = screen_size()
-        tap((width - 68, 150))
+        close = find(dump(), cls="android.widget.Button", pattern=r"(?i)^(close|fechar|cerrar)$")
+        tap(close[0] if close else (width - 68, 150))
         time.sleep(1)
     return False
 
@@ -279,15 +293,29 @@ STORAGE_FILES = ("RKStorage", "RKStorage-wal", "RKStorage-shm")
 REMOTE_TMP = "/data/local/tmp/qi-rkstorage"
 
 
-def _run_as(*args):
-    return adb("shell", "run-as", PACKAGE, *args)
+def rooted():
+    """Whether adb's shell is root: an emulator image without the Play Store, after `adb root`.
+    Root reaches the storage of a release build; elsewhere only `run-as` does, on the dev build."""
+    return adb("shell", "id", "-u").strip() == "0"
+
+
+def _in_app_folder(command):
+    """The shell line that runs `command` in the app's data folder. One string, because `adb exec-out`
+    quotes every argument after the first and `&&` would stop being an operator."""
+    return f"cd /data/data/{PACKAGE} && {command}" if rooted() else f"run-as {PACKAGE} {command}"
+
+
+def read_app_file(path):
+    """A file of the app's data folder as bytes, or None when it is missing or out of reach."""
+    raw = subprocess.run(["adb", "exec-out", _in_app_folder(f"cat {path}")], capture_output=True).stdout
+    return None if not raw or raw.startswith((b"cat:", b"run-as:", b"/system/bin/sh:")) else raw
 
 
 def pull_storage(folder):
     """Copies the app's AsyncStorage files (RKStorage and its -wal/-shm) into `folder`."""
     for name in STORAGE_FILES:
-        raw = subprocess.run(["adb", "exec-out", "run-as", PACKAGE, "cat", f"databases/{name}"], capture_output=True).stdout
-        if raw and not raw.startswith((b"cat:", b"run-as:")):
+        raw = read_app_file(f"databases/{name}")
+        if raw:
             with open(os.path.join(folder, name), "wb") as handle:
                 handle.write(raw)
 
@@ -295,27 +323,33 @@ def pull_storage(folder):
 def push_storage(folder):
     """Puts the files in `folder` back as the app's storage; a missing -wal/-shm is removed on the phone."""
     for name in STORAGE_FILES:
-        local = os.path.join(folder, name)
+        local, remote = os.path.join(folder, name), f"databases/{name}"
         if os.path.exists(local):
             adb("push", local, f"{REMOTE_TMP}-{name}")
             adb("shell", "chmod", "644", f"{REMOTE_TMP}-{name}")
-            _run_as("cp", f"{REMOTE_TMP}-{name}", f"databases/{name}")
+            adb("shell", _in_app_folder(f"cp {REMOTE_TMP}-{name} {remote}"))
+            if rooted():
+                # A file root creates is root's, and the app could not open it.
+                adb("shell", _in_app_folder(f"chown $(stat -c %u:%g .) {remote} && restorecon {remote}"))
             adb("shell", "rm", "-f", f"{REMOTE_TMP}-{name}")
         else:
-            _run_as("rm", "-f", f"databases/{name}")
+            adb("shell", _in_app_folder(f"rm -f {remote}"))
 
 
-def write_storage(original, values, remove):
-    """A copy of `original` with `values` set (JSON) and `remove` deleted, folded into one file, on the phone."""
+def write_storage(original, values, remove, text=None):
+    """A copy of `original` with `values` set (JSON) and `remove` deleted, folded into one file, on the phone.
+    `text` holds the two keys the app saves as plain text: userLanguage and themePreference."""
+    rows = {key: json.dumps(value) for key, value in values.items()} | (text or {})
     with tempfile.TemporaryDirectory() as folder:
         for name in STORAGE_FILES:
             if os.path.exists(os.path.join(original, name)):
                 shutil.copy(os.path.join(original, name), folder)
-        with sqlite3.connect(os.path.join(folder, "RKStorage")) as db:
+        # sqlite3's own `with` commits and leaves the file open, and Windows cannot delete an open file.
+        with contextlib.closing(sqlite3.connect(os.path.join(folder, "RKStorage"))) as db:
             for key in remove:
                 db.execute("DELETE FROM catalystLocalStorage WHERE key = ?", (key,))
-            for key, value in values.items():
-                db.execute("INSERT OR REPLACE INTO catalystLocalStorage (key, value) VALUES (?, ?)", (key, json.dumps(value)))
+            for key, value in rows.items():
+                db.execute("INSERT OR REPLACE INTO catalystLocalStorage (key, value) VALUES (?, ?)", (key, value))
             db.commit()
             db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         for name in STORAGE_FILES[1:]:
@@ -329,26 +363,15 @@ def read_storage(key):
     """The app's AsyncStorage value for `key`, parsed from JSON, or None.
 
     AsyncStorage 2.x on Android is the SQLite file `databases/RKStorage`. The
-    dev build is debuggable, so `run-as` can copy it out; the WAL comes along
-    because a write the app just made may live only there.
+    WAL comes along because a write the app just made may live only there.
     """
-    import json
-    import sqlite3
-    import tempfile
-
-    folder = tempfile.mkdtemp(prefix="rkstorage-")
-    for suffix in ("", "-wal", "-shm"):
-        raw = subprocess.run(
-            ["adb", "exec-out", "run-as", PACKAGE, "cat", f"databases/RKStorage{suffix}"], capture_output=True
-        ).stdout
-        if raw and not raw.startswith(b"cat:") and not raw.startswith(b"run-as:"):
-            with open(os.path.join(folder, f"RKStorage{suffix}"), "wb") as handle:
-                handle.write(raw)
-    path = os.path.join(folder, "RKStorage")
-    if not os.path.exists(path):
-        raise RuntimeError("could not copy RKStorage out of the app (is the dev build installed?)")
-    with sqlite3.connect(path) as db:
-        row = db.execute("SELECT value FROM catalystLocalStorage WHERE key = ?", (key,)).fetchone()
+    with tempfile.TemporaryDirectory(prefix="rkstorage-") as folder:
+        pull_storage(folder)
+        path = os.path.join(folder, "RKStorage")
+        if not os.path.exists(path):
+            raise RuntimeError("could not copy RKStorage out of the app (is the dev build installed?)")
+        with contextlib.closing(sqlite3.connect(path)) as db:
+            row = db.execute("SELECT value FROM catalystLocalStorage WHERE key = ?", (key,)).fetchone()
     return json.loads(row[0]) if row else None
 
 

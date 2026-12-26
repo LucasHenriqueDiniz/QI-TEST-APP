@@ -1,46 +1,70 @@
-"""Puts the showcase history in the app for store screenshots, and the owner's back.
+"""The sample data behind the store screenshots: what the app has saved on the phone in the pictures.
 
-usage: showcase.py write <backup-dir>     (dev build installed)
-       showcase.py restore <backup-dir>   (dev build installed)
-
-`write` copies the app's storage out to <backup-dir> (it must not exist yet,
-so a backup is never overwritten) and writes scripts/store/showcase.json's
-history in its place, with no test in progress and no pending review prompt.
-Install the preview build over the dev build afterwards (same package and
-signing key, so the data stays), take the shots (scripts/device/
-store_shots.py), reinstall the dev build and run `restore`. Both need the
-dev build because only a debuggable app lets `run-as` reach its storage.
+showcase.json holds a plausible history, eight tests rising to a Detalhado
+124. This adds the answers of the newest one, so "Revisar respostas" opens,
+and a test paused at a figure question. Used by scripts/device/store_shots.py.
 """
 import json
 import os
-import sys
-import time
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "device"))
-import ui  # noqa: E402
+BANK = os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "questions.ts")
+ORDER = [0, 1, 2, 3]
+
+# The figure question in the pictures (triangle, cross and star inside three outlines) and the one whose
+# explanation is open (1, 1, 2, 4, 7, 13: each number is the sum of the three before it).
+FIGURE = ("patterns", "p36")
+EXPLAINED = ("matrix", "q8")
 
 
-def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in ("write", "restore"):
-        sys.exit(__doc__)
-    action, backup = sys.argv[1], sys.argv[2]
-    ui.require_device()
-    ui.adb("shell", "am", "force-stop", ui.PACKAGE)
-    if action == "write":
-        if os.path.exists(backup):
-            sys.exit(f"{backup} exists; refusing to overwrite a backup")
-        os.makedirs(backup)
-        ui.pull_storage(backup)
-        if not os.path.exists(os.path.join(backup, "RKStorage")):
-            sys.exit("could not copy the app's storage out (is the dev build installed?)")
-        showcase = json.load(open(os.path.join(HERE, "showcase.json")))
-        ui.write_storage(backup, {**showcase, "reviewPromptedAt": int(time.time() * 1000)}, ("testProgress",))
-        print(f"owner's storage in {backup}; showcase written ({len(showcase['testHistory'])} entries)")
-    else:
-        ui.push_storage(backup)
-        print(f"owner's storage restored from {backup}")
+def bank():
+    """{(category, key): (id, correct option)} of every question, in the bank's order."""
+    with open(BANK, encoding="utf-8") as handle:
+        found = re.findall(r'id: "(\d+)",\s*category: "(\w+)",\s*questionKey: "(\w+)",.*?correctAnswer: (\d)', handle.read(), re.S)
+    return {(category, key): (question_id, int(correct)) for question_id, category, key, correct in found}
 
 
-if __name__ == "__main__":
-    main()
+def history():
+    with open(os.path.join(HERE, "showcase.json"), encoding="utf-8") as handle:
+        return json.load(handle)["testHistory"]
+
+
+def answers(entry):
+    """`entry`'s round, with as many right and wrong answers per area as it says; EXPLAINED is a wrong one."""
+    questions, rows = bank(), []
+    for area in entry["categories"]:
+        keys = [key for key in questions if key[0] == area["category"] and key != EXPLAINED][: area["total"]]
+        if area["category"] == EXPLAINED[0]:
+            keys = [EXPLAINED, *keys[:-1]]
+        for index, key in enumerate(keys):
+            question_id, correct = questions[key]
+            wrong = index < area["total"] - area["correct"]
+            rows.append({"questionId": question_id, "chosen": (correct + 1) % 4 if wrong else correct, "order": ORDER})
+    return {"date": entry["date"], "answers": rows, "explanations": True}
+
+
+def explained_number(entry):
+    """Where EXPLAINED is in the round: the `number` that /answer takes."""
+    question_id = bank()[EXPLAINED][0]
+    return next(i for i, row in enumerate(answers(entry)["answers"], start=1) if row["questionId"] == question_id)
+
+
+def progress(answered=6, total=20):
+    """A Rápido test paused at FIGURE."""
+    questions = bank()
+    others = [question_id for key, (question_id, _) in questions.items() if key != FIGURE][: total - 1]
+    ids = [*others[:answered], questions[FIGURE][0], *others[answered:]]
+    return {
+        "currentIndex": answered,
+        "savedAnswers": [{"questionId": question_id, "isCorrect": True, "timeSpent": 12} for question_id in ids[:answered]],
+        "questionIds": ids,
+        "mode": "rapido",
+        "optionOrders": [ORDER] * total,
+    }
+
+
+def storage():
+    """The AsyncStorage values, before JSON: nothing in progress and the rating already asked for."""
+    tests = history()
+    return {"testHistory": tests, "testAnswers": [answers(tests[0])], "reviewPromptedAt": 4102444800000}
