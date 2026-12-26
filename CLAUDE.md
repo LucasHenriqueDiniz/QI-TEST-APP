@@ -24,6 +24,7 @@ npx tsc --noEmit
 npx expo export --platform android          # the JS bundle closes
 python3 -I scripts/device/check_contrast.py # colour tokens, no phone needed
 python3 -I scripts/store/check_listings.py  # store texts against Play's limits
+node --test scripts/store/publish.test.mjs  # the listing is complete, texts and images; reaches no network
 ```
 
 CI (`.github/workflows/ci.yml`) runs all of these on every pull request. `test-apk.yml`, started by hand, builds a
@@ -81,7 +82,10 @@ Builds, submissions and anything in the Play Console happen only when the owner 
 2. `eas build --platform android --profile production` gives the AAB. EAS owns `versionCode` (`appVersionSource: remote`,
    `autoIncrement`), so it stays out of `app.json`. The version users see is `expo.version` there.
 3. `eas submit --platform android --profile production` sends it to the production track as a draft, using the key in
-   `secrets/` (ignored; never commit it). Publishing the draft is done by hand in the Play Console.
+   `secrets/` (ignored; never commit it). Publishing the draft is done by hand in the Play Console, or by step 4.
+4. `node scripts/store/publish.mjs` lists what the store page would get from `store/` and sends nothing. With `--send`
+   the texts, icon and images go to Google's review and then to the public; `--release <versionCode>` publishes that
+   draft with them, so a new name and the app that carries it arrive together.
 
 Do not run `eas build:configure`: it overwrites `eas.json`. The package name `com.lhdiniz.testeqi` cannot change.
 The live privacy page is a copy in the portfolio repository, so a change in `store/privacy-page/` must be copied there.

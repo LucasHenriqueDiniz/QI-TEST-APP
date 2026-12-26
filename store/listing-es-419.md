@@ -1,6 +1,7 @@
 # Ficha da Play Store: espanhol (América Latina)
 
-> Ficha em espanhol. Cole em es-419 e em es-ES; o app fala um espanhol só.
+> Ficha em espanhol. A Play mostra a mesma na Espanha (conferido em 26/12/2026),
+> então não é preciso criar es-ES.
 
 ## Título (máx. 30)
 

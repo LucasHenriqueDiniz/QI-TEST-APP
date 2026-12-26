@@ -18,9 +18,6 @@ Revisto em 26/12/2026. O app está público com a 1.1.0, atualizada em 25/12/202
   - o pedido de avaliação aparece uma vez, depois do primeiro resultado
   - **TalkBack:** a lista da revisão fala "Questão 1, Ver resposta"; a questão
     fala a sua resposta, a certa e a explicação ao abrir
-  - **anúncios depois do modo avião:** com o app recém-instalado e aberto pela
-    primeira vez sem internet, não aparece anúncio. Feche, ligue a internet e
-    abra de novo: o banner volta
 - [ ] Juntar no `bento-portifolio` o PR que põe o nome novo na política de
       privacidade e nos termos. A Play confere se a política cita o app
 
@@ -31,13 +28,16 @@ geral da publicação), nada vai ao ar antes de você mandar, e o nome novo não
 aparece com o app antigo.
 
 - [ ] Build `production` e `eas submit`, que deixa um rascunho em Produção
-- [ ] Notas da versão nos 3 idiomas: `release-notes-1.2.0.md`
-- [ ] Em Presença na loja → Detalhes do app, para cada idioma: os três textos do
-      `listing-*.md`, o ícone `play-icon-512.png`, a imagem de capa
-      `feature-graphic-*.png` e as oito capturas de `screenshots/`, na ordem
-- [ ] Idioma padrão para **inglês (Estados Unidos)**: na mesma tela, Gerenciar
-      traduções → Alterar idioma padrão. O motivo está em `ASO.md` §3
-- [ ] Enviar tudo para revisão e, aprovado, publicar
+- [ ] `node scripts/store/publish.mjs --send --release <código da versão>`: manda
+      para revisão, de uma vez, a versão com as notas e a página inteira (textos,
+      ícone, capa, capturas e o idioma padrão em inglês, `ASO.md` §3). **Nunca
+      rodou de verdade:** se a chave não tiver permissão para mudar a página, ele
+      para sem mudar nada, e o caminho é o de baixo
+- [ ] Se for à mão: as notas de `release-notes-1.2.0.md` no rascunho; em Presença
+      na loja → Detalhes do app, para cada idioma, os três textos do
+      `listing-*.md`, o `play-icon-512.png`, o `feature-graphic-*.png` e as oito
+      capturas de `screenshots/`, na ordem; em Gerenciar traduções → Alterar
+      idioma padrão, **inglês (Estados Unidos)**; e enviar tudo para revisão
 
 ### 3. Depois
 

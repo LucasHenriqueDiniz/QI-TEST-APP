@@ -43,6 +43,9 @@ jobs:
       - name: Store texts
         if: ${{ !cancelled() }}
         run: python3 -I scripts/store/check_listings.py
+      - name: Store page
+        if: ${{ !cancelled() }}
+        run: node --test scripts/store/publish.test.mjs
       - name: Android bundle
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npx expo export --platform android
