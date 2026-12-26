@@ -48,8 +48,9 @@ RADIO = "android.widget.RadioButton"
 
 
 def script(name, *args, timeout=900):
-    run = subprocess.run([sys.executable, "-I", os.path.join(HERE, name), *args], capture_output=True, text=True,
-                         timeout=timeout, env={**os.environ, "QI_RELEASE": "1"})
+    # -X utf8: on Windows the child would print accents in cp1252, and -I hides PYTHONUTF8 from it.
+    run = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(HERE, name), *args], capture_output=True,
+                         encoding="utf-8", timeout=timeout, env={**os.environ, "QI_RELEASE": "1"})
     lines = [line for line in run.stdout.strip().splitlines() if line.strip()]
     return run.returncode, lines[-1] if lines else run.stderr.strip()[-200:]
 
