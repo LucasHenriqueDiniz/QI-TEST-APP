@@ -95,6 +95,28 @@ def back():
     adb("shell", "input", "keyevent", "KEYCODE_BACK")
 
 
+_radios_off = []
+
+
+def airplane(on):
+    """Takes the phone off every network, or back on. Before Android 11 adb cannot switch airplane mode, so the
+    radios that were on go off one by one, and coming back waits for the phone to join a network again."""
+    if int(adb("shell", "getprop", "ro.build.version.sdk") or 0) >= 30:
+        adb("shell", "cmd", "connectivity", "airplane-mode", "enable" if on else "disable")
+        time.sleep(2.5)
+        return
+    if on:
+        settings = {"wifi": "wifi_on", "data": "mobile_data"}
+        _radios_off[:] = [r for r, key in settings.items() if adb("shell", "settings", "get", "global", key).strip() == "1"]
+    for radio in _radios_off:
+        adb("shell", "svc", radio, "disable" if on else "enable")
+    deadline = time.time() + 45
+    while ("Active default network: none" in adb("shell", "dumpsys", "connectivity")) != on:
+        if time.time() > deadline:
+            raise RuntimeError("still online" if on else "no network yet: join the Wi-Fi in the phone's settings")
+        time.sleep(1)
+
+
 # Results has no stack header since slice 03; the hero's overline is the
 # screen's first text, upper-cased in JS.
 RESULTS_TITLE = r"(?i)^(Seu resultado|Your result|Tu resultado|Seu QI estimado|Your estimated IQ|Tu CI estimado)$"

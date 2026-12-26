@@ -17,6 +17,8 @@ const PAD_X = 16;
 const PAD_Y = 12;
 const BADGE = 32;
 const GAP = 14;
+/** O mesmo cartão quando a pergunta não cabe na tela: 8 dp mais baixo, com 16 dp a mais para o texto. */
+const COMPACT = { minHeight: 52, padX: 12, padY: 8, badge: 28, gap: 10 } as const;
 /** Escala do "pop" ao tocar. */
 const PRESSED_SCALE = 0.98;
 
@@ -25,6 +27,7 @@ interface OptionCardProps {
   letter: string;
   label: string;
   selected: boolean;
+  compact?: boolean;
   onPress: () => void;
 }
 
@@ -36,7 +39,7 @@ interface OptionCardProps {
  * toque assenta e volta de mola (`fastSpatial`): só transform e opacity. O
  * padding compensa a borda mais grossa para o texto não pular 0,5 dp.
  */
-export function OptionCard({ letter, label, selected, onPress }: OptionCardProps) {
+export function OptionCard({ letter, label, selected, compact = false, onPress }: OptionCardProps) {
   const { colors, radius, motion } = useAppTheme();
 
   const scale = useSharedValue(1);
@@ -79,10 +82,11 @@ export function OptionCard({ letter, label, selected, onPress }: OptionCardProps
       }}
       style={[
         styles.card,
+        compact && styles.cardCompact,
         {
           borderWidth,
-          paddingHorizontal: PAD_X + BORDER - borderWidth,
-          paddingVertical: PAD_Y + BORDER - borderWidth,
+          paddingHorizontal: (compact ? COMPACT.padX : PAD_X) + BORDER - borderWidth,
+          paddingVertical: (compact ? COMPACT.padY : PAD_Y) + BORDER - borderWidth,
           borderRadius: radius.lg,
           backgroundColor: colors.surface,
           borderColor: selected ? colors.primary : colors.outline,
@@ -98,6 +102,7 @@ export function OptionCard({ letter, label, selected, onPress }: OptionCardProps
       <View
         style={[
           styles.badge,
+          compact && styles.badgeCompact,
           selected ? { backgroundColor: colors.primary } : { borderWidth: BORDER, borderColor: colors.outline },
         ]}
       >
@@ -201,6 +206,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: GAP,
   },
+  cardCompact: {
+    minHeight: COMPACT.minHeight,
+    gap: COMPACT.gap,
+  },
   fill: {
     position: "absolute",
     top: 0,
@@ -214,6 +223,11 @@ const styles = StyleSheet.create({
     borderRadius: BADGE / 2,
     alignItems: "center",
     justifyContent: "center",
+  },
+  badgeCompact: {
+    width: COMPACT.badge,
+    height: COMPACT.badge,
+    borderRadius: COMPACT.badge / 2,
   },
   label: {
     flex: 1,

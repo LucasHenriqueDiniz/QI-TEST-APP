@@ -100,6 +100,16 @@ test("with a versionCode, that draft goes out with its notes", async () => {
   assert.deepEqual(sent.releases[0].releaseNotes.map((note) => note.language), LOCALES);
 });
 
+test("a rehearsal asks about all of it and sends nothing", async () => {
+  const play = google();
+  await send(locales, KEY, { ...play, release: "13", rehearse: true });
+  const names = play.names();
+  assert.equal(names.filter((name) => name.includes("uploadType")).length, 30);
+  assert.ok(names.includes("PUT /e1/tracks/production"));
+  assert.deepEqual(names.slice(-2), ["POST /e1:validate", "DELETE /e1"]);
+  assert.ok(!names.some((name) => name.includes(":commit")));
+});
+
 for (const [why, options, answers] of [
   ["a refused picture", {}, { refuse: "POST /e1/listings/es-419/icon?uploadType=media" }],
   ["a release that is not a draft", { release: "12" }],

@@ -2,8 +2,12 @@
  * Puts the listing kept in store/ on the Play Console, in one go.
  *
  *   node scripts/store/publish.mjs                       checks the files and lists what would go; sends nothing
+ *   node scripts/store/publish.mjs --rehearse            asks Google whether it would take it all, then throws it away
  *   node scripts/store/publish.mjs --send                the page: texts, icon, images, English as default language
  *   node scripts/store/publish.mjs --send --release 13   the page and the draft release 13, with its notes
+ *
+ * `--rehearse` takes `--release` too. It does every step but the last one, so it finds a key without permission or a
+ * picture Google refuses, and neither the store nor the Console changes.
  *
  * `--send` is public: Google reviews the change and then shows it on the store.
  * Run it only when the owner asks for that step (CLAUDE.md, "Releasing"), and
@@ -102,9 +106,10 @@ async function token(key, request) {
 
 /**
  * Sends the plan. With `release` (a versionCode), also publishes that draft of
- * the production track. `request` is `fetch`, replaced in the tests.
+ * the production track. With `rehearse`, Google only says whether it would take
+ * it. `request` is `fetch`, replaced in the tests.
  */
-export async function send(locales, key, { release, request = fetch, log = console.log } = {}) {
+export async function send(locales, key, { release, rehearse = false, request = fetch, log = console.log } = {}) {
   const authorization = `Bearer ${await token(key, request)}`;
   const call = async (method, path, { json, png, host = API } = {}) => {
     const response = await request(`${host}/androidpublisher/v3/applications/${PACKAGE}/edits${path}`, {
@@ -151,6 +156,10 @@ export async function send(locales, key, { release, request = fetch, log = conso
     }
 
     await call("POST", `/${id}:validate`);
+    if (rehearse) {
+      await call("DELETE", `/${id}`);
+      return;
+    }
     // Without this, a change already in review would be cancelled.
     await call("POST", `/${id}:commit?changesInReviewBehavior=ERROR_IF_IN_REVIEW`);
   } catch (error) {
@@ -161,7 +170,7 @@ export async function send(locales, key, { release, request = fetch, log = conso
 
 async function main() {
   const { values } = parseArgs({
-    options: { send: { type: "boolean" }, release: { type: "string" }, key: { type: "string" } },
+    options: { send: { type: "boolean" }, rehearse: { type: "boolean" }, release: { type: "string" }, key: { type: "string" } },
   });
   const locales = plan();
   for (const { listing, notes, images } of locales) {
@@ -170,7 +179,7 @@ async function main() {
     for (const item of images) console.log(`  ${item.type.padEnd(16)} ${relative(ROOT, item.path).replaceAll("\\", "/")}`);
   }
   console.log(`\ndefault language: ${DEFAULT_LANGUAGE}`);
-  if (!values.send) {
+  if (!values.send && !values.rehearse) {
     console.log("Nothing was sent. With --send this goes to Google's review and then to the store, and so does anything else");
     console.log('waiting in the Console: look at "Publishing overview" first.');
     return;
@@ -178,8 +187,9 @@ async function main() {
 
   const keyPath = values.key ?? join(ROOT, "secrets", "google-play-service-account.json");
   if (!existsSync(keyPath)) throw new Error(`no key at ${keyPath}; point to it with --key`);
-  await send(locales, JSON.parse(readFileSync(keyPath, "utf8")), { release: values.release });
-  console.log("Sent. Google reviews it before it shows on the store.");
+  // Asked for both, it rehearses: that is the one that can be undone.
+  await send(locales, JSON.parse(readFileSync(keyPath, "utf8")), { release: values.release, rehearse: values.rehearse });
+  console.log(values.rehearse ? "Google would take all of it. Thrown away: nothing changed." : "Sent. Google reviews it before it shows on the store.");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

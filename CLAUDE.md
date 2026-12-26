@@ -83,9 +83,10 @@ Builds, submissions and anything in the Play Console happen only when the owner 
    `autoIncrement`), so it stays out of `app.json`. The version users see is `expo.version` there.
 3. `eas submit --platform android --profile production` sends it to the production track as a draft, using the key in
    `secrets/` (ignored; never commit it). Publishing the draft is done by hand in the Play Console, or by step 4.
-4. `node scripts/store/publish.mjs` lists what the store page would get from `store/` and sends nothing. With `--send`
-   the texts, icon and images go to Google's review and then to the public; `--release <versionCode>` publishes that
-   draft with them, so a new name and the app that carries it arrive together.
+4. `node scripts/store/publish.mjs` lists what the store page would get from `store/` and sends nothing. `--rehearse`
+   asks Google whether it would take it all and changes nothing. With `--send` the texts, icon and images go to
+   Google's review and then to the public; `--release <versionCode>` publishes that draft with them, so a new name and
+   the app that carries it arrive together.
 
 Do not run `eas build:configure`: it overwrites `eas.json`. The package name `com.lhdiniz.testeqi` cannot change.
 The live privacy page is a copy in the portfolio repository, so a change in `store/privacy-page/` must be copied there.

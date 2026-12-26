@@ -61,7 +61,7 @@ def demo(command, **extras):
 
 
 def quiet_phone(on):
-    ui.adb("shell", "cmd", "connectivity", "airplane-mode", "enable" if on else "disable")
+    ui.airplane(on)
     if not on:
         demo("exit")
         return

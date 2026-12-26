@@ -27,11 +27,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RADIO = "android.widget.RadioButton"
 
 
-def airplane(on):
-    ui.adb("shell", "cmd", "connectivity", "airplane-mode", "enable" if on else "disable")
-    time.sleep(2.5)
-
-
 def open_home():
     ui.cold_start()
     found, _ = ui.wait_for(ui.start_button, timeout=45)
@@ -76,14 +71,14 @@ def main():
     opener = {"home": open_home, "test": open_test, "results": open_results}[args.screen]
 
     try:
-        airplane(True)
+        ui.airplane(True)
         if not opener():
             sys.exit(f"could not reach the {args.screen} screen offline")
         time.sleep(args.settle)
         offline_nodes = ui.dump()
         offline = layout(offline_nodes)
     finally:
-        airplane(False)
+        ui.airplane(False)
 
     if not opener():
         sys.exit(f"could not reach the {args.screen} screen online")

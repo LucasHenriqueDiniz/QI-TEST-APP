@@ -37,10 +37,6 @@ RADIO = "android.widget.RadioButton"
 LINE = re.compile(r"^\s*(\d+\.\d+).*?\[(finish|finishing)\] (.*)$")
 
 
-def airplane(on):
-    ui.adb("shell", "cmd", "connectivity", "airplane-mode", "enable" if on else "disable")
-
-
 def radios(nodes):
     return [n for n in ui.ours(nodes) if n.cls == RADIO]
 
@@ -107,14 +103,13 @@ def check_timing():
 
 
 def check_offline():
-    airplane(True)
+    ui.airplane(True)
     try:
-        time.sleep(2)
         play_to_last_answer()
         seen = events(3.5)
         results = ui.reach_results(timeout=15)
     finally:
-        airplane(False)
+        ui.airplane(False)
     if not {"last answer", "shown", "leaving"} <= seen.keys():
         return False, f"missing log lines: {sorted(seen)}"
     leaving, ad = seen["leaving"]
