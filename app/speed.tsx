@@ -181,7 +181,10 @@ export default function SpeedScreen() {
       <Screen
         glow
         insetTop
-        contentStyle={styles.center}
+        // Em tela baixa com letra grande não cabe tudo, e sem rolar os botões
+        // ficavam fora da tela.
+        scroll
+        contentStyle={{ ...styles.center, paddingBottom: spacing.xl + insets.bottom }}
       >
         <FoxBadge
           size={120}
