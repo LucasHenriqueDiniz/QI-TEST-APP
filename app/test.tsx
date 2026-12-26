@@ -8,10 +8,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/ThemedText";
 import { PatternQuestion } from "@/components/PatternQuestion";
 import { PauseSheet } from "@/components/PauseSheet";
+import { TextQuestion } from "@/components/TextQuestion";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { Button } from "@/components/ui/Button";
 import { MilestoneChip } from "@/components/ui/MilestoneChip";
-import { OptionCard } from "@/components/ui/OptionCard";
 import { SegmentedProgress } from "@/components/ui/SegmentedProgress";
 import { TopBar } from "@/components/ui/TopBar";
 import { CATEGORY_ICONS } from "@/constants/categories";
@@ -53,7 +53,6 @@ const QUESTION_ENTER = SlideInRight.springify()
   .damping(motion.defaultSpatial.damping);
 const QUESTION_EXIT = SlideOutLeft.duration(motion.durations.exit * 1.5);
 
-const LETTERS = ["A", "B", "C", "D"];
 /** Lado do botão de ampliar da questão visual, em dp. */
 const ZOOM_BUTTON = 32;
 /** Lado da área de toque do botão de ampliar, em dp. */
@@ -476,15 +475,14 @@ export default function Test() {
             />
           </View>
 
-          {/* A questão visual se dimensiona pelo viewport medido aqui e dispensa a
-              folga inferior: o que a separa do botão é o recuo do rodapé. */}
-          <ScrollView
-            style={styles.flex}
-            onLayout={(event) => setViewport(event.nativeEvent.layout)}
-            contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: isImage ? 0 : spacing.xxl }}
-            showsVerticalScrollIndicator={false}
-          >
-            {isImage ? (
+          {isImage ? (
+            // A questão visual se dimensiona pelo viewport medido aqui.
+            <ScrollView
+              style={styles.flex}
+              onLayout={(event) => setViewport(event.nativeEvent.layout)}
+              contentContainerStyle={{ paddingHorizontal: spacing.xl }}
+              showsVerticalScrollIndicator={false}
+            >
               <PatternQuestion
                 questionKey={current.question.questionKey}
                 selected={selected}
@@ -494,29 +492,16 @@ export default function Test() {
                 zoomed={zoomed}
                 onZoomChange={setZoomed}
               />
-            ) : (
-              <>
-                <ThemedText
-                  variant="heading"
-                  style={styles.prompt}
-                >
-                  {questionData.question}
-                </ThemedText>
-
-                <View style={styles.options}>
-                  {questionData.options.map((option, optionIndex) => (
-                    <OptionCard
-                      key={optionIndex}
-                      letter={LETTERS[optionIndex]}
-                      label={option}
-                      selected={selected === optionIndex}
-                      onPress={() => setSelected(optionIndex)}
-                    />
-                  ))}
-                </View>
-              </>
-            )}
-          </ScrollView>
+            </ScrollView>
+          ) : (
+            <TextQuestion
+              question={questionData.question}
+              options={questionData.options}
+              selected={selected}
+              onSelect={setSelected}
+              onLayout={(event) => setViewport(event.nativeEvent.layout)}
+            />
+          )}
         </Animated.View>
       </View>
 
@@ -600,12 +585,6 @@ const styles = StyleSheet.create({
     height: ZOOM_BUTTON,
     alignItems: "center",
     justifyContent: "center",
-  },
-  prompt: {
-    marginBottom: 20,
-  },
-  options: {
-    gap: 10,
   },
   footer: {
     paddingTop: 12,
