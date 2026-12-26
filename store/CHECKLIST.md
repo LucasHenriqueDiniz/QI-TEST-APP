@@ -29,24 +29,29 @@ disto pode já estar feita. Marque o que estiver.
       termina um teste. O `preview` prova o código, não o arquivo que a Play
       entrega, e esse teste nunca foi marcado como feito
 
-**No celular.** Nada disto foi visto num aparelho; os testes foram no navegador,
-em 12/12/2026.
+**No celular.** Em 25/12/2026 os itens marcados foram vistos num emulador
+(Android 16, 384×832 dp e 360×640), com um APK do workflow `Test APK`. O que
+sobra pede um aparelho de verdade. No `release_gate.py`, 16 KB, contraste e
+questões na tela passaram; o `banner` só compara a mesma questão, então precisa
+de um teste já começado; o `offline` não leu o vídeo do emulador, e a troca de
+tela foi medida em fotos (2,3 s); a fluidez (`reveal`) reprovou nesta versão e
+também na 1.0.0, com o Mac carregado, e só vale medir num aparelho físico.
 
-- [ ] **Atualizar sem perder nada.** Na versão antiga, termine um teste e pare
+- [x] **Atualizar sem perder nada.** Na versão antiga, termine um teste e pare
       outro no meio. Instale a nova por cima, sem desinstalar: o histórico
       continua lá e o teste parado abre na mesma questão. Se o Android recusar
       a instalação por cima do app da Play, teste pelo teste interno da Play
-- [ ] **Revisar.** Termine um teste de 20 errando algumas de propósito e toque
+- [x] **Revisar.** Termine um teste de 20 errando algumas de propósito e toque
       em "Revisar respostas": o que você marcou e a resposta certa conferem,
       numa questão de figura e numa de texto
-- [ ] **Teste longo.** Termine um de 40 com a tarefa de velocidade e abra a
+- [x] **Teste longo.** Termine um de 40 com a tarefa de velocidade e abra a
       revisão
-- [ ] **Letra grande** (a meta do app é 130% do padrão): início, lista, questão
+- [x] **Letra grande** (a meta do app é 130% do padrão): início, lista, questão
       de figura e resultado sem texto cortado
 - [ ] **TalkBack:** a lista fala "Questão 1, Ver resposta"; a questão fala qual
       foi a sua resposta e qual é a certa
-- [ ] **Limpar o histórico** em Ajustes: some tudo e o app abre normal
-- [ ] **Modo avião:** dá para terminar um teste e ver o resultado
+- [x] **Limpar o histórico** em Ajustes: some tudo e o app abre normal
+- [x] **Modo avião:** dá para terminar um teste e ver o resultado
 - [ ] **Anúncios depois do modo avião:** com o app recém-instalado e aberto pela
       primeira vez sem internet, não aparece anúncio. Feche, ligue a internet e
       abra de novo: o banner volta
@@ -61,12 +66,12 @@ da loja pede o anúncio premiado.
 - [ ] Pôr o ID no `.env.local`, para os exports locais
 - [ ] Gerar o build `production` com os dois PRs, já no master. Pode ser o
       mesmo build do item 2
-- [ ] **No celular, num build `development`** (anúncio de teste): abra a
+- [x] **No celular, num build `development`** (anúncio de teste): abra a
       revisão, toque em "Ver explicação": aparece o anúncio de teste e, depois
       da recompensa, a explicação. As outras questões do mesmo teste já abrem
       com a explicação. Num outro teste, o botão pede o anúncio de novo
-- [ ] Fechar o anúncio antes da recompensa: a explicação continua fechada
-- [ ] Em modo avião, "Ver explicação" abre a explicação daquela questão sem
+- [x] Fechar o anúncio antes da recompensa: a explicação continua fechada
+- [x] Em modo avião, "Ver explicação" abre a explicação daquela questão sem
       anúncio; a questão seguinte ainda mostra o botão
 - [ ] Letra grande e TalkBack na explicação: o texto não corta e é lido ao abrir
 
